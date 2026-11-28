@@ -148,10 +148,6 @@ upload to the test world first
 
 # Trailer
 
-## Hero · status
-
-**Live:** an MMO of {=zones} zones and {=plots} open plots on one grid. **Now:** founding builders upload to the test world. **Next:** the cleanroom saga, every zone raised to the bar of a standalone game.
-
 ## Trailer · description
 
 Alpha 2 · captured in engine: play and building in the MMO, looping without sound
