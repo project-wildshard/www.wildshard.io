@@ -23,7 +23,7 @@ import { defineConfig } from 'vite'
 
 import { viteTmpRoot } from '../scripts/.kit/vite-tmp.mjs'
 import { MAP_LABEL, buildGridHtml, claimGridHtml } from './tools/claim-grid.ts'
-import { fillCopy, parseCopy, unusedCopy } from './tools/copy.ts'
+import { PAGES, fillCopy, parseCopy, unusedCopy } from './tools/copy.ts'
 import { fillFacts, readFacts } from './tools/facts.ts'
 import { fillGames } from './tools/games.ts'
 import { esc, fields, fillTrailers } from './tools/trailers.ts'
@@ -32,15 +32,6 @@ import type { FactCell } from './tools/facts.ts'
 import type { Plugin } from 'vite'
 
 const root = import.meta.dirname
-/** Every page of the site, as a path under src/site/ */
-const PAGES = [
-  'index.html',
-  'play/index.html',
-  'build/index.html',
-  'mmo/index.html',
-  'map/index.html',
-  '404.html',
-]
 
 const sha =
   process.env.SITE_BUILD_SHA ??
@@ -105,7 +96,7 @@ function gridSvg(): string {
     names.push(
       c.plot
         ? `<text class="p" x="${r2(cx)}" y="${r2(cy + 22)}">{{MMO · grid open plot}}</text>`
-        : `<text x="${r2(cx)}" y="${r2(cy + 28)}">{{${label(c)}}}</text>`,
+        : `<text x="${r2(cx)}" y="${r2(cy + 20)}">{{${label(c)}}}</text>`,
     )
   }
   const bar = reach + 80,

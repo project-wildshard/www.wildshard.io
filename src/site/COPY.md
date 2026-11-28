@@ -35,7 +35,7 @@ Project Wildshard
 
 ## Page · browser title
 
-Project Wildshard · the MMO whose world is built by its players
+The MMO whose world is built by its players · Project Wildshard
 
 ## Page · image description
 
@@ -163,6 +163,10 @@ The alpha 1 trailer, from October: gameplay captured in engine from every zone
 ## Trailer · alpha 1 caption
 
 Alpha 1 · October
+
+## Trailer · alpha 1 line
+
+The first trailer, from October, before the MMO opened: every zone of the time, captured in engine.
 
 # What is Wildshard
 
@@ -857,6 +861,22 @@ Brasscap Mesa as it plays today, in engine
 
 A railroad town on a mesa above a red canyon, and a train that never stops.
 
+## Ideas · Mirror Salt image description
+
+Mirror Salt as it plays today, in engine
+
+## Ideas · Mirror Salt line
+
+A flooded salt flat at dusk, raced end to end on land-sails, with the Salt Cup to win.
+
+## Ideas · Glowfen image description
+
+Glowfen as it plays today, in engine
+
+## Ideas · Glowfen line
+
+A moonlit mangrove fen of spirit lanterns and slow rafts, with no fights at all.
+
 ## Ideas · note
 
 Pictures: each zone as it plays today, in engine. Lines: where its cleanroom is heading. In development, not live.
@@ -1117,6 +1137,10 @@ Build
 
 The MMO
 
+## Nav · map
+
+Map
+
 ## Nav · home
 
 Project Wildshard
@@ -1129,7 +1153,7 @@ Play now ↗
 
 ## Play page · title
 
-Play · Wildshard
+Play · Project Wildshard
 
 ## Play page · description
 
@@ -1541,7 +1565,7 @@ Next: build a zone of your own →
 
 ## Build page · title
 
-Build a zone · Wildshard
+Build a zone · Project Wildshard
 
 ## Build page · description
 
@@ -1673,7 +1697,7 @@ One verdict after every change: lint, build, the format's checks, a headless run
 
 ## Build · step 6 text
 
-Founding builders upload to the test world: the zone takes a free open plot on the grid and gets its own link. The team places zones on the live world.
+Founding builders upload to the test world: the zone takes a free cell on the ring around today's 5 × 5 and gets its own link. The team places zones on the live world.
 
 # Build page · one pitch to a zone (Mirror Salt)
 
@@ -1903,7 +1927,7 @@ ask for an invite · claim an open plot
 
 ## MMO page · title
 
-The MMO · Wildshard
+The MMO · Project Wildshard
 
 ## MMO page · description
 
@@ -1980,11 +2004,11 @@ Checked, then cooked
 
 ## MMO · flow 4 title
 
-A plot and a link
+A cell and a link
 
 ## MMO · flow 4 text
 
-An upload to the test world takes a free open plot and gets its own link. The team places zones on the live world.
+An upload to the test world takes a free cell on the ring around today's 5 × 5 and gets its own link. The team places zones on the live world.
 
 <!-- The shardfile: docs/SHARDFILE.md ("Shardfile 0.x", its section table), docs/api/SHARDFILE.md (coverage line), the shardfile excerpt in site/facts.json. -->
 
@@ -2211,7 +2235,7 @@ The platform builds each verge from both neighbours' edges, so the seam always m
 ## MMO · grid points
 
 - **The road is free; zones have gates.** At a zone's road entrance a 10 m buffer counts down from 5, "Preparing to enter". Step out and it resets; at 0 the loading screen opens.
-- **A 7 × 7 platform.** The inner 5 × 5 holds today's zones and open plots; a new zone on the test world takes a free plot on the outer ring.
+- **A 7 × 7 platform.** The inner 5 × 5 holds today's zones and open plots; an upload to the test world takes a free cell on the ring around it.
 - **Each zone owns its frame.** Inside, it sets the sky, sun, fog, grade and post.
 
 <!-- The layers: AGENTS.md "Engine layers" (E405), docs/ENGINE.md, src/sdk/cli.ts; MMO-REQUIREMENTS T2–T4; SHARD-PLATFORM M3 (27dd969127, 2026-10-23: every shard at zero custom source, 98,854 lines cut). -->
@@ -2262,7 +2286,7 @@ The format and its checks: what a shardfile may hold, and every refusal.
 
 ## MMO · layers today
 
-**The game is the console, a zone the cartridge:** data, baked art and small sandboxed scripts, run the same way for every zone. Every zone you can play was rebuilt so in October: about 99,000 lines of one-off code, down to zero.
+**The game is the console, a zone the cartridge:** data, baked art and small sandboxed scripts, run the same way for every zone. The first six zones were rebuilt so on {=dateAsData}, about 99,000 lines of one-off code down to zero; the four since were built that way from the start.
 
 <!-- Multiplayer, live since 11-12: meta docs/plans/support/www-refresh/fact-checks.md (engine src/server). -->
 
@@ -2494,6 +2518,10 @@ Fit
 
 pinch to zoom · drag to look around
 
+## Map · desktop hint
+
+scroll the wheel to zoom · drag to look around
+
 ## Map · legend title
 
 Legend
@@ -2554,9 +2582,17 @@ Project Wildshard
 
 # Not found (404.html)
 
+## Not found · browser title
+
+Not found · Project Wildshard
+
 ## Not found · title
 
 Nothing in this cell yet.
+
+## Not found · prompt
+
+cd ~/zones/here
 
 ## Not found · text
 

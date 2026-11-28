@@ -448,12 +448,13 @@ footer { flex-wrap: wrap; }
 #build-chain .note { margin-top: 14px; }
 .b-tree { margin-top: 12px; }
 .b-tree ul { list-style: none; margin: 0; padding: 6px 14px 10px; }
-.b-tree li { padding: 8px 0; border-bottom: 1px dashed rgba(143,227,255,.14); font-size: 15px; line-height: 1.3; color: #c6dbea; }
+.b-tree li { padding: 8px 0 8px 172px; text-indent: -172px; border-bottom: 1px dashed rgba(143,227,255,.14); font-size: 15px; line-height: 1.3; color: #c6dbea; }
 .b-tree li:last-child { border-bottom: 0; }
-.b-tree code { display: block; margin-bottom: 2px; font-family: var(--mono); font-size: 12.5px; color: var(--cyan); }
+.b-tree code { font-family: var(--mono); font-size: 12px; color: var(--cyan); }
+.b-tree li > code:first-child { display: inline-block; width: 172px; margin-right: -.26em; padding-right: 10px; text-indent: 0; font-size: 11px; }
 .b-budgets { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .b-budgets li { padding: 12px 12px 13px; border: 1px solid var(--cyan-line); background: var(--glass); font-size: 14.5px; line-height: 1.3; color: #b3c8d8; }
-.b-budgets li:last-child { grid-column: 1 / -1; }
+.b-budgets li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .b-budgets b { display: block; margin-bottom: 6px; font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: .01em; color: var(--ink); text-shadow: 0 0 14px var(--act-glow); }
 .b-validate { margin-top: 12px; }
 .b-validate .b-refuse { font-size: 10px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(143,227,255,.14); color: #ff7d88; }
@@ -488,14 +489,15 @@ footer { flex-wrap: wrap; }
   .b-chain .sentence .ask { font-size: 18px; }
   .b-chain .tag { font-size: 8.5px; }
   .b-chain p { font-size: 15px; }
-  .b-tree ul { padding: 8px 22px 12px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
-  .b-tree li:nth-last-child(2) { border-bottom: 0; }
-  .b-tree li { font-size: 16.5px; }
+  .b-tree ul { padding: 8px 22px 12px; }
+  .b-tree li { font-size: 16.5px; padding-left: 250px; text-indent: -250px; }
+  .b-tree li > code:first-child { width: 250px; font-size: 13px; }
   .b-budgets { gap: 14px; }
   .b-budgets li { padding: 18px 20px 20px; font-size: 16.5px; }
   .b-budgets b { font-size: 44px; margin-bottom: 8px; }
   .b-text { font-size: 18px; max-width: 52ch; }
   .b-tools { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .b-tools li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .b-tools li { padding: 20px 20px 22px; }
   .b-tools b { font-size: 26px; }
   .b-tools p { font-size: 16.5px; }
@@ -539,7 +541,7 @@ footer { flex-wrap: wrap; }
 .mmo-map .cells .on { fill: rgba(143, 227, 255, .1); stroke: var(--cyan); stroke-width: 6; }
 .mmo-map .cells .plot { fill: rgba(5, 10, 18, .6); stroke-dasharray: 34 22; }
 .mmo-map .entries path { stroke: var(--cyan); stroke-width: 14; fill: none; }
-.mmo-map text { font-family: var(--mono); font-size: 74px; letter-spacing: .08em; text-transform: uppercase; text-anchor: middle; fill: var(--ink); }
+.mmo-map text { font-family: var(--mono); font-size: 56px; letter-spacing: .03em; text-transform: uppercase; text-anchor: middle; fill: var(--ink); }
 .mmo-map .names .p { fill: var(--mute); font-size: 52px; }
 .mmo-map .dim path { stroke: var(--mute); stroke-width: 5; fill: none; }
 .mmo-map .dim text { font-size: 70px; fill: var(--mute); }
@@ -657,7 +659,7 @@ footer { flex-wrap: wrap; }
 .pl-pane:first-child { margin-top: 22px; }
 .pl-touch { display: grid; gap: 18px; padding: 18px 14px 14px; }
 .pl-touch .pl-facts { margin-top: 0; }
-.pl-hud { position: relative; margin: 0 auto; width: min(100%, 230px); aspect-ratio: 402 / 874; container-type: inline-size; overflow: hidden; border: 1.5px solid var(--cyan-line); border-radius: 13cqw;
+.pl-hud { position: relative; margin: 0 auto; width: min(100%, 230px); aspect-ratio: 402 / 874; container-type: inline-size; overflow: hidden; border: 1.5px solid var(--cyan-line); border-radius: 13% / 5.98%;
   background: linear-gradient(90deg, transparent calc(100% - 1px), rgba(143, 227, 255, .05) 0) 0 0 / 12.5cqw 12.5cqw, linear-gradient(transparent calc(100% - 1px), rgba(143, 227, 255, .05) 0) 0 0 / 12.5cqw 12.5cqw, radial-gradient(ellipse at 50% 30%, #13283f, #070e18 75%);
   font-family: var(--mono); text-transform: uppercase; color: var(--ink); }
 .pl-hud::before { content: ""; position: absolute; top: 3cqw; left: 37cqw; width: 26cqw; height: 7.5cqw; border-radius: 4cqw; background: #000; }
@@ -825,10 +827,10 @@ footer { flex-wrap: wrap; }
   .hero.hero2 .pane-body { padding: 18px 18px 16px; }
 }
 
-/* WWW-REFRESH WW7: where it's going. The zone bar above eight cards, four across on a desk. */
+/* WWW-REFRESH WW7: where it's going. The zone bar above the ten zone cards, five across on a desk (WEBSITE-POLISH WP13). */
 #ideas .bar-h { margin: 20px 0 0; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--act); }
 #ideas .grow { margin-top: 8px; }
-@media (min-width: 1024px) { .ideas.saga { grid-template-columns: repeat(4, 1fr); } .ideas.saga .idea b { font-size: 21px; } .ideas.saga .idea span { font-size: 15px; } }
+@media (min-width: 1024px) { .ideas.saga { grid-template-columns: repeat(5, 1fr); gap: 14px; } .ideas.saga .idea { padding: 16px 14px 18px; } .ideas.saga .idea img { width: calc(100% + 28px); margin: -16px -14px 12px; } .ideas.saga .idea b { font-size: 19px; } .ideas.saga .idea span { font-size: 14.5px; } }
 
 /* WWW-REFRESH WW16: each zone card links its game and its repo; the Mirror Salt story under the creator steps */
 .shard h3 .go { display: flex; gap: 6px; }
@@ -840,3 +842,35 @@ footer { flex-wrap: wrap; }
 @media (min-width: 1024px) { .hero.hero2 .gets li { font-size: 17px; } }
 .pl-shard h3 .go { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .pl-shard h3 a.repo { color: var(--mute); border-color: var(--cyan-line); box-shadow: none; }
+
+/* WEBSITE-POLISH (meta 2026-11-28): fixes from Jake's pass over the live site */
+/* WP6: every inline command in the site's mono face, never broken inside itself */
+code { font-family: var(--mono); font-size: .86em; white-space: nowrap; }
+.ask code, .out code, pre code { font-size: inherit; }
+/* WP10: a desk's zone cards share their rows, so paired images and titles start level whatever the prompt's length */
+@media (min-width: 1024px) {
+  .shard { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .shard .ask { align-self: end; }
+}
+/* WP11: the pitch under "One pitch to a zone" has room inside its frame */
+#build-chain .sentence { margin-top: 22px; padding: 14px 14px; }
+#build-chain .sentence .ask { font-size: 14px; }
+@media (min-width: 1024px) {
+  #build-chain .sentence { margin-top: 0; padding: 20px 22px; }
+  #build-chain .sentence .ask { font-size: 18px; }
+}
+/* WP16: each trailer's caption clears its frame's corners; alpha 1 sits beside its line */
+.trailer .trailer-cap { margin: 0; padding: 8px 14px 10px; }
+.trailer-alpha1 { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 12px; align-items: center; max-width: none; }
+.trailer-alpha1 .a1-frame { min-width: 0; }
+.trailer-alpha1 .a1-text .trailer-cap { margin: 0; opacity: 1; color: var(--act); font-family: var(--mono); font-size: 10px; }
+.a1-line { margin: 6px 0 0; font-size: 14.5px; line-height: 1.35; color: #b3c8d8; }
+@media (min-width: 1024px) {
+  .trailer-alpha1 { max-width: 1280px; margin: 28px auto 0; padding-right: 0; grid-template-columns: 420px minmax(0, 1fr); gap: 28px; }
+  .trailer-alpha1 .a1-text .trailer-cap { font-size: 12px; }
+  .a1-line { font-size: 19px; max-width: 40ch; }
+}
+/* WP17: the map's zoom buttons stack down the right edge, clear of the title; the hint names what the device uses */
+.wm-ctl { flex-direction: column; }
+.wm-hint .mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .wm-hint .mouse { display: inline; } .wm-hint .touch { display: none; } }

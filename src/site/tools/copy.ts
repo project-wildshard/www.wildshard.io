@@ -127,3 +127,6 @@ export function unusedCopy(
 ): string[] {
   return [...copy.keys()].filter(k => !used.has(k))
 }
+
+// The pages whose slots it fills (tools/pages.ts, meta WEBSITE-POLISH WP14)
+export { PAGES } from './pages.ts'

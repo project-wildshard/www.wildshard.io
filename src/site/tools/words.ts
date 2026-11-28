@@ -24,6 +24,8 @@ export const RETIRED: readonly Retired[] = [
     pattern: /(?<![\w./@-])(?<!glyph )shards?(?![\w-]|\.\w)/giu,
     instead: 'zone, or shardfile for the file',
   },
+  // WEBSITE-POLISH WP14: a path like ~/shards/here slips past the word above (a / before it)
+  { pattern: /~\/shards?(?![\w-])/giu, instead: 'a zone path, ~/zones' },
   { pattern: /single[- ]player alpha/giu, instead: 'the MMO' },
   {
     pattern: /\bseven (?:shards|zones)\b/giu,
