@@ -941,7 +941,7 @@ We only use your email to send your invite and to tell you when uploads open wid
 
 ## Author · discord button
 
-Discord: coming
+Join the Discord ↗
 
 ## Author · play button
 
