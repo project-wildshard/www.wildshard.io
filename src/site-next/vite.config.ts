@@ -31,7 +31,7 @@ import {
   readPrompts,
   tidySlots,
 } from './tools/assemble.ts'
-import { fillBlocks, fillZones } from './tools/blocks.ts'
+import { fillBlocks, fillZones, journeyFacts } from './tools/blocks.ts'
 import { fillShare } from './tools/share.ts'
 // oxlint-disable-next-line import/max-dependencies -- the build's one config pulls in every step of a page
 import { PARTS, findPages, readCopySet } from './tools/sources.ts'
@@ -48,11 +48,12 @@ async function readText(...parts: readonly string[]): Promise<string> {
   return await readFile(path.join(...parts), 'utf8')
 }
 
-/** The live site's facts, plus {=ZonesWord}: the zone count as a word that starts a sentence */
-function siteFacts(): SiteFacts {
+/** The live site's facts, plus {=ZonesWord} (the zone count as a word) and the journey's dates from journey.json */
+function siteFacts(journey: unknown): SiteFacts {
   const facts = readFacts(path.join(site, 'facts.json'))
   const word = capitalised(facts.text.zonesWord ?? '')
-  return { ...facts, text: { ...facts.text, ZonesWord: word } }
+  const dates = journeyFacts(journey)
+  return { ...facts, text: { ...facts.text, ZonesWord: word, ...dates } }
 }
 
 /** Every pictures/*.json file, parsed */
@@ -70,7 +71,7 @@ async function pictureFiles(): Promise<unknown[]> {
   )
 }
 
-const FACTS = siteFacts()
+const FACTS = siteFacts(JSON.parse(await readText(root, 'journey.json')))
 const MEDIA: unknown = JSON.parse(await readText(site, 'media.json'))
 const PICTURES = readPictures(await pictureFiles())
 const PROMPTS = readPrompts(JSON.parse(await readText(root, 'prompts.json')))
