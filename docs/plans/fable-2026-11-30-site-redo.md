@@ -2,10 +2,10 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-11-30: Jake approved direction D and the rewrite
-> ("D is the right approach", "But yes thats approved"). Ask: A3. Open: SR13
-> waits on Jake to pick a colour theme and okay the bigger look; SR4 and SR5
-> start on that okay; SR2 follows.
+> **State:** in progress, 2026-11-30: Jake approved the rewrite ("But yes thats
+> approved"). Ask: A3. Open: SR13 waits on Jake to okay the home page on the
+> canvas, redone from the six MMO sites he sent; SR4 and SR5 start on that
+> okay; SR2 follows.
 
 ## Why
 
@@ -27,28 +27,32 @@ Surveyed 2026-11-30 at `fd2127c`.
 - The look to replace: navy ground, Rajdhani, terminal panes, corner
   brackets, a violet accent.
 - The design canvas: <https://claude.ai/artifact/VNvMhVzn2AUzA5gSGuGeFd>.
-  It holds direction D only (Jake dropped A, B and C): the picture
-  fills the hero, a coloured panel cuts in at an angle for the builder
-  half, the name splits across the seam, and the live 5 x 5 grid sits
-  on the seam as the picker (a zone swaps the picture and its sentence;
-  an open plot shows the builder's side). Below it: ten zones as one
-  strip that opens on hover, Play it and Build it side by side, what
-  the MMO gives a zone, the map, the full footer.
-- Jake on the look, 2026-11-30: "All the D variants still have so much
-  white & black" and "lets go a bit bigger and bit more Oomph", after
-  the sites of Guild Wars 2, Black Desert, World of Warcraft, Crimson
-  Desert, Where Winds Meet and Genshin Impact. So: no white or black
-  grounds, and pictures that fill their section.
-- Jake on the first full-colour round, 2026-11-30: "i see the amazingly
-  bright colors from far and want to kill you" and "its not a fucking
-  spots energy drink". The product is "a fucking cool open ended MMO
-  anyone can build with claude code for game devs and game players and
-  nerds". So: deep grounds, one gold accent, no candy colours, no
-  all-capitals poster face. Headlines are Bricolage Grotesque; the
-  sentences and commands are in a mono face (Martian Mono).
-- Colours are twelve tokens (two grounds, their text colours, a play
-  colour, a line colour). The canvas source is in meta
-  `tmp/fable-www-redo/canvas/project/Seam.dc.html` until SR2 closes.
+  It holds one home page, redone from scratch on 2026-11-30 from
+  screenshots of the six MMO sites Jake sent (Guild Wars 2, Black
+  Desert, World of Warcraft, Crimson Desert, Where Winds Meet, Genshin
+  Impact). What those sites share, and what the page copies: one
+  full-bleed picture carries the colour; a centred name, one line and
+  two buttons sit on it; the chrome is a deep night blue with cream
+  text, one gold button and one teal button; every section sits on a
+  game picture, with no flat colour fields.
+- The page, top to bottom: a bar with the pages, the socials and a gold
+  Play tab; the hero, with ten zone thumbnails that swap the picture
+  and show the sentence that made that zone; for players; for builders
+  (the three CLI steps); ten zones edge to edge; what the MMO gives a
+  zone; the map; a closing picture with both buttons; the full footer.
+- Rejected on the way, in Jake's words: direction D (a split hero) on
+  white and black ("so much white & black"), on bright grounds ("its
+  not a fucking spots energy drink") and on deep two-colour grounds
+  ("the fuck is with these colors"). The product is "a fucking cool
+  open ended MMO anyone can build with claude code for game devs and
+  game players and nerds".
+- Type: Marcellus for headlines, Alegreya Sans for text, IBM Plex Mono
+  for sentences and commands. Colours are seven tokens: night, cream,
+  tan, mute, gold, teal, rule.
+- The canvas source is meta `tmp/fable-www-redo/canvas/project/Home.dc.html`
+  until SR2 closes. `preview.py` and `shot.sh` beside it render it to a
+  plain page and a screenshot, so a change is looked at before Jake
+  sees it.
 - What stays: the Vite static build, the Cloudflare Worker and its
   deploy gate, `facts.json` and its refresh, one copy file filled into
   templates, the retired-words test. What goes: every template, the
@@ -59,7 +63,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | Row | Work | Done when |
 |---|---|---|
 | SR1 | Jake picks a direction | done: artboard D, the combo of A and B (Jake, 2026-11-30: "D is the right approach") |
-| SR13 | A custom colour theme (Jake: "we want to change the color theme and make a custom theme"). D is on the canvas in four deep colour themes: Lagoon, Garnet, Amethyst, Bronze | waiting on Jake: his pick, or the colours he names, is in this plan and in the tokens |
+| SR13 | The look (Jake: "we want to change the color theme and make a custom theme", then "redo it again from scratch based on the real reference MMO sites"). The redone home page is on the canvas | waiting on Jake: he okays the page, or his changes are in the canvas source and in this plan |
 | SR2 | Design Play, Build, The MMO and Map on the canvas in that direction, each at 1440 and 402 wide | Jake has approved each artboard |
 | SR3 | New media: `tools/capture.ts` shoots one 16:9 still and one square tile per zone from fixed cameras, and a short loop for four zones | ten stills, ten tiles and four loops in `public/media/`, each named by zone, made by one command |
 | SR4 | `src/site-next/`: tokens, one stylesheet, the header and footer as one shared partial | `site:build:next` builds; the footer link test passes for every link in Seams |
@@ -75,7 +79,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 Milestones: design (SR1 to SR3, SR13), build (SR4 to SR10), cut over (SR11, SR12).
 SR4 and SR5 start when Jake okays the bigger look: the home layout moved
 twice on 2026-11-30, and a look is his call. Colours are tokens, so a later
-theme change moves values only.
+colour change moves values only.
 
 ## Seams
 
@@ -103,8 +107,8 @@ are present. SR12 repeats it against wildshard.io.
 
 ## Open decisions for Jake
 
-1. The colour theme (SR13): Lagoon, Garnet, Amethyst, Bronze or colours
-   he names. Recommended: Lagoon.
+1. The look (SR13): the redone home page on the canvas. Recommended:
+   build from it.
 2. Media: captures from the MMO only, or the clean room games too,
    each labelled. Recommended: both, labelled.
 3. Which sites the footer lists: staging and drafts in or out.

@@ -36,3 +36,17 @@ The site is for game devs, players and nerds.
   game pictures carry the brightness.
 - The all-capitals poster face is out; headlines are Bricolage
   Grotesque and the sentences are in a mono face.
+
+## Evening: redone from scratch, from the real sites
+
+Three colour rounds failed because each was picked blind. Jake: "cant
+you just redo it again from scratch based on the real reference MMO
+sites".
+
+- Screenshotted the six MMO sites he sent. They agree: one full-bleed
+  picture carries the colour, a centred name and two buttons sit on it,
+  and no section is a flat colour field.
+- The home page on the canvas is rebuilt that way, with our own zone
+  pictures behind every section.
+- A small script now renders the canvas source to a plain page and a
+  screenshot, so every change is looked at before he sees it.
