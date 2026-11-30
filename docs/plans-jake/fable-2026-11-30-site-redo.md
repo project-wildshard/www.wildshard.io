@@ -147,7 +147,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR4 | `src/site-next/`: the base | done 07b1526 |
 | SR5 | Home in `site-next` | done 7adc7aa |
 | SR6 | Play page | done 248e1c5 |
-| SR7 | Build page | e2e as SR5; the three commands match `COPY.md`'s |
+| SR7 | Build page | done d772606 |
 | SR8 | The MMO page, with the questions | done 67bfcc0 |
 | SR9 | Map page: the zoom tiles in the new frame | done ba974e0 |
 | SR10 | 404, favicon, five share images in the new look | done 583c638 |
@@ -282,6 +282,15 @@ are present. SR12 repeats it against wildshard.io.
   footer.
 - D18, a default (SR5): Alpha 1 · October sits under the alpha 2
   trailer in a smaller frame, on a dark panel so it reads on the beach.
+- D19, a default (SR7): Build runs hero (the first command, with
+  Copy), the three steps, Upload your zone beside the grid, what a zone
+  gets, Mirror Salt, the template and its shard.json, the budgets, where
+  next. The live example session, the You and Your agent boxes and the
+  tools list are cut; the CLI, format and one-shot lines go to where next.
+- D20, a default (SR7): the grid to scale is `<!--gen:grid-->` from
+  `tools/grid.ts` (through `tools/blocks.ts`), its names as HTML over
+  the SVG so they wrap on a phone; the shard.json excerpt is a port in
+  `tools/shardfile.ts`, as the live one sits inside its vite config.
 - D19, a default (SR6): Play's hero sits on the Driftwood pier, an MMO
   capture, so the Driftwood band's clean room still is not shown twice;
   a row of the ten zone names under it links to their bands.
