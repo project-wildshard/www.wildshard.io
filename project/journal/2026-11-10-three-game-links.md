@@ -17,4 +17,4 @@ Friends grid, sign-in, the public grid of 25 shards, then uploads.
 
 games.test.ts fails if a template names a game address itself or the
 three links drift. The redesign (WWW-PLAN W3 to W6) stays parked.
-Meta plan: docs/plans/WWW-PLAN.md.
+Meta plan: docs/plans-jake/WWW-PLAN.md.

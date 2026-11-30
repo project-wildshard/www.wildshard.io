@@ -1130,7 +1130,7 @@ Ten zones on one grid, each its own world and its own look, with other players i
 - Ride a horse you broke yourself, a land-sail, a log raft or the hoverboard.
 - Follow each quest to its boss, with other players, chat and voice.
 
-# Play page · every zone in full (source: meta docs/plans/support/www-refresh/fact-checks.md, each zone's own src/)
+# Play page · every zone in full (source: meta docs/plans-jake/support/www-refresh/fact-checks.md, each zone's own src/)
 
 <!-- Names, images and the Play links are the home page's entries; each zone also links its repo. Each "facts" line starts with its **label**. -->
 
@@ -1411,7 +1411,7 @@ desktop · keyboard and mouse
 
 Most keys can be rebound in Settings, on desktop.
 
-# Play page · live today, coming next (source: meta docs/plans/support/www-refresh/fact-checks.md)
+# Play page · live today, coming next (source: meta docs/plans-jake/support/www-refresh/fact-checks.md)
 
 ## Play · next question
 
@@ -1893,7 +1893,7 @@ How the MMO works.
 
 The technical side, for builders and the curious: what a zone is made of, how zones become one world, and how far along the road we are.
 
-<!-- Every claim on this page comes from a doc or the code: meta docs/plans/support/www-refresh/fact-checks.md, surveyed 2026-11-27.
+<!-- Every claim on this page comes from a doc or the code: meta docs/plans-jake/support/www-refresh/fact-checks.md, surveyed 2026-11-27.
      {=name} numbers come from facts.json; docs/dev.md says what writes it and what is kept by hand. -->
 
 ## MMO · status
@@ -2236,7 +2236,7 @@ The format and its checks: what a shardfile may hold, and every refusal.
 
 **The game is the console, a zone the cartridge:** data, baked art and small sandboxed scripts, run the same way for every zone. The first six zones were rebuilt so on {=dateAsData}, about 99,000 lines of one-off code down to zero; the four since were built that way from the start.
 
-<!-- Multiplayer, live since 11-12: meta docs/plans/support/www-refresh/fact-checks.md (engine src/server). -->
+<!-- Multiplayer, live since 11-12: meta docs/plans-jake/support/www-refresh/fact-checks.md (engine src/server). -->
 
 ## MMO · together question
 

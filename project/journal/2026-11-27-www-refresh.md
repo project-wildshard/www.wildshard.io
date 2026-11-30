@@ -1,7 +1,7 @@
 # The wildshard.io refresh (meta WWW-REFRESH)
 
 Jake, 11-27: bring the site current: copy, facts, timeline, vision.
-One plan, in meta `docs/plans/2026-11-27-opus-www-refresh-PLAN.md`;
+One plan, in meta `docs/plans-jake/2026-11-27-opus-www-refresh-PLAN.md`;
 his four calls are J535 (two doors, zone, ship alpha 2, the cleanroom
 saga in place of Coming worlds).
 

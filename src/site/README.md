@@ -1,6 +1,6 @@
 # site/ — the Project Wildshard home page
 
-The marketing site ([MARKETING-SITE](../docs/plans/MARKETING-SITE.md), E465): the story of the MMO, the shards you can
+The marketing site ([MARKETING-SITE](../docs/plans-jake/MARKETING-SITE.md), E465): the story of the MMO, the shards you can
 play today, how a shard is made in Claude Code, and the author door. The fourth website in this repo, next to the game,
 `admin/` and `drafts/`. It imports nothing from the game layers.
 

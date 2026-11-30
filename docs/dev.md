@@ -47,7 +47,7 @@ goes in `tmp/<task>/` and is deleted when done.
 - `src/e2e/`: Playwright smoke test (CI).
 - `src/scripts/`: this repo's own tooling, plain JS; the kit's scripts
   sit in `src/scripts/.kit/` and its tests in `src/test/.kit/` (repo-kit).
-- `docs/`: living docs. `docs/plans/` is the queue, `docs/tasks/asks/`
+- `docs/`: living docs. `docs/plans-jake/` is the queue, `docs/tasks/asks/`
   the receipts.
 - `project/`: history. `journal/`, `origins/` (the meta-repo plans this
   repo came from), `archive/`.
