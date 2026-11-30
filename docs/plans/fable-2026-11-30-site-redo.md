@@ -3,9 +3,9 @@
 > Written by: Claude
 
 > **State:** in progress, 2026-11-30: Jake approved the rewrite ("But yes thats
-> approved"). Ask: A3. Open: SR13 waits on Jake to okay the home page on the
-> canvas, redone from the six MMO sites he sent; SR4 and SR5 start on that
-> okay; SR2 follows.
+> approved") and called the redone home page "better". Ask: A3. Open: SR13
+> waits on Jake to pick between three versions of it on the canvas; SR4 and
+> SR5 start on that pick; SR2 follows.
 
 ## Why
 
@@ -35,7 +35,16 @@ Surveyed 2026-11-30 at `fd2127c`.
   two buttons sit on it; the chrome is a deep night blue with cream
   text, one gold button and one teal button; every section sits on a
   game picture, with no flat colour fields.
-- The page, top to bottom: a bar with the pages, the socials and a gold
+- Jake, on that page: "Yeah better, lets do 3 differen t versions for me
+  to look at". The canvas holds three, all on the same rules. A: one
+  landscape fills the hero with the name in the middle, and ten
+  thumbnails swap the picture (described below). B: all ten zones
+  stand side by side as the hero, the name is cut in engraved capitals
+  (Cinzel), the ground is warm brown, and players and builders are two
+  tall pictures side by side. C: the headline sits on the left of a
+  night city with the sentence that made it, in a modern face (Sora),
+  with cards for the play links, the build steps and the zones.
+- Version A, top to bottom: a bar with the pages, the socials and a gold
   Play tab; the hero, with ten zone thumbnails that swap the picture
   and show the sentence that made that zone; for players; for builders
   (the three CLI steps); ten zones edge to edge; what the MMO gives a
@@ -49,8 +58,8 @@ Surveyed 2026-11-30 at `fd2127c`.
 - Type: Marcellus for headlines, Alegreya Sans for text, IBM Plex Mono
   for sentences and commands. Colours are seven tokens: night, cream,
   tan, mute, gold, teal, rule.
-- The canvas source is meta `tmp/fable-www-redo/canvas/project/Home.dc.html`
-  until SR2 closes. `preview.py` and `shot.sh` beside it render it to a
+- The canvas source is meta `tmp/fable-www-redo/canvas/project/`
+  (`Home`, `Mosaic` and `Night`, each a `.dc.html`) until SR2 closes. `preview.py` and `shot.sh` beside it render it to a
   plain page and a screenshot, so a change is looked at before Jake
   sees it.
 - What stays: the Vite static build, the Cloudflare Worker and its
@@ -63,7 +72,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | Row | Work | Done when |
 |---|---|---|
 | SR1 | Jake picks a direction | done: artboard D, the combo of A and B (Jake, 2026-11-30: "D is the right approach") |
-| SR13 | The look (Jake: "we want to change the color theme and make a custom theme", then "redo it again from scratch based on the real reference MMO sites"). The redone home page is on the canvas | waiting on Jake: he okays the page, or his changes are in the canvas source and in this plan |
+| SR13 | The look (Jake: "redo it again from scratch based on the real reference MMO sites", then "Yeah better, lets do 3 differen t versions"). Versions A, B and C of the home page are on the canvas | waiting on Jake: he picks one or names a mix, and that page is the one left on the canvas and described in this plan |
 | SR2 | Design Play, Build, The MMO and Map on the canvas in that direction, each at 1440 and 402 wide | Jake has approved each artboard |
 | SR3 | New media: `tools/capture.ts` shoots one 16:9 still and one square tile per zone from fixed cameras, and a short loop for four zones | ten stills, ten tiles and four loops in `public/media/`, each named by zone, made by one command |
 | SR4 | `src/site-next/`: tokens, one stylesheet, the header and footer as one shared partial | `site:build:next` builds; the footer link test passes for every link in Seams |
@@ -107,8 +116,8 @@ are present. SR12 repeats it against wildshard.io.
 
 ## Open decisions for Jake
 
-1. The look (SR13): the redone home page on the canvas. Recommended:
-   build from it.
+1. The look (SR13): version A, B or C on the canvas, or a mix.
+   Recommended: A, with the ten-zone hero from B if he wants more.
 2. Media: captures from the MMO only, or the clean room games too,
    each labelled. Recommended: both, labelled.
 3. Which sites the footer lists: staging and drafts in or out.

@@ -50,3 +50,14 @@ sites".
   pictures behind every section.
 - A small script now renders the canvas source to a plain page and a
   screenshot, so every change is looked at before he sees it.
+
+## Three versions to pick from
+
+Jake called the redone page better and asked for three versions.
+
+- A is the page he saw: one landscape, the name in the middle.
+- B puts all ten zones side by side as the hero, on a warm brown
+  ground, with players and builders as two tall pictures.
+- C puts the headline on the left of a night city, in a modern face,
+  and uses cards below.
+- Each was rendered and looked at before it went on the canvas.
