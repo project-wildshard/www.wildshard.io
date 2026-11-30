@@ -26,3 +26,13 @@ bigger and bit more Oomph" after six MMO sites.
   a play colour, as twelve tokens. Four themes are up for his pick.
 - The build waits on his okay of the look. The layout moved twice in
   an hour, and a look is his call.
+
+## Later again: the bright themes were wrong
+
+Jake on the full-colour round: "its not a fucking spots energy drink".
+The site is for game devs, players and nerds.
+
+- The four themes are now deep grounds with one gold accent, and the
+  game pictures carry the brightness.
+- The all-capitals poster face is out; headlines are Bricolage
+  Grotesque and the sentences are in a mono face.

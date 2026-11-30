@@ -38,8 +38,14 @@ Surveyed 2026-11-30 at `fd2127c`.
   white & black" and "lets go a bit bigger and bit more Oomph", after
   the sites of Guild Wars 2, Black Desert, World of Warcraft, Crimson
   Desert, Where Winds Meet and Genshin Impact. So: no white or black
-  grounds, a condensed poster face (Anton) for every headline, and
-  pictures that fill their section.
+  grounds, and pictures that fill their section.
+- Jake on the first full-colour round, 2026-11-30: "i see the amazingly
+  bright colors from far and want to kill you" and "its not a fucking
+  spots energy drink". The product is "a fucking cool open ended MMO
+  anyone can build with claude code for game devs and game players and
+  nerds". So: deep grounds, one gold accent, no candy colours, no
+  all-capitals poster face. Headlines are Bricolage Grotesque; the
+  sentences and commands are in a mono face (Martian Mono).
 - Colours are twelve tokens (two grounds, their text colours, a play
   colour, a line colour). The canvas source is in meta
   `tmp/fable-www-redo/canvas/project/Seam.dc.html` until SR2 closes.
@@ -53,7 +59,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | Row | Work | Done when |
 |---|---|---|
 | SR1 | Jake picks a direction | done: artboard D, the combo of A and B (Jake, 2026-11-30: "D is the right approach") |
-| SR13 | A custom colour theme (Jake: "we want to change the color theme and make a custom theme"). D is on the canvas in four full-colour themes: Canopy, Tide, Dusk, Neon | waiting on Jake: his pick, or the colours he names, is in this plan and in the tokens |
+| SR13 | A custom colour theme (Jake: "we want to change the color theme and make a custom theme"). D is on the canvas in four deep colour themes: Lagoon, Garnet, Amethyst, Bronze | waiting on Jake: his pick, or the colours he names, is in this plan and in the tokens |
 | SR2 | Design Play, Build, The MMO and Map on the canvas in that direction, each at 1440 and 402 wide | Jake has approved each artboard |
 | SR3 | New media: `tools/capture.ts` shoots one 16:9 still and one square tile per zone from fixed cameras, and a short loop for four zones | ten stills, ten tiles and four loops in `public/media/`, each named by zone, made by one command |
 | SR4 | `src/site-next/`: tokens, one stylesheet, the header and footer as one shared partial | `site:build:next` builds; the footer link test passes for every link in Seams |
@@ -97,8 +103,8 @@ are present. SR12 repeats it against wildshard.io.
 
 ## Open decisions for Jake
 
-1. The colour theme (SR13): Canopy, Tide, Dusk, Neon or colours he
-   names. Recommended: Tide.
+1. The colour theme (SR13): Lagoon, Garnet, Amethyst, Bronze or colours
+   he names. Recommended: Lagoon.
 2. Media: captures from the MMO only, or the clean room games too,
    each labelled. Recommended: both, labelled.
 3. Which sites the footer lists: staging and drafts in or out.
