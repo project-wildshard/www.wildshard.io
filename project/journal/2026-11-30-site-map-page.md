@@ -32,3 +32,14 @@ view.
 Other lanes' half-written pages in the shared checkout break a build
 of the whole tree, so this lane built from `git archive HEAD` plus its
 own files under `tmp/`.
+
+## Share images (SR10)
+
+Four of the five pages belong to other lanes, so no template names its
+own share image. `tools/share.ts` maps a page to `og-<name>.jpg`
+(`home` for `index.html`, the folder name otherwise) and, when that
+file is in `public/`, the build adds `og:image`, its size and the
+`twitter:card` tags before `</head>`. A page needs nothing but its
+`og:title`, `og:description` and `og:url`; the 404 has no image and so
+gets no tags. The config is a shared file, so its two-line hook went
+in a commit of its own.
