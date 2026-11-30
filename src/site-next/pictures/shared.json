@@ -1,9 +1,17 @@
 {
-  "$doc": "Every picture the new site shows, by name. A template writes %pic:<name>% where a path goes, and the build fills it from here and stops on a name with no entry. To swap a picture, change its path here and nothing else. Zones go by the slug the API serves. still/ is a wide 16:9 picture (a hero, a section ground, a zone card); tile/ is the small square in the hero's zone picker.",
+  "$doc": "The pictures every page may show, by name: each zone's still and tile, and the map. A template writes %pic:<name>% where a path goes; the build fills it from pictures/*.json (this file and one a page) and stops on a name with no entry or a name in two files. To swap a picture, change its path here and nothing else. Zones go by the slug the API serves. still/ is a wide 16:9 picture (a hero, a section ground, a zone card); tile/ is the small square in home's zone picker. A picture from a zone's clean room game is an object with cleanroom: true and its showcase.wildshard.io slug: %picnote:<name>% then draws the caption that says so and links to its page. Every other picture is a capture from the MMO.",
   "still/nalati-grasslands": "/media/wide-nalati.webp",
   "still/nine-dragon-stack": "/media/wide-ninedragon.webp",
-  "still/far-reach": "/media/wide-skyreach.webp",
-  "still/driftwood-isle": "/media/wide-driftwood.webp",
+  "still/far-reach": {
+    "file": "/media/wide-skyreach-cleanroom.webp",
+    "cleanroom": true,
+    "showcase": "sky-reach"
+  },
+  "still/driftwood-isle": {
+    "file": "/media/wide-driftwood-cleanroom.webp",
+    "cleanroom": true,
+    "showcase": "driftwood"
+  },
   "still/pine-hollow": "/media/wide-pine.webp",
   "still/sunscar-dunes": "/media/wide-dunes.webp",
   "still/brasscap-mesa": "/media/wide-brasscap.webp",
@@ -20,7 +28,6 @@
   "tile/mirror-salt": "/media/tile-mirrorsalt.webp",
   "tile/glowfen": "/media/tile-glowfen.webp",
   "tile/mossgate": "/media/tile-mossgate.webp",
-  "ground/pier": "/media/wide-pier.webp",
   "ground/close": "/media/wide-mirrorsalt.webp",
   "map": "/media/map.webp"
 }

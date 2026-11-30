@@ -1,17 +1,35 @@
 // How a page of the new site is put together before its words go in (meta site-redo SR4). The words themselves come
-// from COPY.md through ../site/tools/copy.ts, as on the old site.
+// from copy/*.md through ../site/tools/copy.ts, as on the old site.
 //   <!--part:name-->     a shared part, parts/<name>.html (fillParts)
-//   %pic:name%           a picture's path, from pictures.json (fillPictures): the one place a file name is written
+//   %pic:name%           a picture's path, from pictures/*.json (fillPictures): the one place a file name is written
+//   %picnote:name%       the caption a clean room picture carries ("in development", linking to its showcase page);
+//                        nothing for a capture from the MMO
+//   %cleanroom:name%     that caption's link, or nothing: for a script that swaps pictures
+//   %prompt:slug%        the sentence shown with a zone, from prompts.json (SR16 swaps that file)
 //   %PLAY_URL%           the live MMO; %EXPLORE_URL% and %STAGING_URL% the other two games (fillLinks, ../site/tools/games.ts)
 //   data-bar href="/x/"  a bar link; the page it names gets aria-current="page" (markCurrent)
 
 import { GAMES, fillGames } from '../../site/tools/games.ts'
+import { esc } from '../../site/tools/trailers.ts'
+
+/** A picture: its path, and its showcase page when it comes from the zone's clean room game */
+interface Picture {
+  readonly file: string
+  readonly showcase: string | undefined
+}
 
 const PART = /<!--part:(?<name>[a-z-]+)-->/gu
 const PICTURE = /%pic:(?<name>[\w/.-]+)%/gu
+const PICTURE_NOTE = /%picnote:(?<name>[\w/.-]+)%/gu
+const CLEANROOM = /%cleanroom:(?<name>[\w/.-]+)%/gu
+const PROMPT = /%prompt:(?<slug>[a-z-]+)%/gu
 const INDEX = /index\.html$/u
-const LEFTOVER = /<!--part:[^>]*-->|%pic:[^%]*%|%[A-Z][A-Z0-9_]*%/u
+const LEFTOVER =
+  /<!--(?:part|gen):[^>]*-->|%(?:pic|picnote|cleanroom|prompt):[^%]*%|%[A-Z][A-Z0-9_]*%/u
 const FIRST_LETTER = /^\p{Ll}/u
+const SLOT = /\{\{[^{}]+\}\}/gu
+const SPACES = /\s+/gu
+const SHOWCASE = 'https://showcase.wildshard.io/zone/'
 
 /** The page with each <!--part:name--> replaced by its part; a part may not hold another */
 function fillParts(html: string, parts: ReadonlyMap<string, string>): string {
@@ -24,32 +42,140 @@ function fillParts(html: string, parts: ReadonlyMap<string, string>): string {
   })
 }
 
-/** The page with each %pic:name% replaced by its path in pictures.json */
-function fillPictures(
-  html: string,
-  pictures: Readonly<Record<string, string>>,
-): string {
-  return html.replaceAll(PICTURE, (_match: string, name: string): string => {
-    const found = pictures[name]
-    if (found === undefined) {
-      throw new Error(`site-next: no picture "${name}" in pictures.json`)
-    }
-    return found
-  })
+/** One picture by name, or an error naming the files it should be in */
+function picture(
+  pictures: ReadonlyMap<string, Picture>,
+  name: string,
+): Picture {
+  const found = pictures.get(name)
+  if (found === undefined) {
+    throw new Error(`site-next: no picture "${name}" in pictures/*.json`)
+  }
+  return found
 }
 
-/** The entries of pictures.json, without its $doc note */
-function readPictures(raw: unknown): Record<string, string> {
-  const out: Record<string, string> = {}
-  if (typeof raw !== 'object' || raw === null) {
-    return out
+/** The link to a clean room picture's showcase page, or nothing for a capture from the MMO */
+function cleanroomLink(found: Picture): string {
+  return found.showcase === undefined ? '' : `${SHOWCASE}${found.showcase}/`
+}
+
+/** The page with each %pic:%, %picnote:% and %cleanroom:% filled from the pictures */
+function fillPictures(
+  html: string,
+  pictures: ReadonlyMap<string, Picture>,
+): string {
+  return html
+    .replaceAll(PICTURE_NOTE, (_match: string, name: string): string => {
+      const link = cleanroomLink(picture(pictures, name))
+      return link === ''
+        ? ''
+        : `<a class="note" href="${link}">{{Pictures · clean room}}</a>`
+    })
+    .replaceAll(CLEANROOM, (_match: string, name: string): string =>
+      cleanroomLink(picture(pictures, name)),
+    )
+    .replaceAll(
+      PICTURE,
+      (_match: string, name: string): string => picture(pictures, name).file,
+    )
+}
+
+/** One entry of a pictures file: a path, or an object with the path and its clean room's showcase slug */
+function readPicture(name: string, value: unknown): Picture {
+  if (typeof value === 'string') {
+    return { file: value, showcase: undefined }
   }
-  for (const [name, value] of Object.entries(raw)) {
-    if (typeof value === 'string' && !name.startsWith('$')) {
-      out[name] = value
+  if (
+    typeof value === 'object' &&
+    value !== null &&
+    'file' in value &&
+    typeof value.file === 'string'
+  ) {
+    const isCleanroom = 'cleanroom' in value && value.cleanroom === true
+    const showcase =
+      'showcase' in value && typeof value.showcase === 'string'
+        ? value.showcase
+        : undefined
+    if (isCleanroom && showcase === undefined) {
+      throw new Error(
+        `site-next: the clean room picture "${name}" needs its showcase slug`,
+      )
+    }
+    return { file: value.file, showcase: isCleanroom ? showcase : undefined }
+  }
+  throw new Error(
+    `site-next: the picture "${name}" is neither a path nor { file }`,
+  )
+}
+
+/** Every pictures file's entries as one map, without the $doc notes; a name in two files stops the build */
+function readPictures(files: readonly unknown[]): Map<string, Picture> {
+  const out = new Map<string, Picture>()
+  for (const raw of files) {
+    if (typeof raw === 'object' && raw !== null) {
+      const named = Object.entries(raw).filter(
+        ([name]: readonly [string, unknown]): boolean => !name.startsWith('$'),
+      )
+      for (const [name, value] of named) {
+        if (out.has(name)) {
+          throw new Error(
+            `site-next: the picture "${name}" is in two pictures files`,
+          )
+        }
+        out.set(name, readPicture(name, value))
+      }
     }
   }
   return out
+}
+
+/** One zone's sentence in prompts.json, or undefined for the $doc note */
+function promptOf(value: unknown): string | undefined {
+  if (
+    typeof value === 'object' &&
+    value !== null &&
+    'prompt' in value &&
+    typeof value.prompt === 'string'
+  ) {
+    return value.prompt
+  }
+  return undefined
+}
+
+/** The sentence shown with each zone, by slug, from prompts.json */
+function readPrompts(raw: unknown): Map<string, string> {
+  const out = new Map<string, string>()
+  if (typeof raw !== 'object' || raw === null) {
+    return out
+  }
+  for (const [slug, value] of Object.entries(raw)) {
+    const prompt = promptOf(value)
+    if (prompt !== undefined) {
+      out.set(slug, prompt)
+    }
+  }
+  return out
+}
+
+/** The page with each %prompt:slug% filled, safe in text and in an attribute */
+function fillPrompts(
+  html: string,
+  prompts: ReadonlyMap<string, string>,
+): string {
+  return html.replaceAll(PROMPT, (_match: string, slug: string): string => {
+    const prompt = prompts.get(slug)
+    if (prompt === undefined) {
+      throw new Error(`site-next: no prompt for "${slug}" in prompts.json`)
+    }
+    return esc(prompt)
+  })
+}
+
+/** The page with each {{…}} slot on one line: the formatter (oxfmt, in pnpm check) wraps a long slot like any text */
+function tidySlots(html: string): string {
+  return html.replaceAll(SLOT, (slot: string): string =>
+    slot.replaceAll(SPACES, ' '),
+  )
 }
 
 /** The page with the three game addresses filled in */
@@ -86,7 +212,11 @@ export {
   fillLinks,
   fillParts,
   fillPictures,
+  fillPrompts,
   leftover,
   markCurrent,
   readPictures,
+  readPrompts,
+  tidySlots,
 }
+export type { Picture }

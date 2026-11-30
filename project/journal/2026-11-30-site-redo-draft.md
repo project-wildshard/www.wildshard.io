@@ -113,3 +113,34 @@ The new site now builds from `src/site-next/`, which nothing deploys.
   end of The MMO page, and real first prompts from the clean rooms in
   place of the sentences I wrote. Two research rows follow, SR16 and
   SR17.
+
+## SR5: home in site-next, and one set of files a page
+
+> Written by: Claude (lane opus-www-base), 2026-11-30.
+
+- Home is version A with builders straight under the hero (D7), then
+  players. The players' frame holds the alpha 2 trailer as a plain
+  video with its poster and no autoplay; Alpha 1 · October sits below
+  it in a smaller frame on a dark panel, so it reads on the bright
+  beach.
+- The hero's ten thumbnails swap the picture, the zone's name, its
+  sentence and the Play door's zone with a few lines of plain script.
+  With script off each thumbnail is a link to that zone's card, and
+  the page still reads.
+- The wall shows every zone's sentence with no hover. The sentences
+  live in one file, `prompts.json`, which home and Play both read; the
+  SR16 lane has already swapped in the real ones from the record.
+- The clean room pictures are back for Sky Reach and Driftwood Isle,
+  each with a small caption, "Clean room game · in development",
+  linked to its showcase page. The caption follows a `cleanroom` flag
+  on the picture, so a picture without it must be an MMO capture.
+- So four page lanes can build at once in one checkout, every page now
+  has its own files: `copy/<page>.md`, `pages/<page>.css`,
+  `pictures/<page>.json` and its template, found on disk. Headings are
+  one set across the copy files, and a heading in two files stops the
+  build. `src/site-next/README.md` says which files a lane makes and
+  which it leaves alone.
+- e2e runs home at 1440 and 402: no sideways scroll, a Play and a
+  Build link in the first 900 px, picking a zone swaps the picture and
+  the sentence, the clean room caption shows, and script off still
+  reads.

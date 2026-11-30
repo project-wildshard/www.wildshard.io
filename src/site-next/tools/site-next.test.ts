@@ -5,29 +5,44 @@ import { before, test } from 'node:test'
 
 import { build } from 'vite'
 
-import { parseCopy } from '../../site/tools/copy.ts'
 import {
   TITLE_SUFFIX,
   templateWords,
   titleSlot,
 } from '../../site/tools/pages.ts'
 import { retiredWords } from '../../site/tools/words.ts'
-import { fillParts, fillPictures, leftover, markCurrent } from './assemble.ts'
-import { PAGES, PARTS } from './pages.ts'
+import {
+  fillParts,
+  fillPictures,
+  leftover,
+  markCurrent,
+  readPictures,
+  readPrompts,
+  tidySlots,
+} from './assemble.ts'
+import { PARTS, findPages, readCopySet } from './sources.ts'
+import { ZONES } from './zones.ts'
 
 // Meta site-redo SR4: the new site builds, and its one footer carries every link the plan's Seams list. The checks the
-// live site keeps on its own pages (no words outside COPY.md, one title ending, no retired word) run here too.
+// live site keeps on its own pages (no words outside copy/, one title ending, no retired word) run here too, over
+// every copy file and the zone sentences.
 const ROOT = path.join(import.meta.dirname, '..')
 const DIST = path.join(ROOT, 'dist')
 const HREF = /href="(?<href>[^"]+)"/gu
 const FOOTER = /<footer[\s\S]*?<\/footer>/u
-const OUTSIDE = /<(?:link|script)[^>]+(?:href|src)="(?<url>https?:[^"]+)"/gu
+// What the browser fetches on its own: stylesheets, fonts and other preloads, icons, scripts and pictures (a canonical
+// or og: address is fetched by no one)
+const OUTSIDE =
+  /<(?:link(?=[^>]*rel="(?:stylesheet|preload|modulepreload|preconnect|icon)")[^>]*href|script[^>]*src|img[^>]*src|source[^>]*src)="(?<url>https?:[^"]+)"/gu
+const TOKEN = /%(?:pic|picnote|cleanroom|prompt):[^%]*%/gu
 
 const read = (file: string): string =>
-  readFileSync(path.join(ROOT, file), 'utf8')
+  tidySlots(readFileSync(path.join(ROOT, file), 'utf8'))
 const built = (page: string): string =>
   readFileSync(path.join(DIST, page), 'utf8')
-const copy = parseCopy(read('COPY.md'))
+const PAGES = await findPages(ROOT)
+const COPY = await readCopySet(path.join(ROOT, 'copy'))
+const PROMPTS = readPrompts(JSON.parse(read('prompts.json')))
 
 /** The plan's Seams: every link the footer carries, as the design's footer has them */
 const SEAMS: readonly string[] = [
@@ -78,6 +93,10 @@ before(async (): Promise<void> => {
   })
 })
 
+test('the pages are found on disk, home among them', (): void => {
+  assert.ok(PAGES.includes('index.html'), PAGES.join(', '))
+})
+
 test('the built footer carries every link in the plan Seams', (): void => {
   for (const page of PAGES) {
     const links = footerLinks(built(page))
@@ -107,10 +126,10 @@ test('the built site asks no third party for a font, style or script', (): void 
   }
 })
 
-test('no page or part holds words outside COPY.md', (): void => {
+test('no page or part holds words outside copy/', (): void => {
   const parts = PARTS.map((name: string): string => `parts/${name}.html`)
   for (const file of [...PAGES, ...parts]) {
-    assert.deepEqual(templateWords(read(file)), [], file)
+    assert.deepEqual(templateWords(read(file).replaceAll(TOKEN, ' ')), [], file)
   }
 })
 
@@ -118,16 +137,50 @@ test('every page title ends with the one suffix', (): void => {
   for (const page of PAGES) {
     const slot = titleSlot(read(page))
     assert.ok(slot !== undefined, `${page}: no {{…}} title`)
-    const title = copy.get(slot) ?? ''
+    const title = COPY.entries.get(slot) ?? ''
     assert.ok(title.endsWith(TITLE_SUFFIX), `${page}: "${title}"`)
   }
 })
 
-test('the new COPY.md uses no retired word', (): void => {
-  const hits = retiredWords(copy)
+test('no copy file and no zone sentence uses a retired word', (): void => {
+  const hits = retiredWords(new Map([...COPY.entries, ...PROMPTS]))
   assert.deepEqual(
     hits.map((hit): string => `${hit.key}: "${hit.found}"`),
     [],
+  )
+})
+
+test('every zone has a sentence, and no sentence claims to be what made its zone', (): void => {
+  assert.deepEqual(
+    ZONES.filter((slug: string): boolean => !PROMPTS.has(slug)),
+    [],
+  )
+  // The audit (D8): until SR16 brings the real prompts, the page never says a zone began as its sentence
+  const said = [...COPY.entries.values()].join('\n')
+  assert.doesNotMatch(said, /\b(?:began|started|was made) as\b/iu)
+})
+
+test('a clean room picture carries its caption, and a capture from the MMO none', (): void => {
+  const pictures = readPictures([
+    {
+      'still/a': '/media/a.webp',
+      'still/b': { file: '/media/b.webp', cleanroom: true, showcase: 'b' },
+    },
+  ])
+  assert.equal(fillPictures('%picnote:still/a%', pictures), '')
+  assert.equal(
+    fillPictures('%picnote:still/b%|%cleanroom:still/b%', pictures),
+    '<a class="note" href="https://showcase.wildshard.io/zone/b/">{{Pictures · clean room}}</a>|https://showcase.wildshard.io/zone/b/',
+  )
+  assert.throws(
+    (): Map<string, unknown> =>
+      readPictures([{ 'still/c': { file: '/c.webp', cleanroom: true } }]),
+    /needs its showcase slug/u,
+  )
+  assert.throws(
+    (): Map<string, unknown> =>
+      readPictures([{ 'still/x': '/x.webp' }, { 'still/x': '/y.webp' }]),
+    /in two pictures files/u,
   )
 })
 
@@ -136,7 +189,10 @@ test('a part, a picture or a bar link is filled, and a missing one stops the bui
     ['bar', '<a data-bar href="/play/">%pic:still/x%</a>'],
   ])
   const page = fillParts('<body><!--part:bar--></body>', parts)
-  const pictured = fillPictures(page, { 'still/x': '/media/x.webp' })
+  const pictured = fillPictures(
+    page,
+    readPictures([{ 'still/x': '/media/x.webp' }]),
+  )
   assert.equal(
     markCurrent(pictured, 'play/index.html'),
     '<body><a data-bar aria-current="page" href="/play/">/media/x.webp</a></body>',
@@ -146,9 +202,13 @@ test('a part, a picture or a bar link is filled, and a missing one stops the bui
     /no part "nope"/u,
   )
   assert.throws(
-    (): string => fillPictures('%pic:nope%', {}),
+    (): string => fillPictures('%pic:nope%', new Map()),
     /no picture "nope"/u,
   )
   assert.equal(leftover('<p>%PLAY_URL%</p>'), '%PLAY_URL%')
+  assert.equal(
+    leftover('<p><!--gen:zone-cards--></p>'),
+    '<!--gen:zone-cards-->',
+  )
   assert.equal(leftover('<p>50% off, 20% more</p>'), undefined)
 })

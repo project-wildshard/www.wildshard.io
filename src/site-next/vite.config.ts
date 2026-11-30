@@ -1,18 +1,22 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 
 // The new wildshard.io (meta site-redo SR4), built beside the live site until the cut-over (SR11). Nothing deploys
-// this folder. It reuses the live site's tools and its two data files rather than copying them:
-//   ../site/tools/copy.ts      every word from COPY.md here: a slot with no entry, or an entry no page uses, stops it
+// this folder. Four page lanes build at once in one checkout, so each page has its own files and none is a shared list:
+//   <page>/index.html     the page (found on disk, tools/sources.ts); its <head> links pages/<page>.css
+//   copy/<page>.md        its words; copy/shared.md the bar's, the band's, the footer's and the zones' (tools/sources.ts)
+//   pictures/<page>.json  its pictures; pictures/shared.json the zones' and the map (tools/assemble.ts)
+//   pages/<page>.css      its styles, beside style.css, which every page shares
+// It reuses the live site's tools and its two data files rather than copying them:
+//   ../site/tools/copy.ts      fills the {{…}} slots: a slot with no entry, or an entry no page uses, stops the build
 //   ../site/tools/facts.ts     {=name} numbers from ../site/facts.json (`pnpm site:facts` keeps that one file fresh)
-//   ../site/tools/games.ts     the game addresses (%PLAY_URL% and the rest, tools/assemble.ts)
+//   ../site/tools/games.ts     the game addresses (%PLAY_URL% and the rest)
 //   ../site/tools/trailers.ts  both trailers' encodes from ../site/media.json; %TRAILER_POSTER% the new one's poster
-// Before the words go in, tools/assemble.ts pulls in the shared parts (parts/*.html) and the pictures (pictures.json).
 //   pnpm site:build:next   → src/site-next/dist/
 import { defineConfig } from 'vite'
 
 import { viteTmpRoot } from '../scripts/.kit/vite-tmp.mjs'
-import { fillCopy, parseCopy, unusedCopy } from '../site/tools/copy.ts'
+import { fillCopy, unusedCopy } from '../site/tools/copy.ts'
 import { fillFacts, readFacts } from '../site/tools/facts.ts'
 import { esc, fields, fillTrailers } from '../site/tools/trailers.ts'
 import {
@@ -20,11 +24,15 @@ import {
   fillLinks,
   fillParts,
   fillPictures,
+  fillPrompts,
   leftover,
   markCurrent,
   readPictures,
+  readPrompts,
+  tidySlots,
 } from './tools/assemble.ts'
-import { PAGES, PARTS } from './tools/pages.ts'
+import { PARTS, findPages, readCopySet } from './tools/sources.ts'
+import { fillZones } from './tools/zones.ts'
 
 import type { SiteFacts } from '../site/tools/facts.ts'
 import type { Plugin } from 'vite'
@@ -45,9 +53,26 @@ function siteFacts(): SiteFacts {
   return { ...facts, text: { ...facts.text, ZonesWord: word } }
 }
 
+/** Every pictures/*.json file, parsed */
+async function pictureFiles(): Promise<unknown[]> {
+  const listing = await readdir(path.join(root, 'pictures'))
+  const names = listing.filter((name: string): boolean =>
+    name.endsWith('.json'),
+  )
+  return await Promise.all(
+    names
+      .toSorted()
+      .map(async (name: string): Promise<unknown> =>
+        JSON.parse(await readText(root, 'pictures', name)),
+      ),
+  )
+}
+
 const FACTS = siteFacts()
 const MEDIA: unknown = JSON.parse(await readText(site, 'media.json'))
-const PICTURES = readPictures(JSON.parse(await readText(root, 'pictures.json')))
+const PICTURES = readPictures(await pictureFiles())
+const PROMPTS = readPrompts(JSON.parse(await readText(root, 'prompts.json')))
+const PAGES = await findPages(root)
 // A part's notes (HTML comments) are for people, so they stay out of the built pages
 const PART_HTML = new Map(
   await Promise.all(
@@ -75,48 +100,52 @@ function trailerPoster(): string {
   return esc(poster)
 }
 
-/** A page with its parts, pictures and links in, before its words */
+/** A page with its parts, zones, pictures, sentences and links in, before its words */
 function expand(template: string, page: string): string {
-  const withParts = fillParts(template, PART_HTML)
-  const withLinks = fillLinks(fillPictures(withParts, PICTURES))
+  const withZones = fillZones(
+    tidySlots(fillParts(template, PART_HTML)),
+    FACTS.names,
+  )
+  const withPictures = fillPrompts(fillPictures(withZones, PICTURES), PROMPTS)
   return markCurrent(
-    withLinks.replaceAll('%TRAILER_POSTER%', trailerPoster()),
+    fillLinks(withPictures).replaceAll('%TRAILER_POSTER%', trailerPoster()),
     page,
   )
 }
 
-/** COPY.md's entries, with their numbers in */
-function readCopy(text: string): Map<string, string> {
-  const copy = new Map<string, string>()
-  for (const [key, entry] of parseCopy(text)) {
-    copy.set(key, fillFacts(entry, FACTS))
-  }
-  return copy
-}
-
-/** COPY.md, checked against every page at once: each entry must have a slot on some page */
-function loadCopy(text: string): Map<string, string> {
-  const copy = readCopy(text)
+/** Every entry a page's slots use */
+function usedKeys(copy: ReadonlyMap<string, string>): Set<string> {
   const used = new Set<string>()
   for (const [page, template] of TEMPLATES) {
     for (const key of fillCopy(expand(template, page), copy).used) {
       used.add(key)
     }
   }
+  return used
+}
+
+/** Every copy/*.md entry, with its numbers in, checked against every page at once: each must have a slot somewhere */
+async function loadCopy(): Promise<Map<string, string>> {
+  const set = await readCopySet(path.join(root, 'copy'))
+  const copy = new Map<string, string>()
+  for (const [key, entry] of set.entries) {
+    copy.set(key, fillFacts(entry, FACTS))
+  }
+  const used = usedKeys(copy)
   const names = unusedCopy(copy, used).map(
-    (key: string): string => `"## ${key}"`,
+    (key: string): string => `"## ${key}" (${set.files.get(key) ?? ''})`,
   )
   if (names.join('') !== '') {
-    throw new Error(`src/site-next/COPY.md: no page uses ${names.join(', ')}`)
+    throw new Error(`src/site-next/copy: no page uses ${names.join(', ')}`)
   }
   return copy
 }
 
-const COPY = loadCopy(await readText(root, 'COPY.md'))
+const COPY = await loadCopy()
 
 /** One page, whole: parts, pictures, links, words, trailers */
 function assemblePage(template: string, filename: string): string {
-  const page = path.relative(root, filename)
+  const page = path.relative(root, filename).split(path.sep).join('/')
   const { html } = fillCopy(expand(template, page), COPY)
   const out = fillTrailers(html, MEDIA)
   const left = leftover(out)
@@ -130,7 +159,7 @@ function assemble(): Plugin {
   return {
     name: 'site-next-assemble',
     transformIndexHtml: {
-      // Before Vite reads the page's assets, so the head part's stylesheet is bundled like any other
+      // Before Vite reads the page's assets, so the stylesheets are bundled like any other
       order: 'pre',
       handler(
         template: string,

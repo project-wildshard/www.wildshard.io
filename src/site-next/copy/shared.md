@@ -1,16 +1,20 @@
-# Project Wildshard · the new site's copy
+# Project Wildshard · the new site's shared copy
 
 <!--
-Every piece of text on the new wildshard.io (meta site-redo, src/site-next/) lives in this file, as on the live site.
+Every piece of text on the new wildshard.io (meta site-redo, src/site-next/) lives in copy/*.md: one file a page
+(home.md, play.md, build.md, mmo.md, map.md) and this one, for what every page shares: the bar, the closing band,
+the footer and the ten zones. The build reads them all as one set.
 
-- Each `## Heading` below is one piece of text on a page. Rewrite the text under it however you like.
+- Each `## Heading` is one piece of text on a page. Rewrite the text under it however you like.
   Keep the heading exactly as it is: the page finds the text by its heading. The build stops and tells you
-  if a heading is missing, renamed or used twice, or if no page uses it.
+  if a heading is missing, renamed, in two files, or used by no page.
 - Inline formatting works: **bold**, `code`, and [links](https://wildshard.io).
 - A number from facts.json goes in as {=name}: {=seats}, {=zonesWord}, {=ZonesWord} at the start of a sentence.
 - Notes like this block (an HTML comment) are never shown; add your own anywhere.
 - Lines that say the same as the live site's src/site/COPY.md are copied from it word for word: those were
   fact-checked (meta WWW-REFRESH, WEBSITE-POLISH). A fix to one goes in both until the cut-over (SR11).
+- A page lane writes only its own file. This one changes only for the bar, the band, the footer or the zones.
+- The sentence shown with each zone is not here: it is in prompts.json (SR16 replaces those with real prompts).
 -->
 
 <!--
@@ -24,19 +28,13 @@ Glossary: one word for each thing, the word the game uses (J535; meta WWW-REFRES
 - creator: whoever builds a zone; an author is the same person once uploads open.
 - cleanroom: a zone rebuilt as a standalone game first, to find its quality bar (the cleanroom saga).
 
+Never say (J536): that a zone can be copied or reused; "convert your one-shot" (say: write it the way you'd write
+a three.js one-shot; bringing whole one-shot games across is next, in development); anything from a clean room game
+without "in development". Uploading reads "Upload your zone" (J540).
+
 Retired words: src/site/tools/words.ts lists them, with what to say instead, and tools/site-next.test.ts finds
-any of them in this file.
+any of them in copy/*.md and prompts.json.
 -->
-
-# Home page
-
-## Home · browser title
-
-The MMO whose world is built by its players · Project Wildshard
-
-## Home · description
-
-An MMO in your browser, built zone by zone by its players with Claude Code. Play {=zonesWord} zones today, free; build the next one.
 
 # The bar (parts/bar.html, on every page)
 
@@ -227,3 +225,90 @@ Write to us
 ## Foot · fine
 
 Project Wildshard, 2026
+
+# The ten zones (home's hero and wall; the Play page). Names as the live site has them; each still description
+# says what its picture in pictures/shared.json shows, so a new picture brings a new line.
+
+## Pictures · clean room
+
+Clean room game · in development
+
+## Nalati Grasslands · name
+
+Nalati Grasslands
+
+## Nalati Grasslands · still description
+
+Nalati Grasslands in the game: riders on a painted steppe under snow mountains
+
+## Nine Dragon Stack · name
+
+Nine Dragon Stack
+
+## Nine Dragon Stack · still description
+
+Nine Dragon Stack in the game: a red gate over a neon square
+
+## Sky Reach · name
+
+Sky Reach
+
+## Sky Reach · still description
+
+Sky Reach's clean room game, in development: grassy islands floating over a sea of pink cloud
+
+## Driftwood Isle · name
+
+Driftwood Isle
+
+## Driftwood Isle · still description
+
+Driftwood Isle's clean room game, in development: a green island with a pier and a lighthouse in a bright sea
+
+## Pine Hollow · name
+
+Pine Hollow
+
+## Pine Hollow · still description
+
+Pine Hollow in the game: the Antler King by a fire at night
+
+## Signal Dunes · name
+
+Signal Dunes
+
+## Signal Dunes · still description
+
+Signal Dunes in the game: a signal tower on a dune at dusk
+
+## Brasscap Mesa · name
+
+Brasscap Mesa
+
+## Brasscap Mesa · still description
+
+Brasscap Mesa in the game: a figure in a wide hat on the depot porch, the canyon trail beyond
+
+## Mirror Salt · name
+
+Mirror Salt
+
+## Mirror Salt · still description
+
+Mirror Salt in the game: race arches standing in a mirror of salt water at dusk
+
+## Glowfen · name
+
+Glowfen
+
+## Glowfen · still description
+
+Glowfen in the game: fireflies over still black water under a full moon
+
+## Mossgate Hollow · name
+
+Mossgate Hollow
+
+## Mossgate Hollow · still description
+
+Mossgate Hollow in the game: a mossy stone cottage and a stepping-stone path at sunset

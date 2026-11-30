@@ -1,0 +1,198 @@
+{
+  "$doc": "The sentence shown with each zone, by the slug the API serves (meta site-redo SR16; home and Play read it through %prompt:<slug>%). prompt is the text shown, word for word from the record; whole says whether it is the whole text or an excerpt cut at sentence ends; started says whether it opened the zone's clean room game or the zone itself; kind says what it is (a clean room's zone description, the brief every clean room was opened with, or a pitch); by is who wrote the words, typedBy who put them into the build; at and date are when (UTC, and the date in Cancun); source is where it was first recorded; original is the full paragraph the excerpt comes from (a pitch's \"What you do\" paragraph, with its tagline beside it); jake is Jake's own shorter line the words were written from, when there is one. Where each one was found, and where we looked: docs/plans-jake/support/site-redo-prompts.md. tools/prompts.test.ts checks this file.",
+  "$opening": {
+    "text": "Make an absolutely amazing single-player game that feels like an MMO zone and plays like a AAA PS5 MMORPG.",
+    "whole": false,
+    "kind": "brief",
+    "by": "Claude (Opus), from Jake's line",
+    "typedBy": "Jake, pasted as the first message of all eight clean room sessions under a '# <zone name>' title",
+    "source": "the shared brief, each clean room repo's README.md at its first commit and shard-showcase docs/plans/CLEANROOM-SAGA/support/zones/BRIEF.md",
+    "jake": {
+      "said": "Make an absolutely amazing singleplayer game that feels like an MMO zone, that plays like a AAA PS5 MMORPG.",
+      "at": "2026-11-25T07:40:09Z",
+      "source": "shard-showcase session 5a86a660 on the Mac mini, drafting the Showcase clean room's prompt"
+    }
+  },
+  "nalati-grasslands": {
+    "prompt": "A single hand-made MMO zone, played alone: a high Tian Shan valley, a Kazakh herders' steppe climbing from a braided river to a grassland in the sky under snow peaks.",
+    "real": true,
+    "whole": false,
+    "started": "cleanroom",
+    "kind": "cleanroom-description",
+    "by": "Claude (Opus), from Jake's steer",
+    "typedBy": "Jake",
+    "at": "2026-11-27T04:06:50Z",
+    "date": "2026-11-26",
+    "source": "Raynos/nalati-clean-room ZONE-DESCRIPTION.md at its first commit 61e166b (2026-11-27T04:06:17Z); the build's first message (Mac mini session 0a287365) pasted the shared brief, which says to read it all before starting",
+    "original": "A single hand-made MMO zone, played alone: a high Tian Shan valley, a Kazakh herders' steppe climbing from a braided river to a grassland in the sky under snow peaks. Think Ghost of Tsushima, Shadow of the Colossus, and the films Mongol and Nomad: The Warrior. Grass in wind waves to the horizon, white felt yurts, a wild herd thundering past, storms you watch coming from anywhere. A land lived on horseback.",
+    "jake": {
+      "said": "Ok for nalati, it's very important to add a paragrpah at the top that it must look and feel strongly inspired \n\nBy the real nalati grasslands, Sky grasslands, Snow lotus valley, panlong valley",
+      "at": "2026-11-27T04:01:55Z",
+      "source": "shard-showcase session 122c703a on the Mac mini"
+    }
+  },
+  "nine-dragon-stack": {
+    "prompt": "A single hand-made MMO zone, played alone: one impossibly dense megablock filling the zone from black water to an antenna crown in the clouds.",
+    "real": true,
+    "whole": false,
+    "started": "cleanroom",
+    "kind": "cleanroom-description",
+    "by": "Claude (Opus), from Jake's steer",
+    "typedBy": "Jake",
+    "at": "2026-11-30T03:02:26Z",
+    "date": "2026-11-29",
+    "source": "Raynos/nine-dragon-clean-room ZONE-DESCRIPTION.md at its first commit c25a35e (2026-11-30T03:02:35Z); the build's first message (Mac mini session 2a8320db) pasted the shared brief, which says to read it all before starting",
+    "original": "A single hand-made MMO zone, played alone: one impossibly dense megablock filling the zone from black water to an antenna crown in the clouds. Built like the Kowloon Walled City, climbing like Chongqing, where a monorail runs through a tower. Chinese, cyberpunk, futuristic. Think Ghost in the Shell, Cyberpunk 2077, Sekiro's grapple and Crouching Tiger, Hidden Dragon. It should feel like the biggest city ever built, from the first step to the last.",
+    "jake": {
+      "said": "The frist Wall + Floatign Palace are good ideas",
+      "at": "2026-11-30T02:56:31Z",
+      "source": "shard-showcase session 122c703a on the Mac mini"
+    }
+  },
+  "far-reach": {
+    "prompt": "A single hand-made MMO zone, played alone: grassy islands drifting over an endless sea of cloud, at a golden hour that never ends.",
+    "real": true,
+    "whole": false,
+    "started": "cleanroom",
+    "kind": "cleanroom-description",
+    "by": "Claude (Opus), from Jake's steer",
+    "typedBy": "Jake",
+    "at": "2026-11-27T04:31:31Z",
+    "date": "2026-11-26",
+    "source": "Raynos/sky-reach-clean-room ZONE-DESCRIPTION.md at its first commit ca45d10 (2026-11-27T04:30:41Z); the build's first message (Mac mini session 29750ea3) pasted the shared brief, which says to read it all before starting",
+    "original": "A single hand-made MMO zone, played alone: grassy islands drifting over an endless sea of cloud, at a golden hour that never ends. Think Hayao Miyazaki's Castle in the Sky, Skies of Arcadia, the sky islands of The Legend of Zelda: Tears of the Kingdom, and Sky: Children of the Light. Rope bridges and glowing bridges between the islands, and a long, long fall under every edge. It should feel like flying from the first step to the last.",
+    "jake": {
+      "said": "I think we should say that the sky reach zone is filled with floating islands of all kinds of different sizes ( think Breath of the Wild, Tears of the kingdom, skies of arcadia )",
+      "at": "2026-11-27T04:12:34Z",
+      "source": "shard-showcase session 122c703a on the Mac mini"
+    }
+  },
+  "driftwood-isle": {
+    "prompt": "A single hand-made MMO zone, played alone: open ocean and cool islands of every shape and size, with islets, reefs and sea stacks, under a huge ringed planet.",
+    "real": true,
+    "whole": false,
+    "started": "cleanroom",
+    "kind": "cleanroom-description",
+    "by": "Claude (Opus), from Jake's steer",
+    "typedBy": "Jake",
+    "at": "2026-11-27T12:57:33Z",
+    "date": "2026-11-27",
+    "source": "Raynos/driftwood-clean-room ZONE-DESCRIPTION.md at its first commit e52f97f (2026-11-27T04:58:21Z); the build's first message (Mac mini session 3637cb55) pasted the shared brief, which says to read it all before starting",
+    "original": "A single hand-made MMO zone, played alone: open ocean and cool islands of every shape and size, with islets, reefs and sea stacks, under a huge ringed planet. Think The Legend of Zelda: The Wind Waker and Assassin's Creed IV: Black Flag, with Moana and Sea of Thieves. You arrive by sailboat with nothing but a driftwood sword. It should feel sunny, cute and adventurous, a little spooky at night, like the best day of summer from the first step to the last.",
+    "jake": {
+      "said": "I just want \"ocean and cool islands of various shapes & sizes, as well as islets, reefs and sea stacks.",
+      "at": "2026-11-27T04:43:07Z",
+      "source": "shard-showcase session 122c703a on the Mac mini"
+    }
+  },
+  "pine-hollow": {
+    "prompt": "A single hand-made MMO zone, played alone: a deep, tall, dense boreal forest so real you can smell the pine, and high above it, in the crowns of the giant trees, a mystical elven realm, and deep below it, a dwarven realm of mines and caves.",
+    "real": true,
+    "whole": false,
+    "started": "cleanroom",
+    "kind": "cleanroom-description",
+    "by": "Claude (Opus), from Jake's steer",
+    "typedBy": "Jake",
+    "at": "2026-11-30T00:47:07Z",
+    "date": "2026-11-29",
+    "source": "Raynos/pine-hollow-clean-room ZONE-DESCRIPTION.md at its first commit 5b5e602 (2026-11-27T05:18:21Z); the build's first message (Mac mini session ada3b240) pasted the shared brief, which says to read it all before starting",
+    "original": "A single hand-made MMO zone, played alone: a deep, tall, dense boreal forest so real you can smell the pine, and high above it, in the crowns of the giant trees, a mystical elven realm, and deep below it, a dwarven realm of mines and caves. Think Red Dead Redemption 2's forests, the old forests of Princess Mononoke, the great tree cities of Guild Wars 2, and the Great Deku Tree of The Legend of Zelda: Ocarina of Time. Photorealistic from top to bottom. Quiet, beautiful and wild, never gory, and epic from the first step to the last.",
+    "jake": {
+      "said": "Ok so for pine wood, the things that stand out that give it heart and uniqueness\n\n - Photo realistic style of graphics\n - Its a forest, with lots of forest features, ponds, damns, forest houses, mills, other forest features. rivers. hills. camps.",
+      "at": "2026-11-27T05:06:24Z",
+      "source": "shard-showcase session 122c703a on the Mac mini"
+    }
+  },
+  "sunscar-dunes": {
+    "prompt": "A single hand-made MMO zone, played alone: one open stretch of a desert planet.",
+    "real": true,
+    "whole": false,
+    "started": "cleanroom",
+    "kind": "cleanroom-description",
+    "by": "Claude (Opus), from Jake's steer",
+    "typedBy": "Jake",
+    "at": "2026-11-27T03:47:01Z",
+    "date": "2026-11-26",
+    "source": "Raynos/signal-dunes-clean-room ZONE-DESCRIPTION.md at its first commit 221abba (2026-11-27T03:41:35Z); the build's first message (Mac mini session 6324d680) pasted the shared brief, which says to read it all before starting",
+    "original": "A single hand-made MMO zone, played alone: one open stretch of a desert planet. Think Dune and Dune: Part Two, Dune: Awakening, and the deserts of The Legend of Zelda: Breath of the Wild. Sand to the horizon, dunes the size of mountains, rock and ruins breaking through, and the sense that the desert itself is the most dangerous thing on the planet. It should feel epic from the first step to the last.",
+    "jake": {
+      "said": "I want an open desert planet, think Dune, Dune Awakening, Dune part 2 the movie, but also think the desert sections of Legend of Zelda, breath of the wild.",
+      "at": "2026-11-27T03:32:07Z",
+      "source": "shard-showcase session 122c703a on the Mac mini"
+    }
+  },
+  "brasscap-mesa": {
+    "prompt": "A single hand-made MMO zone, played alone: a railroad town on a mesa above a deep red canyon, at the end of a long sunset, with a world of silver mines inside the rock.",
+    "real": true,
+    "whole": false,
+    "started": "cleanroom",
+    "kind": "cleanroom-description",
+    "by": "Claude (Opus), from Jake's steer",
+    "typedBy": "Jake",
+    "at": "2026-11-30T17:40:14Z",
+    "date": "2026-11-30",
+    "source": "Raynos/brasscap-clean-room ZONE-DESCRIPTION.md at its first commit 5a1a1c9 (2026-11-30T17:39:40Z); the build's first message (Mac mini session a918c7e9) pasted the shared brief, which says to read it all before starting",
+    "original": "A single hand-made MMO zone, played alone: a railroad town on a mesa above a deep red canyon, at the end of a long sunset, with a world of silver mines inside the rock. Think Red Dead Redemption 2, The Good, the Bad and the Ugly, Back to the Future Part III and Tremors. A train that never stops, outlaws in hammered tin, dust storms rolling up the canyon and a long, long drop under every rim. It should feel like the greatest Western never filmed, from the first step to the last.",
+    "jake": {
+      "said": "add a little bit more content to brasscap but dont go overboard, let fable fill in teh gaps just nudge it a bit",
+      "at": "2026-11-30T17:12:41Z",
+      "source": "shard-showcase session 122c703a on the Mac mini"
+    }
+  },
+  "mirror-salt": {
+    "prompt": "Rig a land-sail and race the wind through a line of arches across a mirror of water on salt.",
+    "real": true,
+    "whole": false,
+    "started": "zone",
+    "kind": "pitch",
+    "by": "Claude (Opus, lane opus-ss16h)",
+    "typedBy": null,
+    "at": "2026-11-16T07:03:25Z",
+    "date": "2026-11-16",
+    "source": "the Four Zone Pitches board (SHARD-SOURCE SS10a), first written 2026-11-16T07:03Z by lane opus-ss16h (meta session 34447179); picked at random under J395 on 2026-11-16",
+    "tagline": "A flooded salt flat at dusk, under stone arches",
+    "original": "Rig a land-sail and race the wind through a line of arches across a mirror of water on salt. The wind shifts every few minutes, so the fast line changes. Time trials, and ghost races against other players' best runs.",
+    "jake": {
+      "said": "shard source can go and do that right, it can go and randomly choose two pitches, i dont care and build them, its end to end verification",
+      "at": "2026-11-16 ~23:45 Cancun",
+      "source": "meta decision J395 (Jake, 2026-11-16 ~23:45 Cancun), night grill 2026-11-16"
+    }
+  },
+  "glowfen": {
+    "prompt": "Pole a raft through the channels or wade the shallows. Spirit lanterns drift loose in the fen; gather them and carry them back to the shrine before dawn.",
+    "real": true,
+    "whole": false,
+    "started": "zone",
+    "kind": "pitch",
+    "by": "Claude (Opus, lane opus-ss16h)",
+    "typedBy": null,
+    "at": "2026-11-16T07:03:25Z",
+    "date": "2026-11-16",
+    "source": "the Four Zone Pitches board (SHARD-SOURCE SS10a), first written 2026-11-16T07:03Z by lane opus-ss16h (meta session 34447179); picked at random under J395 on 2026-11-16",
+    "tagline": "A bioluminescent mangrove fen, at night",
+    "original": "Pole a raft through the channels or wade the shallows. Spirit lanterns drift loose in the fen; gather them and carry them back to the shrine before dawn. Every step and paddle stroke lights the water around you.",
+    "jake": {
+      "said": "shard source can go and do that right, it can go and randomly choose two pitches, i dont care and build them, its end to end verification",
+      "at": "2026-11-16 ~23:45 Cancun",
+      "source": "meta decision J395 (Jake, 2026-11-16 ~23:45 Cancun), night grill 2026-11-16"
+    }
+  },
+  "mossgate": {
+    "prompt": "A single hand-made MMO zone, played alone: a green, mossy hollow in the hills at first light, the wild country all around it, and a whole hidden land beneath the hills.",
+    "real": true,
+    "whole": false,
+    "started": "cleanroom",
+    "kind": "cleanroom-description",
+    "by": "Claude (Opus), from Jake's steer",
+    "typedBy": "Jake",
+    "at": "2026-11-30T17:11:13Z",
+    "date": "2026-11-30",
+    "source": "Raynos/mossgate-clean-room ZONE-DESCRIPTION.md at its first commit 06bbaf6 (2026-11-30T17:10:43Z); the build's first message (Mac mini session 964fa772) pasted the shared brief, which says to read it all before starting",
+    "original": "A single hand-made MMO zone, played alone: a green, mossy hollow in the hills at first light, the wild country all around it, and a whole hidden land beneath the hills. Think Kena: Bridge of Spirits, Ni no Kuni and My Neighbor Totoro. Mist in the low ground, flowers in the long grass, standing stones on the downs, and cold braziers waiting to be lit. Every flame you light brings the morning on, and the land wakes up around you. The Hollow is busy with folk, the hills are full of places to play, and there is something to find under every stone. It should feel like a storybook come to life, from the first step to the last.",
+    "jake": {
+      "said": "I want mossgate to be grander and fuller, similar to the showcase cleanroom full of content and set pieces",
+      "at": "2026-11-30T16:13:02Z",
+      "source": "shard-showcase session 122c703a on the Mac mini"
+    }
+  }
+}
