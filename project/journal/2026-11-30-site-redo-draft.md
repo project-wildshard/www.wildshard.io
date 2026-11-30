@@ -61,3 +61,21 @@ Jake called the redone page better and asked for three versions.
 - C puts the headline on the left of a night city, in a modern face,
   and uses cards below.
 - Each was rendered and looked at before it went on the canvas.
+
+## Approved: build it all
+
+Jake picked version A and said to build the whole site, pages included,
+with no design round for the other four.
+
+- The plan now holds a short layout for each page, made only from the
+  home page's parts, so every lane builds the same look.
+- The trailer goes in the frame beside "For players" on home; the
+  approved page had a footer link to it and nowhere for it to land.
+- A board of every built page opens for him before the cut-over, and
+  the cut-over does not wait on it.
+- Jake, as the build started: the site exists to bait people into
+  building zones, and to get them playing in multiplayer. So builders
+  come first on home, every zone shows the sentence that made it, and
+  every page ends on Build and Play.
+- He also reminded us of last week's site work. The facts and words
+  from those 29 commits stay; only the look and the layout are new.
