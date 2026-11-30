@@ -15,3 +15,20 @@ free, and that your friends walk in by a link.
 - `vite.config.ts` got one import swap through `tools/blocks.ts`: its
   lint caps it at ten imports, and another lane was editing it at the
   same time, so the smaller the hunk the better.
+
+## The page itself
+
+- Ordered for the shortest path to the first command and to the
+  upload: the hero holds `npx @wildshard/cli new my-zone` with a Copy
+  button, then the three steps, then "Upload your zone" beside the
+  grid, ending on the link to share. What a zone gets, Mirror Salt,
+  the template with its shard.json, the budgets and where to go next
+  follow.
+- The live page's example session (illustrative, not a real log), the
+  You / Your agent boxes and the tools list sent nobody to build, so
+  they went; the tools' CLI, format and one-shot lines moved into
+  "Where to go next".
+- The commands and their titles are home's copy entries reused by
+  heading, so the two pages cannot drift apart; the e2e checks them.
+- Other lanes' half-done copy broke the shared build, so I built and
+  shot from a `git archive` of HEAD plus my files under tmp/.

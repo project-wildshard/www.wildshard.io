@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--part:head-->
+    <link rel="stylesheet" href="/pages/build.css" />
+    <title>{{Build page · title}}</title>
+    <meta name="description" content="{{@Build page · description}}" />
+    <link rel="canonical" href="https://wildshard.io/build/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{@Build page · title}}" />
+    <meta property="og:description" content="{{@Build page · description}}" />
+    <meta property="og:url" content="https://wildshard.io/build/" />
+    <link rel="preload" as="image" href="%pic:still/mossgate%" />
+  </head>
+  <body>
+    <!--part:bar-->
+    <main id="main">
+      <!-- The hero, on the template zone: the headline, one line and the first command ready to copy (SR7). The path to
+the first command and to the upload is the shortest the page has. -->
+      <section class="bhero">
+        <img
+          class="art"
+          src="%pic:still/mossgate%"
+          alt="{{@Mossgate Hollow · still description}}"
+          fetchpriority="high"
+        />
+        <div class="veil" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="lead">
+            <h1 class="h1 disp">{{Build · title}}</h1>
+            <p class="lede">{{Build · intro}}</p>
+            <div class="cmd big">
+              <code data-command>{{Build · step 1 command}}</code>
+              <button
+                type="button"
+                data-copy
+                data-done="{{@Build · copied}}"
+                aria-label="{{@Build · copy label}}"
+              >
+                {{Build · copy}}
+              </button>
+            </div>
+            <p class="open">{{Build · hero line}}</p>
+            <div class="links">
+              <a class="btn teal" href="#steps">{{Build · see steps}}</a>
+              <a class="btn line" href="#upload">{{Home · upload}}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The three commands, a real sequence (SR7): each starts npx @wildshard/cli, and the e2e checks they equal the
+copy file's. -->
+      <section class="sec" id="steps">
+        <img
+          class="art"
+          src="%pic:still/pine-hollow%"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil left" aria-hidden="true"></div>
+        <div class="wrap two">
+          <div class="txt">
+            <p class="who">{{Build · steps label}}</p>
+            <h2 class="h2 disp">{{Build · steps title}}</h2>
+            <p>{{Build · step 2 text}}</p>
+            <p>{{Build · step 3 text}}</p>
+            <p class="quiet">{{Build · agent note}}</p>
+          </div>
+          <div class="pic">
+            <div class="frame">
+              <ol class="steps">
+                <li>
+                  <span class="num disp" aria-hidden="true">1</span>
+                  <div>
+                    <b>{{Home · step 1}}</b>
+                    <div class="cmd">
+                      <code data-command>{{Build · step 1 command}}</code>
+                      <button
+                        type="button"
+                        data-copy
+                        data-done="{{@Build · copied}}"
+                        aria-label="{{@Build · copy label}}"
+                      >
+                        {{Build · copy}}
+                      </button>
+                    </div>
+                    <p>{{Build · new line}}</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="num disp" aria-hidden="true">2</span>
+                  <div>
+                    <b>{{Home · step 2}}</b>
+                    <div class="cmd">
+                      <code data-command>{{Home · step 2 command}}</code>
+                      <button
+                        type="button"
+                        data-copy
+                        data-done="{{@Build · copied}}"
+                        aria-label="{{@Build · copy label}}"
+                      >
+                        {{Build · copy}}
+                      </button>
+                    </div>
+                    <p>{{Build · dev line}}</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="num disp" aria-hidden="true">3</span>
+                  <div>
+                    <b>{{Home · step 3}}</b>
+                    <div class="cmd">
+                      <code data-command>{{Home · step 3 command}}</code>
+                      <button
+                        type="button"
+                        data-copy
+                        data-done="{{@Build · copied}}"
+                        aria-label="{{@Build · copy label}}"
+                      >
+                        {{Build · copy}}
+                      </button>
+                    </div>
+                    <p>{{Build · upload line}}</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Uploading: anyone with an email, both worlds, three zones an email, and it ends on the link to share (Jake,
+2026-11-27). The grid beside it is drawn from facts.json (tools/grid.ts). -->
+      <section class="sec" id="upload">
+        <img
+          class="art"
+          src="%pic:still/nalati-grasslands%"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil right" aria-hidden="true"></div>
+        <div class="wrap two">
+          <div class="pic">
+            <div class="frame"><!--gen:grid--></div>
+            <p class="cap">{{Build · grid note}}</p>
+          </div>
+          <div class="txt">
+            <p class="who">{{Build · upload label}}</p>
+            <h2 class="h2 disp">{{Author · title}}</h2>
+            <p>{{Author · intro}}</p>
+            <ol class="how">
+              <li>
+                <b>{{Author · step 2 title}}</b>
+                <span>{{Author · step 2 text}}</span>
+              </li>
+              <li>
+                <b>{{Author · step 3 title}}</b>
+                <span>{{Author · step 3 text}}</span>
+              </li>
+            </ol>
+            <p class="quiet">{{Author · cap}}</p>
+            <p class="share">{{Home · share line}}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- What you write and what we run: the MMO around a zone, 32 in each from facts.json -->
+      <section class="sec">
+        <img
+          class="art"
+          src="%pic:still/sunscar-dunes%"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil even" aria-hidden="true"></div>
+        <div class="wrap pad">
+          <div class="head">
+            <h2 class="h2 disp">{{Build · grow title}}</h2>
+            <p>{{Build · grow intro}}</p>
+          </div>
+          <ul class="gets">
+            {{list:Build · runs}}
+          </ul>
+          <div class="center">
+            <a class="btn line" href="/mmo/">{{Home · gives more}}</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mirror Salt's true story: one pitch, drawn at random, to a zone the next day, with its checked line -->
+      <section class="sec">
+        <img
+          class="art"
+          src="%pic:still/brasscap-mesa%"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil left" aria-hidden="true"></div>
+        <div class="wrap two">
+          <div class="txt">
+            <p class="who">{{Mirror Salt · name}}</p>
+            <h2 class="h2 disp">{{Build · chain title}}</h2>
+            <p>{{Build · chain intro}}</p>
+            <p class="said">
+              <span>{{Build · chain pitch}}</span>
+              <code>%prompt:mirror-salt%</code>
+            </p>
+            <ul class="points">
+              {{list:Build · chain points}}
+            </ul>
+            <a class="btn gold" href="%PLAY_URL%slug/mirror-salt"
+              >{{Build · chain play link}}</a
+            >
+          </div>
+          <div class="pic">
+            <div class="frame">
+              <img
+                src="%pic:still/mirror-salt%"
+                alt="{{@Mirror Salt · still description}}"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <p class="cap">{{Build · chain tag}}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- The template and its shard.json, read from the live one (facts.json's shardfile, tools/shardfile.ts) -->
+      <section class="sec">
+        <img
+          class="art"
+          src="%pic:still/nine-dragon-stack%"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil right" aria-hidden="true"></div>
+        <div class="wrap two">
+          <div class="pic">
+            <div class="frame code">
+              <p class="label">{{Together · shardfile title}}</p>
+              <pre><!--gen:shardfile--></pre>
+            </div>
+            <p class="cap">{{Together · shardfile note}}</p>
+          </div>
+          <div class="txt">
+            <p class="who">{{Build · template label}}</p>
+            <h2 class="h2 disp">{{Build · template title}}</h2>
+            <p>{{Build · template intro}}</p>
+            <ul class="files">
+              {{list:Build · template files}}
+            </ul>
+            <p class="quiet">{{Build · template note}}</p>
+            <a
+              class="btn line"
+              href="https://github.com/project-wildshard/sharddev/tree/main/packages/sdk/src/shards/mossgate"
+              >{{Foot · template}}</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- The budgets a zone is checked against, short; the deep version is The MMO page -->
+      <section class="sec">
+        <img
+          class="art"
+          src="%pic:still/glowfen%"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil left" aria-hidden="true"></div>
+        <div class="wrap two">
+          <div class="txt">
+            <p class="who">{{Build · budgets label}}</p>
+            <h2 class="h2 disp">{{Build · budgets title}}</h2>
+            <p>{{Build · budgets intro}}</p>
+            <div class="cmd">
+              <code>{{Build · validate command}}</code>
+              <button
+                type="button"
+                data-copy
+                data-done="{{@Build · copied}}"
+                aria-label="{{@Build · copy label}}"
+              >
+                {{Build · copy}}
+              </button>
+            </div>
+            <p class="quiet">{{Build · validate text}}</p>
+            <a class="more" href="/mmo/">{{Build · mmo deep link}}</a>
+          </div>
+          <div class="pic">
+            <ul class="budgets">
+              {{list:Build · budgets}}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Where to go next: the format site, the template, the CLI on npm and the Discord; then what comes next -->
+      <section class="sec">
+        <img
+          class="art"
+          src="%pic:ground/build-next%"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil even" aria-hidden="true"></div>
+        <div class="wrap pad">
+          <div class="head">
+            <h2 class="h2 disp">{{Build · next title}}</h2>
+          </div>
+          <ul class="next">
+            <li>
+              <a href="https://format.wildshard.io/"
+                ><b>{{Build · tool 4 name}}</b
+                ><span>{{Build · tool 4 line}}</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/project-wildshard/sharddev/tree/main/packages/sdk/src/shards/mossgate"
+                ><b>{{Foot · template}}</b
+                ><span>{{Build · template link line}}</span></a
+              >
+            </li>
+            <li>
+              <a href="https://www.npmjs.com/package/@wildshard/cli"
+                ><b>{{Build · tool 1 name}}</b
+                ><span>{{Build · tool 1 line}}</span></a
+              >
+            </li>
+            <li>
+              <a href="https://discord.gg/dTqw9mdBVX"
+                ><b>{{Build · discord name}}</b
+                ><span>{{Build · discord line}}</span></a
+              >
+            </li>
+          </ul>
+          <p class="soon">
+            <span class="tag">{{Build · coming tag}}</span>
+            <b>{{Build · tool 5 name}}</b> {{Build · tool 5 line}}
+          </p>
+        </div>
+      </section>
+    </main>
+    <!--part:close-->
+    <!--part:foot-->
+    <script>
+      // Copy a command (SR7): the button puts its command on the clipboard and says so for two seconds. Without the
+      // clipboard it selects the command, so a copy by hand is one keystroke.
+      ;(function () {
+        document.querySelectorAll('[data-copy]').forEach(function (button) {
+          var code = button.parentElement.querySelector('code')
+          var label = button.textContent
+          function done() {
+            button.textContent = button.dataset.done
+            setTimeout(function () {
+              button.textContent = label
+            }, 2000)
+          }
+          function select() {
+            var range = document.createRange()
+            range.selectNodeContents(code)
+            var picked = window.getSelection()
+            picked.removeAllRanges()
+            picked.addRange(range)
+          }
+          button.addEventListener('click', function () {
+            var text = code.textContent.trim()
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, select)
+            } else {
+              select()
+            }
+          })
+        })
+      })()
+    </script>
+  </body>
+</html>

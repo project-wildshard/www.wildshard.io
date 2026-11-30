@@ -1,0 +1,4 @@
+{
+  "$doc": "The Build page's own pictures (pictures/shared.json says how this works). Every other picture on the page is a zone's still from shared.json.",
+  "ground/build-next": "/media/wide-pier.webp"
+}
