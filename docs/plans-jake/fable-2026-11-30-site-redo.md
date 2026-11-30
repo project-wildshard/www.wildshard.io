@@ -141,7 +141,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR13 | The look | done: Jake picked version A (2026-11-30: "A is best, approved go and build it all") |
 | SR2 | Design the four other pages on the canvas | dropped (Jake, 2026-11-30: "Build all the pages etc"): they are built straight in A's look, to "Page layouts" below |
 | SR3 | New media: one command shoots a 16:9 still at 2560 wide and a square tile per zone from fixed cameras, and a short loop for four zones | ten stills, ten tiles and four loops, each named by zone, made by one command; a test fails on a missing zone |
-| SR4 | `src/site-next/`: tokens, one stylesheet, self-hosted fonts, the header and footer as one shared partial, its own `COPY.md` and build | `pnpm site:build:next` builds; a test finds every link in Seams in the built footer |
+| SR4 | `src/site-next/`: the base | done 07b1526 |
 | SR5 | Home in `site-next`, as version A, with the trailer in the players' frame | e2e at 1440 and 402: no sideways scroll; Play and Build links above 900 px; picking a zone swaps the picture and the sentence |
 | SR6 | Play page | e2e as SR5; every zone links to play and source, and the eight with a showcase page link to it (Mirror Salt and Glowfen have none) |
 | SR7 | Build page | e2e as SR5; the three commands match `COPY.md`'s |
@@ -248,6 +248,19 @@ are present. SR12 repeats it against wildshard.io.
   players'. The hero's two doors stay equal.
 - D8 (Jake, 2026-11-30): zone sentences are real first prompts only
   (SR16). It replaces the audit's "examples of what to type".
+- D9, a default (SR4): the bar stays at the top as you scroll. On a
+  phone it is one row: the mark, the page links scrolling sideways
+  inside the bar, and both tabs; the socials are in the footer there.
+- D10, a default (SR4): "a way to write to us" is the mailto address
+  the live site uses; the design's `/contact/` page does not exist.
+- D11, a default (SR4): the footer's ten zones are one link, "All ten
+  zones", to `/play/`, as version A's footer has it.
+- D12, a default (SR4): `site-next` reads `facts.json` and
+  `media.json` from `src/site/` in place, so one refresh reaches both
+  until SR11.
+- D13, a default (SR4): the closing band sits on Mirror Salt, an MMO
+  capture, and Driftwood Isle and Sky Reach use the MMO captures from
+  `src/site/public/media/` until SR3's stills land.
 
 ## Audit
 
