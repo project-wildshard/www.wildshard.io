@@ -153,7 +153,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR10 | 404, favicon, five share images in the new look | `art/og/make-og.mjs` output matches the new look |
 | SR15 | Audit (Jake, 2026-11-30: "review & audit historical intent from sessions related to the website in meta & the website repo"): his own words about the site from the meta sessions of 5 to 30 November, the three archived site plans and his decisions, checked against this plan | done: the findings are under "Audit", the plan carries the fixes and the two build lanes have them |
 | SR16 | The real first prompts | done d8c373b: `src/site-next/prompts.json`, its record in `support/site-redo-prompts.md` |
-| SR18 | Frame the real sentences: home's "Home · example frame" and the wall intro still call them "the way you'd ask Claude Code for it". Say instead that each is from the zone's clean room opening, and label Mirror Salt and Glowfen (`kind: "pitch"` in `prompts.json`) as the pitch picked at random; Play does the same (SR6) | no copy calls a zone sentence an example or "the way you'd ask"; the two pitches carry a pitch label on home and Play |
+| SR18 | Frame the real sentences | done 150b74f (home; Play frames its own in SR6) |
 | SR17 | The journey redone | done 0e6ace3 |
 | SR14 | A board of every built page at 1440 and 402 wide, opened for Jake; the cut-over does not wait on it | the board is published and open in his Chrome |
 | SR11 | Cut over: `site-next` becomes `site`; the old templates, stylesheet, fonts, images and unused copy go; the word gate gains "third-party", "trusted" and "hybrid" (J364) | `pnpm check` green; no file from the old look is left |
