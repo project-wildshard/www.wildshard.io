@@ -12,3 +12,17 @@ rebuild would go, with a design to iterate on first.
   one copy file) and replaces everything a visitor sees. The new site
   grows in `src/site-next/` because every push to `src/site/` deploys.
 - Nothing is built until he reviews the plan and picks a direction.
+
+## Later the same day: direction D, bigger, in full colour
+
+Jake picked a combo of the first two directions, then steered three
+times: drop the other directions, less white and black, and "a bit
+bigger and bit more Oomph" after six MMO sites.
+
+- The canvas now holds only D. The picture fills the hero and a
+  coloured panel cuts in at an angle for the builder half; the live
+  grid sits on the seam and swaps the picture and its sentence.
+- No white or black grounds: every theme is two coloured grounds and
+  a play colour, as twelve tokens. Four themes are up for his pick.
+- The build waits on his okay of the look. The layout moved twice in
+  an hour, and a look is his call.
