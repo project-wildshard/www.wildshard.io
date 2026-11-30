@@ -144,3 +144,10 @@ The new site now builds from `src/site-next/`, which nothing deploys.
   Build link in the first 900 px, picking a zone swaps the picture and
   the sentence, the clean room caption shows, and script off still
   reads.
+- The prompts lane found no zone ever had a typed prompt of its own.
+  Each clean room was opened with one shared brief and a zone
+  description Claude wrote from Jake's shorter lines. Home now says
+  that: the line every brief opens with sits above the wall, each zone
+  shows its description's line, and Mirror Salt and Glowfen say
+  "pitch, picked at random". The words all eight descriptions open
+  with ("A single hand-made MMO zone, played alone:") are cut.

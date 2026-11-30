@@ -1,5 +1,5 @@
 {
-  "$doc": "The sentence shown with each zone, by the slug the API serves (meta site-redo SR16; home and Play read it through %prompt:<slug>%). prompt is the text shown, word for word from the record; whole says whether it is the whole text or an excerpt cut at sentence ends; started says whether it opened the zone's clean room game or the zone itself; kind says what it is (a clean room's zone description, the brief every clean room was opened with, or a pitch); by is who wrote the words, typedBy who put them into the build; at and date are when (UTC, and the date in Cancun); source is where it was first recorded; original is the full paragraph the excerpt comes from (a pitch's \"What you do\" paragraph, with its tagline beside it); jake is Jake's own shorter line the words were written from, when there is one. Where each one was found, and where we looked: docs/plans-jake/support/site-redo-prompts.md. tools/prompts.test.ts checks this file.",
+  "$doc": "The sentence shown with each zone, by the slug the API serves (meta site-redo SR16; home and Play read it through %prompt:<slug>%). prompt is the text shown, word for word from the record; whole says whether it is the whole text or an excerpt cut at sentence ends; started says whether it opened the zone's clean room game or the zone itself; kind says what it is (a clean room's zone description, the brief every clean room was opened with, or a pitch); by is who wrote the words, typedBy who put them into the build; at and date are when (UTC, and the date in Cancun); source is where it was first recorded; original is the full paragraph the excerpt comes from (a pitch's \"What you do\" paragraph, with its tagline beside it); jake is Jake's own shorter line the words were written from, when there is one. Where each one was found, and where we looked: docs/plans-jake/support/site-redo-prompts.md. tools/prompts.test.ts checks this file. The eight clean room lines start after the words every zone description opens with (\"A single hand-made MMO zone, played alone:\"), a cut at a colon (SR18).",
   "$opening": {
     "text": "Make an absolutely amazing single-player game that feels like an MMO zone and plays like a AAA PS5 MMORPG.",
     "whole": false,
@@ -14,7 +14,7 @@
     }
   },
   "nalati-grasslands": {
-    "prompt": "A single hand-made MMO zone, played alone: a high Tian Shan valley, a Kazakh herders' steppe climbing from a braided river to a grassland in the sky under snow peaks.",
+    "prompt": "a high Tian Shan valley, a Kazakh herders' steppe climbing from a braided river to a grassland in the sky under snow peaks.",
     "real": true,
     "whole": false,
     "started": "cleanroom",
@@ -32,7 +32,7 @@
     }
   },
   "nine-dragon-stack": {
-    "prompt": "A single hand-made MMO zone, played alone: one impossibly dense megablock filling the zone from black water to an antenna crown in the clouds.",
+    "prompt": "one impossibly dense megablock filling the zone from black water to an antenna crown in the clouds.",
     "real": true,
     "whole": false,
     "started": "cleanroom",
@@ -50,7 +50,7 @@
     }
   },
   "far-reach": {
-    "prompt": "A single hand-made MMO zone, played alone: grassy islands drifting over an endless sea of cloud, at a golden hour that never ends.",
+    "prompt": "grassy islands drifting over an endless sea of cloud, at a golden hour that never ends.",
     "real": true,
     "whole": false,
     "started": "cleanroom",
@@ -68,7 +68,7 @@
     }
   },
   "driftwood-isle": {
-    "prompt": "A single hand-made MMO zone, played alone: open ocean and cool islands of every shape and size, with islets, reefs and sea stacks, under a huge ringed planet.",
+    "prompt": "open ocean and cool islands of every shape and size, with islets, reefs and sea stacks, under a huge ringed planet.",
     "real": true,
     "whole": false,
     "started": "cleanroom",
@@ -86,7 +86,7 @@
     }
   },
   "pine-hollow": {
-    "prompt": "A single hand-made MMO zone, played alone: a deep, tall, dense boreal forest so real you can smell the pine, and high above it, in the crowns of the giant trees, a mystical elven realm, and deep below it, a dwarven realm of mines and caves.",
+    "prompt": "a deep, tall, dense boreal forest so real you can smell the pine, and high above it, in the crowns of the giant trees, a mystical elven realm, and deep below it, a dwarven realm of mines and caves.",
     "real": true,
     "whole": false,
     "started": "cleanroom",
@@ -104,7 +104,7 @@
     }
   },
   "sunscar-dunes": {
-    "prompt": "A single hand-made MMO zone, played alone: one open stretch of a desert planet.",
+    "prompt": "one open stretch of a desert planet.",
     "real": true,
     "whole": false,
     "started": "cleanroom",
@@ -122,7 +122,7 @@
     }
   },
   "brasscap-mesa": {
-    "prompt": "A single hand-made MMO zone, played alone: a railroad town on a mesa above a deep red canyon, at the end of a long sunset, with a world of silver mines inside the rock.",
+    "prompt": "a railroad town on a mesa above a deep red canyon, at the end of a long sunset, with a world of silver mines inside the rock.",
     "real": true,
     "whole": false,
     "started": "cleanroom",
@@ -178,7 +178,7 @@
     }
   },
   "mossgate": {
-    "prompt": "A single hand-made MMO zone, played alone: a green, mossy hollow in the hills at first light, the wild country all around it, and a whole hidden land beneath the hills.",
+    "prompt": "a green, mossy hollow in the hills at first light, the wild country all around it, and a whole hidden land beneath the hills.",
     "real": true,
     "whole": false,
     "started": "cleanroom",

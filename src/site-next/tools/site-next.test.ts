@@ -34,7 +34,7 @@ const FOOTER = /<footer[\s\S]*?<\/footer>/u
 // or og: address is fetched by no one)
 const OUTSIDE =
   /<(?:link(?=[^>]*rel="(?:stylesheet|preload|modulepreload|preconnect|icon)")[^>]*href|script[^>]*src|img[^>]*src|source[^>]*src)="(?<url>https?:[^"]+)"/gu
-const TOKEN = /%(?:pic|picnote|cleanroom|prompt):[^%]*%/gu
+const TOKEN = /%(?:pic|picnote|cleanroom|prompt|promptkind):[^%]*%/gu
 
 const read = (file: string): string =>
   tidySlots(readFileSync(path.join(ROOT, file), 'utf8'))

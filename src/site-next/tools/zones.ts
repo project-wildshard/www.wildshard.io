@@ -39,7 +39,7 @@ function thumb(slug: string, name: string, picked: boolean): string {
   const current = picked ? ' aria-current="true"' : ''
   return (
     `<a class="pk" href="#zone-${slug}" data-zone="${slug}" data-still="%pic:still/${slug}%" ` +
-    `data-alt="{{@${name} · still description}}" data-name="{{@${name} · name}}" data-prompt="%prompt:${slug}%" ` +
+    `data-alt="{{@${name} · still description}}" data-name="{{@${name} · name}}" data-prompt="%prompt:${slug}%" data-kind="%promptkind:${slug}%" ` +
     `data-play="%PLAY_URL%slug/${slug}" data-note="%cleanroom:still/${slug}%"${current}>` +
     `<img src="%pic:tile/${slug}%" alt="" width="108" height="68" decoding="async"><span>{{${name} · name}}</span></a>`
   )

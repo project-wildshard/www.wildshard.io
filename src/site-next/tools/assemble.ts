@@ -5,7 +5,9 @@
 //   %picnote:name%       the caption a clean room picture carries ("in development", linking to its showcase page);
 //                        nothing for a capture from the MMO
 //   %cleanroom:name%     that caption's link, or nothing: for a script that swaps pictures
-//   %prompt:slug%        the sentence shown with a zone, from prompts.json (SR16 swaps that file)
+//   %prompt:slug%        the sentence shown with a zone, from prompts.json (SR16 swaps that file); %prompt:opening%
+//                        is the first line of the brief every clean room was opened with
+//   %promptkind:slug%    what that sentence is: brief (from its clean room's zone description) or pitch (SR18)
 //   %PLAY_URL%           the live MMO; %EXPLORE_URL% and %STAGING_URL% the other two games (fillLinks, ../site/tools/games.ts)
 //   data-bar href="/x/"  a bar link; the page it names gets aria-current="page" (markCurrent)
 
@@ -23,9 +25,10 @@ const PICTURE = /%pic:(?<name>[\w/.-]+)%/gu
 const PICTURE_NOTE = /%picnote:(?<name>[\w/.-]+)%/gu
 const CLEANROOM = /%cleanroom:(?<name>[\w/.-]+)%/gu
 const PROMPT = /%prompt:(?<slug>[a-z-]+)%/gu
+const PROMPT_KIND = /%promptkind:(?<slug>[a-z-]+)%/gu
 const INDEX = /index\.html$/u
 const LEFTOVER =
-  /<!--(?:part|gen):[^>]*-->|%(?:pic|picnote|cleanroom|prompt):[^%]*%|%[A-Z][A-Z0-9_]*%/u
+  /<!--(?:part|gen):[^>]*-->|%(?:pic|picnote|cleanroom|prompt|promptkind):[^%]*%|%[A-Z][A-Z0-9_]*%/u
 const FIRST_LETTER = /^\p{Ll}/u
 const SLOT = /\{\{[^{}]+\}\}/gu
 const SPACES = /\s+/gu
@@ -129,46 +132,70 @@ function readPictures(files: readonly unknown[]): Map<string, Picture> {
   return out
 }
 
-/** One zone's sentence in prompts.json, or undefined for the $doc note */
-function promptOf(value: unknown): string | undefined {
-  if (
-    typeof value === 'object' &&
-    value !== null &&
-    'prompt' in value &&
-    typeof value.prompt === 'string'
-  ) {
-    return value.prompt
+/** A string field of a prompts.json entry, or undefined when it has none */
+function field(value: unknown, key: string): string | undefined {
+  if (typeof value !== 'object' || value === null || !(key in value)) {
+    return undefined
   }
-  return undefined
+  const found: unknown = Reflect.get(value, key)
+  return typeof found === 'string' ? found : undefined
 }
 
-/** The sentence shown with each zone, by slug, from prompts.json */
+/** What a prompts.json entry's sentence is: "pitch", or "brief" for a line of its clean room's zone description */
+function kindOf(value: unknown): string {
+  return field(value, 'kind') === 'pitch' ? 'pitch' : 'brief'
+}
+
+/** The rows one prompts.json entry adds: a zone's sentence and its kind, or the opening line; a note adds none */
+function promptRows(slug: string, value: unknown): [string, string][] {
+  if (slug === '$opening') {
+    return [['opening', field(value, 'text') ?? '']]
+  }
+  const prompt = field(value, 'prompt')
+  if (slug.startsWith('$') || prompt === undefined) {
+    return []
+  }
+  return [
+    [slug, prompt],
+    [`kind:${slug}`, kindOf(value)],
+  ]
+}
+
+/**
+ * The sentence shown with each zone, by slug, from prompts.json. "opening" is the first line of the brief every clean
+ * room was opened with (the file's opening entry), and "kind:<slug>" says what a zone's sentence is, for
+ * %promptkind:slug%.
+ */
 function readPrompts(raw: unknown): Map<string, string> {
   const out = new Map<string, string>()
-  if (typeof raw !== 'object' || raw === null) {
-    return out
-  }
-  for (const [slug, value] of Object.entries(raw)) {
-    const prompt = promptOf(value)
-    if (prompt !== undefined) {
-      out.set(slug, prompt)
+  const file = typeof raw === 'object' && raw !== null ? raw : {}
+  for (const [slug, value] of Object.entries(file)) {
+    for (const [key, text] of promptRows(slug, value)) {
+      out.set(key, text)
     }
   }
   return out
 }
 
-/** The page with each %prompt:slug% filled, safe in text and in an attribute */
+/** The page with each %prompt:slug% and %promptkind:slug% filled, safe in text and in an attribute */
 function fillPrompts(
   html: string,
   prompts: ReadonlyMap<string, string>,
 ): string {
-  return html.replaceAll(PROMPT, (_match: string, slug: string): string => {
-    const prompt = prompts.get(slug)
-    if (prompt === undefined) {
+  const found = (key: string, slug: string): string => {
+    const value = prompts.get(key)
+    if (value === undefined) {
       throw new Error(`site-next: no prompt for "${slug}" in prompts.json`)
     }
-    return esc(prompt)
-  })
+    return esc(value)
+  }
+  return html
+    .replaceAll(PROMPT_KIND, (_match: string, slug: string): string =>
+      found(`kind:${slug}`, slug),
+    )
+    .replaceAll(PROMPT, (_match: string, slug: string): string =>
+      found(slug, slug),
+    )
 }
 
 /** The page with each {{…}} slot on one line: the formatter (oxfmt, in pnpm check) wraps a long slot like any text */

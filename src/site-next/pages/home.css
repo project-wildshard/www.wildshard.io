@@ -459,3 +459,22 @@
     transition: none;
   }
 }
+
+/* The line every clean room brief opens with, above the wall of ten (SR18) */
+.opening {
+  margin: 26px auto 0;
+  max-width: 880px;
+}
+.opening span {
+  display: block;
+  color: var(--mute);
+  font-size: 15px;
+}
+.opening code {
+  display: block;
+  margin-top: 8px;
+  color: var(--tan);
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 17px;
+  line-height: 1.55;
+}

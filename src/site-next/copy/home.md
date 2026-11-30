@@ -35,11 +35,16 @@ Build a zone
 
 Walk {=zonesWord} zones on one grid, with other players, chat and voice. Free, in your browser or on your phone, with nothing to install.
 
-<!-- The sentences are examples until SR16 (prompts.json): never say a zone began as one (D8, the audit). -->
+<!-- The sentences are real (SR16, prompts.json): eight are a line of the zone description its clean room game was
+     built from, two are the pitch the zone was built from. Say which; never say the MMO zone began as a brief (D8). -->
 
-## Home · example frame
+## Home · brief frame
 
-, the way you'd ask Claude Code for it:
+. Its clean room game was built from a brief that describes it as:
+
+## Home · pitch frame
+
+. Claude built it from this pitch, picked at random:
 
 ## Home · picker label
 
@@ -174,7 +179,11 @@ The first trailer, from October, before the MMO opened: every zone of the time, 
 
 ## Home · zones line
 
-Each zone is its own game, built with Claude Code in its own repo. Under each one, the way you'd ask Claude Code for it.
+Each zone is its own game, built with Claude Code in its own repo. Under each one is a line from the brief its clean room game was built from, or the pitch it was built from.
+
+## Home · opening frame
+
+Every one of those briefs opens with the same line:
 
 ## Home · zones build
 
