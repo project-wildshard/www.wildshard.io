@@ -1,0 +1,8 @@
+{
+ "about": "meta CHUNK-PARAM-REMOVAL CP23: files that still read or write ?chunk=, with counts; shrink only (node .githooks/chunk-param-guard.mjs --prune).",
+ "files": {
+  "src/site/COPY.md": 1,
+  "src/site/tools/words.test.ts": 2,
+  "src/site/tools/words.ts": 1
+ }
+}
