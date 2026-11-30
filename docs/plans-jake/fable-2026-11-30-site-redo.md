@@ -146,7 +146,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR3 | New media: one command shoots a 16:9 still at 2560 wide and a square tile per zone from fixed cameras, and a short loop for four zones | ten stills, ten tiles and four loops, each named by zone, made by one command; a test fails on a missing zone |
 | SR4 | `src/site-next/`: the base | done 07b1526 |
 | SR5 | Home in `site-next` | done 7adc7aa |
-| SR6 | Play page | e2e as SR5; every zone links to play and source, and the eight with a showcase page link to it (Mirror Salt and Glowfen have none) |
+| SR6 | Play page | done 248e1c5 |
 | SR7 | Build page | e2e as SR5; the three commands match `COPY.md`'s |
 | SR8 | The MMO page, with the questions | e2e as SR5; the grid is drawn from `facts.json` |
 | SR9 | Map page: the zoom tiles in the new frame | e2e: zoom and drag still work |
@@ -282,6 +282,15 @@ are present. SR12 repeats it against wildshard.io.
   footer.
 - D18, a default (SR5): Alpha 1 · October sits under the alpha 2
   trailer in a smaller frame, on a dark panel so it reads on the beach.
+- D19, a default (SR6): Play's hero sits on the Driftwood pier, an MMO
+  capture, so the Driftwood band's clean room still is not shown twice;
+  a row of the ten zone names under it links to their bands.
+- D20, a default (SR6): a zone band shows its look, name, sentence and
+  the live carry, fight and find lines, not its one-line text (Mossgate
+  keeps its line, which says it is the template, and adds Build a
+  zone); the showcase button reads "Its clean room game".
+- D21, a default (SR6): the controls band sits on Glowfen's still, dark
+  enough for small print, though Glowfen has its own band above.
 
 ## Audit
 
