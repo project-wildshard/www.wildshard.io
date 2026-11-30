@@ -125,6 +125,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR8 | The MMO page, with the questions | e2e as SR5; the grid is drawn from `facts.json` |
 | SR9 | Map page: the zoom tiles in the new frame | e2e: zoom and drag still work |
 | SR10 | 404, favicon, five share images in the new look | `art/og/make-og.mjs` output matches the new look |
+| SR15 | Audit (Jake, 2026-11-30: "review & audit historical intent from sessions related to the website in meta & the website repo"): his own words about the site from the meta sessions of 5 to 30 November, the three archived site plans and his decisions, checked against this plan | every contradiction is fixed in this plan and sent to the build lanes; the findings are under "Audit" |
 | SR14 | A board of every built page at 1440 and 402 wide, opened for Jake; the cut-over does not wait on it | the board is published and open in his Chrome |
 | SR11 | Cut over: `site-next` becomes `site`; the old templates, stylesheet, fonts, images and unused copy go | `pnpm check` green; no file from the old look is left |
 | SR12 | Ship and verify end to end | wildshard.io serves the new pages at 1440 and 402; every footer link answers |

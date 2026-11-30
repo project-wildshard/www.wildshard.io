@@ -79,3 +79,7 @@ with no design round for the other four.
   every page ends on Build and Play.
 - He also reminded us of last week's site work. The facts and words
   from those 29 commits stay; only the look and the layout are new.
+- Jake asked for an audit of what he has said about the site before.
+  The www sessions hold nothing on it; the steer is all in meta, 295
+  messages over 22 days. Three readers are going through them and the
+  written decisions, and the plan takes what they find.
