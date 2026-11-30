@@ -43,3 +43,25 @@ file is in `public/`, the build adds `og:image`, its size and the
 `og:title`, `og:description` and `og:url`; the 404 has no image and so
 gets no tags. The config is a shared file, so its two-line hook went
 in a commit of its own.
+
+The cards themselves come from `art/og/make-og-next.mjs`, a sibling of
+the live site's `make-og.mjs`: a zone picture full-bleed, the shard and
+the gold WILDSHARD in Marcellus as the hero has it, and one line. The
+line is a copy heading (home's tagline, each page's title), read from
+`copy/*.md`, and the picture a name from `pictures/*.json`, so the
+media lane's sharper stills reach the cards on the next run. The map's
+card is the concept map, carrying the same "Concept" label as the
+page. A test fails when a page has no 1200 × 630 card.
+
+## The icon and the 404 (SR10)
+
+`public/favicon.svg` was still the old site's grid of cyan squares.
+The bar's five-facet shard turns to mush at 16 px, so the favicon is
+the same shard in three facets (light, gold, shadow), larger in its
+night square. The Home Screen icon keeps all five facets at 180 px,
+where they read. Both PNGs come from the same script.
+
+The 404 is one full-height picture (the empty dunes under the signal
+tower: "Nothing in this cell yet."), the live site's line and both
+doors. It is its own closing band, so the base's test now lets the
+404 show both doors in place of the band.
