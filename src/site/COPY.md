@@ -909,7 +909,7 @@ Make a zone
 
 ## Author · step 1 text
 
-`npx @wildshard/cli new my-zone`, then `wildshard dev` to walk it as you build.
+`npx @wildshard/cli new my-zone`, then `npx @wildshard/cli dev` in its folder to walk it as you build.
 
 ## Author · step 2 title
 
@@ -917,7 +917,7 @@ Upload it
 
 ## Author · step 2 text
 
-`wildshard upload` from the zone's folder.
+`npx @wildshard/cli upload` from the zone's folder.
 
 ## Author · step 3 title
 
@@ -1037,7 +1037,7 @@ Can I upload a zone today?
 
 ## FAQ · 6 answer
 
-Yes. Anyone with an email can: make a zone with `npx @wildshard/cli new my-zone`, run `wildshard upload`, and sign in with the link we mail you. It takes the nearest open plot on the grid, on the test world and the live world together. Three zones an email; a new version replaces the old one.
+Yes. Anyone with an email can: make a zone with `npx @wildshard/cli new my-zone`, run `npx @wildshard/cli upload` in its folder, and sign in with the link we mail you. It takes the nearest open plot on the grid, on the test world and the live world together. Three zones an email; a new version replaces the old one.
 
 # FAQ · install it (the last answer)
 
