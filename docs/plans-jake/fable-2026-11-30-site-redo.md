@@ -148,7 +148,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR5 | Home in `site-next` | done 7adc7aa |
 | SR6 | Play page | done 248e1c5 |
 | SR7 | Build page | e2e as SR5; the three commands match `COPY.md`'s |
-| SR8 | The MMO page, with the questions | e2e as SR5; the grid is drawn from `facts.json` |
+| SR8 | The MMO page, with the questions | done 67bfcc0 |
 | SR9 | Map page: the zoom tiles in the new frame | e2e: zoom and drag still work |
 | SR10 | 404, favicon, five share images in the new look | `art/og/make-og.mjs` output matches the new look |
 | SR15 | Audit (Jake, 2026-11-30: "review & audit historical intent from sessions related to the website in meta & the website repo"): his own words about the site from the meta sessions of 5 to 30 November, the three archived site plans and his decisions, checked against this plan | done: the findings are under "Audit", the plan carries the fixes and the two build lanes have them |
@@ -291,6 +291,17 @@ are present. SR12 repeats it against wildshard.io.
   zone); the showcase button reads "Its clean room game".
 - D21, a default (SR6): the controls band sits on Glowfen's still, dark
   enough for small print, though Glowfen has its own band above.
+- D22, a default (SR8): The MMO page draws the grid with the Build
+  page's block (short zone names, no dimension lines) and gives the
+  four measures as text beside it; on a phone the grid keeps 480 px
+  and scrolls inside its frame, starting from the middle.
+- D23, a default (SR8): the live MMO page's budgets, sandbox and layers
+  sections become three questions in the FAQ; its status line,
+  terminal, layer stack and "honest road" are dropped (the journey's
+  next entries carry the road ahead).
+- D24, a default (SR8): the journey's dates reach the copy as facts
+  from `journey.json` (`tools/mmo.ts`, through `tools/blocks.ts`), and
+  `journey-copy.md` is gone; its words are in `copy/mmo.md`.
 
 ## Audit
 
