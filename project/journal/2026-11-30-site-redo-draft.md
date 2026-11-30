@@ -88,3 +88,23 @@ with no design round for the other four.
   sentences. They are now framed as what you would type. The October
   trailer gets its smaller frame back, clean room frames no longer
   stand for a zone, and the builders' pitch ends on the link to share.
+
+## The base for the new site (SR4)
+
+The new site now builds from `src/site-next/`, which nothing deploys.
+
+- The bar, the closing band and the footer are one file each in
+  `parts/`, and the build pulls them into every page, so the four page
+  lanes never copy them.
+- It reuses the live site's tools and its facts and media files where
+  they are rather than copying them, so a fact refresh reaches both.
+- The fonts are self-hosted, so the built site asks no one else for
+  anything. A test checks that, and that the footer has every link
+  the plan's Seams list.
+- Every picture path sits in one manifest, `pictures.json`, so the
+  sharper shots from the media lane drop in by changing one line each.
+- The audit of Jake's decisions came in mid-build: the Driftwood Isle
+  and Sky Reach pictures were clean room frames, so they are the MMO
+  captures for now, and the closing band is on Mirror Salt.
+- On a phone the bar stays one row: the mark, the page links scrolling
+  inside the bar, and both tabs.

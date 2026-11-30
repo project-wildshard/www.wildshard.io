@@ -1,0 +1,33 @@
+<!-- The bar, on every page (meta site-redo SR4): the pages, the socials, then Build a zone and Play free at the right
+edge. It stays one short row on a phone, where the page links scroll sideways inside it and the socials wait in the
+footer. -->
+<header class="bar">
+  <a class="brand" href="/"
+    ><svg
+      class="shard"
+      aria-hidden="true"
+      width="22"
+      height="30"
+      viewBox="0 0 48 64"
+    >
+      <polygon points="24,0 4,26 22,30" fill="#f6e2a4" />
+      <polygon points="24,0 22,30 44,22" fill="#d2a94e" />
+      <polygon points="4,26 22,30 14,60" fill="#b98a34" />
+      <polygon points="22,30 14,60 30,64" fill="#8f6722" />
+      <polygon points="22,30 30,64 44,22" fill="#e3bf66" /></svg
+    ><span class="disp">{{Bar · name}}</span></a
+  >
+  <nav class="pages" aria-label="{{@Nav · label}}">
+    <a data-bar href="/play/">{{Nav · play}}</a>
+    <a data-bar href="/build/">{{Nav · build}}</a>
+    <a data-bar href="/mmo/">{{Nav · mmo}}</a>
+    <a data-bar href="/map/">{{Nav · map}}</a>
+  </nav>
+  <nav class="soc" aria-label="{{@Bar · socials label}}">
+    <a href="https://discord.gg/dTqw9mdBVX">{{Social · Discord}}</a>
+    <a href="https://x.com/Raynos">{{Social · X}}</a>
+    <a href="https://github.com/project-wildshard">{{Social · GitHub}}</a>
+  </nav>
+  <a class="tab teal" href="/build/">{{Bar · build tab}}</a>
+  <a class="tab gold" href="%PLAY_URL%">{{Bar · play tab}}</a>
+</header>
