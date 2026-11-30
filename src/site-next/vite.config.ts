@@ -32,6 +32,8 @@ import {
   tidySlots,
 } from './tools/assemble.ts'
 import { fillBlocks, fillZones } from './tools/blocks.ts'
+import { fillShare } from './tools/share.ts'
+// oxlint-disable-next-line import/max-dependencies -- the build's one config pulls in every step of a page
 import { PARTS, findPages, readCopySet } from './tools/sources.ts'
 
 import type { SiteFacts } from '../site/tools/facts.ts'
@@ -141,11 +143,11 @@ async function loadCopy(): Promise<Map<string, string>> {
 
 const COPY = await loadCopy()
 
-/** One page, whole: parts, pictures, links, words, trailers */
+/** One page, whole: parts, pictures, links, words, trailers, and its share image when public/ has one (SR10) */
 function assemblePage(template: string, filename: string): string {
   const page = path.relative(root, filename).split(path.sep).join('/')
   const { html } = fillCopy(expand(template, page), COPY)
-  const out = fillTrailers(html, MEDIA)
+  const out = fillShare(fillTrailers(html, MEDIA), page)
   const left = leftover(out)
   if (left !== undefined) {
     throw new Error(`site-next: ${page} has ${left} left unfilled`)
