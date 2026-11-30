@@ -29,6 +29,8 @@ Surveyed 2026-11-30 at `fd2127c`.
   A is Roadside (the live 5 × 5 grid is the hero: zones you click to
   play, open plots you click to build). B is Two doors (the picture on
   one half, the sentence that made it on the other). C is Postcards.
+  D combines A and B: B's split picture and sentence, with A's grid on
+  the seam as the picker, in A's colours and type.
   Its source is in meta `tmp/fable-www-redo/canvas/` until SR2 closes.
 - What stays: the Vite static build, the Cloudflare Worker and its
   deploy gate, `facts.json` and its refresh, one copy file filled into
@@ -39,7 +41,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 
 | Row | Work | Done when |
 |---|---|---|
-| SR1 | Jake picks a direction on the canvas | his pick is in this plan |
+| SR1 | Jake picks a direction on the canvas. Jake, 2026-11-30: "Some combo between A & B"; artboard D is that combo | he has approved D, or named what to change |
 | SR2 | Design Play, Build, The MMO and Map on the canvas in that direction, each at 1440 and 402 wide | Jake has approved each artboard |
 | SR3 | New media: `tools/capture.ts` shoots one 16:9 still and one square tile per zone from fixed cameras, and a short loop for four zones | ten stills, ten tiles and four loops in `public/media/`, each named by zone, made by one command |
 | SR4 | `src/site-next/`: tokens, one stylesheet, the header and footer as one shared partial | `site:build:next` builds; the footer link test passes for every link in Seams |
@@ -80,7 +82,8 @@ are present. SR12 repeats it against wildshard.io.
 
 ## Open decisions for Jake
 
-1. The direction: A, B or C. Recommended: A.
+1. The direction: Jake asked for a combo of A and B (artboard D); it
+   waits on his look.
 2. Media: captures from the MMO only, or the clean room games too,
    each labelled. Recommended: both, labelled.
 3. Which sites the footer lists: staging and drafts in or out.
