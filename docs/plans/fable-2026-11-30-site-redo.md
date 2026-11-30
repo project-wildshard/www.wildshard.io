@@ -2,8 +2,10 @@
 
 > Written by: Claude
 
-> **State:** ready for review, 2026-11-30: waiting on Jake to review. Ask: A3.
-> Nothing is built from this draft.
+> **State:** in progress, 2026-11-30: Jake approved direction D and the rewrite
+> ("D is the right approach", "But yes thats approved"). Ask: A3. Open: SR13
+> waits on Jake to pick a colour theme; SR4 and SR5 build now; SR2 follows the
+> theme pick.
 
 ## Why
 
@@ -41,7 +43,8 @@ Surveyed 2026-11-30 at `fd2127c`.
 
 | Row | Work | Done when |
 |---|---|---|
-| SR1 | Jake picks a direction on the canvas. Jake, 2026-11-30: "Some combo between A & B"; artboard D is that combo | he has approved D, or named what to change |
+| SR1 | Jake picks a direction | done: artboard D, the combo of A and B (Jake, 2026-11-30: "D is the right approach") |
+| SR13 | A custom colour theme (Jake: "we want to change the color theme and make a custom theme"). Three themes sit beside D on the canvas: Tide, Dusk, Neon | waiting on Jake: his pick, or the colours he names, is in this plan and in the tokens |
 | SR2 | Design Play, Build, The MMO and Map on the canvas in that direction, each at 1440 and 402 wide | Jake has approved each artboard |
 | SR3 | New media: `tools/capture.ts` shoots one 16:9 still and one square tile per zone from fixed cameras, and a short loop for four zones | ten stills, ten tiles and four loops in `public/media/`, each named by zone, made by one command |
 | SR4 | `src/site-next/`: tokens, one stylesheet, the header and footer as one shared partial | `site:build:next` builds; the footer link test passes for every link in Seams |
@@ -54,7 +57,9 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR11 | Cut over: `site-next` becomes `site`; the old templates, stylesheet, fonts, images and unused copy go | `pnpm check` green; no file from the old look is left |
 | SR12 | Ship and verify end to end | wildshard.io serves the new pages at 1440 and 402; every footer link answers |
 
-Milestones: design (SR1 to SR3), build (SR4 to SR10), cut over (SR11, SR12).
+Milestones: design (SR1 to SR3, SR13), build (SR4 to SR10), cut over (SR11, SR12).
+SR4 and SR5 build before the theme pick: colours are tokens, so SR13 changes
+values only.
 
 ## Seams
 
@@ -82,8 +87,8 @@ are present. SR12 repeats it against wildshard.io.
 
 ## Open decisions for Jake
 
-1. The direction: Jake asked for a combo of A and B (artboard D); it
-   waits on his look.
+1. The colour theme (SR13): Tide, Dusk, Neon or colours he names.
+   Recommended: Tide.
 2. Media: captures from the MMO only, or the clean room games too,
    each labelled. Recommended: both, labelled.
 3. Which sites the footer lists: staging and drafts in or out.
