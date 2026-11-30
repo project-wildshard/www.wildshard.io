@@ -24,9 +24,8 @@ Glossary: one word for each thing, the word the game uses (J535; meta WWW-REFRES
 - creator: whoever builds a zone; an author is the same person once uploads open.
 - cleanroom: a zone rebuilt as a standalone game first, to find its quality bar (the cleanroom saga).
 
-Retired words (src/site/tools/words.ts lists them, and its test finds them here too): shard for a place,
-single-player alpha, seven shards, revision, ?chunk=, code shard, data shard, first-party, Infinite Wildshard,
-Shard Select.
+Retired words: src/site/tools/words.ts lists them, with what to say instead, and tools/site-next.test.ts finds
+any of them in this file.
 -->
 
 # Home page
