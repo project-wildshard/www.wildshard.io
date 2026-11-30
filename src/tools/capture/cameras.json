@@ -1,0 +1,109 @@
+{
+  "$doc": "One fixed camera per zone on the live grid, shot by `pnpm site:shots` (src/tools/capture/shoot.ts) on explore.wildshard.io. pos and look are world metres [x, y, z]; posGround or lookGround instead gives [x, metres above the ground there, z]. fov is the vertical field of view of the finished 16:9 frame, center where the look point lands (0 top, 1 bottom; below 0.5 shifts the lens, as engine's hero-shots does, so the horizon stays level). time and weather are the game's Debug picks. tileX is where the square tile is cut from the still, as a fraction of its width (0.5 = the middle). Change a camera here and reshoot that zone with --only <slug>. blocked, when set, says why the zone cannot be shot today; a full run skips it and the test lets it lack a still until the mark goes.",
+  "zones": {
+    "driftwood-isle": {
+      "pos": [-40, 22, -330],
+      "look": [10, 20, -60],
+      "fov": 46,
+      "center": 0.4,
+      "time": "golden",
+      "weather": "clear",
+      "tileX": 0.5,
+      "note": "from the sea at golden hour: the island, its pier and the lookout on the cliff, the sea calm in the lower half"
+    },
+    "nalati-grasslands": {
+      "posGround": [30, 18, 240],
+      "look": [0, 40, -300],
+      "fov": 40,
+      "center": 0.45,
+      "time": "golden",
+      "weather": "clear",
+      "tileX": 0.5,
+      "note": "long lens over the meadow, the river and the switchback trail up to the camp's ridge, the snow peaks at golden hour"
+    },
+    "far-reach": {
+      "pos": [6, 52, 6],
+      "look": [0, 33, -68],
+      "fov": 55,
+      "center": 0.35,
+      "time": "golden",
+      "weather": "clear",
+      "tileX": 0.5,
+      "note": "over Sunrest meadow: the rope bridge to the windmill isle, floating isles and the cloud sea at golden hour"
+    },
+    "sunscar-dunes": {
+      "posGround": [1, 4.5, 64],
+      "look": [8, 26, -75],
+      "fov": 46,
+      "center": 0.4,
+      "time": "sunset",
+      "weather": "clear",
+      "tileX": 0.5,
+      "note": "low over the dune rows at sunset, the signal tower and the waymarks against the afterglow"
+    },
+    "nine-dragon-stack": {
+      "pos": [1.8, 126.2, 2],
+      "look": [6.05, 131, -24.5],
+      "fov": 66,
+      "center": 0.4,
+      "time": "night",
+      "weather": "rain",
+      "tileX": 0.5,
+      "note": "the gate street at night in the rain: neon signs, lanterns, umbrellas and the wet paving's reflections"
+    },
+    "pine-hollow": {
+      "posGround": [27, 11, 204],
+      "lookGround": [-14, 6, 56],
+      "fov": 57,
+      "center": 0.4,
+      "time": "golden",
+      "weather": "clear",
+      "tileX": 0.5,
+      "note": "over the pines to the hollow",
+      "blocked": "explore.wildshard.io (engine v0.1.107) never finishes loading this zone (300 s, past the build files), 2026-11-30; reshoot with --only once it loads"
+    },
+    "brasscap-mesa": {
+      "posGround": [14, 12, 20],
+      "lookGround": [-4, 4, -60],
+      "fov": 55,
+      "center": 0.42,
+      "time": "sunset",
+      "weather": "clear",
+      "tileX": 0.5,
+      "note": "over the station at sunset: the BRASSCAP sign, the rails and cacti leading up the canyon street to the gate"
+    },
+    "mirror-salt": {
+      "posGround": [0, 10, 40],
+      "lookGround": [0, 4, -40],
+      "fov": 55,
+      "center": 0.4,
+      "time": "golden",
+      "weather": "clear",
+      "tileX": 0.5,
+      "note": "scouting",
+      "blocked": "explore.wildshard.io (engine v0.1.107) stalls this zone at 'Application modules, Reading build files' (console: [boot] stalled, step admission.assets), 2026-11-30; reshoot with --only once it loads"
+    },
+    "glowfen": {
+      "posGround": [0, 10, 40],
+      "lookGround": [0, 4, -40],
+      "fov": 55,
+      "center": 0.4,
+      "time": "golden",
+      "weather": "clear",
+      "tileX": 0.5,
+      "note": "scouting",
+      "blocked": "explore.wildshard.io (engine v0.1.107) stalls this zone at 'Application modules, Reading build files' (console: [boot] stalled, step admission.assets), 2026-11-30; reshoot with --only once it loads"
+    },
+    "mossgate": {
+      "posGround": [0, 10, 30],
+      "lookGround": [0, 4, -30],
+      "fov": 55,
+      "center": 0.4,
+      "time": "live",
+      "weather": "clear",
+      "tileX": 0.5,
+      "note": "scouting",
+      "blocked": "explore.wildshard.io (engine v0.1.107) stalls this zone at 'Application modules, Reading build files' (console: [boot] stalled, step admission.assets), 2026-11-30; reshoot with --only once it loads"
+    }
+  }
+}

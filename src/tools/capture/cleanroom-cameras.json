@@ -1,0 +1,77 @@
+{
+  "$doc": "One fixed camera per clean room game on showcase.wildshard.io, shot by `pnpm site:shots:cleanroom` (src/tools/capture/cleanroom.ts). Keys are the showcase's slugs; zone is the grid slug the still is named by. pos and look are [x, y, z] in that game's own world; fov is the finished frame's vertical field of view and center where the look point lands (0 top, 1 bottom). Each game keeps its own time of day.",
+  "games": {
+    "driftwood": {
+      "zone": "driftwood-isle",
+      "pos": [-30, 26, 140],
+      "look": [-110, 16, 67],
+      "fov": 50,
+      "center": 0.45,
+      "note": "over the beach camp to the lighthouse isle and the open sea"
+    },
+    "sky-reach": {
+      "zone": "far-reach",
+      "pos": [-287, 279, -13],
+      "look": [-188, 274, 0],
+      "fov": 56,
+      "center": 0.5,
+      "note": "the floating village across the isles, waterfalls and the sky whale"
+    },
+    "nine-dragon": {
+      "zone": "nine-dragon-stack",
+      "pos": [1.3, 223.5, 100.8],
+      "look": [35, 232, 15],
+      "fov": 42,
+      "center": 0.55,
+      "note": "the rain-wet plaza at night: lantern strings, neon towers and the gate"
+    },
+    "nalati": {
+      "zone": "nalati-grasslands",
+      "pos": [-5, 24, 215],
+      "look": [-38, 26, 140],
+      "fov": 40,
+      "center": 0.5,
+      "note": "above the poplars, over the river and the meadow to the snow peaks"
+    },
+    "signal-dunes": {
+      "zone": "sunscar-dunes",
+      "pos": [6.7, 4, 236],
+      "look": [3.7, 8, 131],
+      "fov": 52,
+      "center": 0.5,
+      "note": "the caravan camp, the dune town and the mesa spire"
+    },
+    "pine-hollow": {
+      "zone": "pine-hollow",
+      "pos": [3.3, 19.5, 226],
+      "look": [3.3, 24, 130],
+      "fov": 54,
+      "center": 0.5,
+      "note": "down the forest path, light shafts through the tall pines"
+    },
+    "mossgate": {
+      "zone": "mossgate",
+      "pos": [3.4, 241, 18],
+      "look": [3.4, 236, -60],
+      "fov": 56,
+      "center": 0.5,
+      "note": "the village pond and the green-roofed houses in the valley mist (the game's own fog keeps it pale)"
+    },
+    "brasscap": {
+      "zone": "brasscap-mesa",
+      "pos": [249.6, 253, 13],
+      "look": [249.6, 255, 110],
+      "fov": 52,
+      "center": 0.5,
+      "note": "up the stage road at dusk: the water tower, the main street and the red mesas"
+    },
+    "showcase": {
+      "zone": "showcase",
+      "pos": [-1.96, 22.85, 39.19],
+      "look": [-47.5, 10.7, 2.05],
+      "fov": 46,
+      "center": 0.5,
+      "note": "Cratefall's town from above: the clock tower, the orrery fountain and the autumn trees under the cliffs"
+    }
+  }
+}

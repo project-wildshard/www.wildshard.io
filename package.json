@@ -33,6 +33,8 @@
     "site:deploy": "bash src/site/tools/deploy.sh",
     "site:deploy:cf": "wrangler deploy --config ${SITE_DIR:-src/site}/wrangler.jsonc",
     "site:media": "node src/site/tools/publish-media.ts",
+    "site:shots": "node src/tools/capture/shoot.ts",
+    "site:shots:cleanroom": "node src/tools/capture/cleanroom.ts",
     "site:facts": "node src/site/tools/refresh-facts.ts",
     "site:api-grid": "node src/site/tools/api-grid.ts",
     "check": "pnpm check:bin-pins && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm check:asks && pnpm check:agents && pnpm check:agent-sync && pnpm check:parity && node --check src/scripts/.kit/chromium-keychain-check.mjs && node src/scripts/vercel-prune-check.mjs",
