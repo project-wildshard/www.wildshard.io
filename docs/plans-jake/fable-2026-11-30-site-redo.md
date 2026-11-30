@@ -27,9 +27,22 @@ down on play + build". So:
 - Building comes first. Every page carries Build a zone and Play free,
   in the bar and in a closing band, and the build path is never more
   than one click away.
-- The bait is that a zone starts as one sentence. Wherever a zone is
-  shown, the sentence that made it is shown with it, not hidden behind
-  a hover.
+- The hero keeps two equal doors, Play and Build, under "The MMO whose
+  world is built by its players." (J535 (1), J536 (1): the words lean
+  to builders, the hero is not Build-led).
+- The bait is that you start a zone with a sentence. Wherever a zone
+  is shown, a sentence you could type for one like it is shown with
+  it, not hidden behind a hover. The sentences are examples and are
+  framed as that ("the way you'd ask Claude Code for it"): the site
+  never says a zone began as its sentence. Mirror Salt's pitch is the
+  one true story and is told with `COPY.md`'s checked line.
+- The builders' pitch ends on the link (Jake, 2026-11-27: "anyone can
+  build zones, anyone can play them with their friends, anyone can
+  share the zones, we will host the zones"): upload, get a link to
+  share, friends walk in with you, hosted free.
+- The zones must look worth building beside (Jake, 2026-11-27: "no
+  one would give a shit to build if the example zones is dog shit.
+  Like, both pillars are important"): the strongest stills lead.
 - Playing means multiplayer: other players, chat, voice, 32 to a zone.
   Say it wherever Play is offered.
 - A section that sends nobody to build or to play is cut or moved down.
@@ -53,6 +66,14 @@ the facts and the words. The look and the layout are new; these stay:
   mailed sign-in link; an upload goes to both worlds, three zones an
   email. Every command a builder types starts `npx @wildshard/cli`.
 - The retired-word gate and the glossary at the top of `COPY.md`.
+- What the copy never says (J536): that a zone can be copied or
+  reused; "convert your one-shot" (it says "write it the way you'd
+  write a three.js one-shot", and that bringing whole one-shot games
+  across is next, in development). The upload button reads "Upload
+  your zone" (J540 (5)).
+- A picture that stands for a zone is a capture from the MMO, in
+  engine (J520, J535 (4)). Anything from a clean room game carries the
+  words "in development".
 - The eight clean room zones link to their showcase page; Mirror Salt
   and Glowfen have none. The play links keep the slugs the API serves
   (`far-reach`, `sunscar-dunes`).
@@ -120,14 +141,14 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR3 | New media: one command shoots a 16:9 still at 2560 wide and a square tile per zone from fixed cameras, and a short loop for four zones | ten stills, ten tiles and four loops, each named by zone, made by one command; a test fails on a missing zone |
 | SR4 | `src/site-next/`: tokens, one stylesheet, self-hosted fonts, the header and footer as one shared partial, its own `COPY.md` and build | `pnpm site:build:next` builds; a test finds every link in Seams in the built footer |
 | SR5 | Home in `site-next`, as version A, with the trailer in the players' frame | e2e at 1440 and 402: no sideways scroll; Play and Build links above 900 px; picking a zone swaps the picture and the sentence |
-| SR6 | Play page | e2e as SR5; every zone links to play, showcase and source |
+| SR6 | Play page | e2e as SR5; every zone links to play and source, and the eight with a showcase page link to it (Mirror Salt and Glowfen have none) |
 | SR7 | Build page | e2e as SR5; the three commands match `COPY.md`'s |
 | SR8 | The MMO page, with the questions | e2e as SR5; the grid is drawn from `facts.json` |
 | SR9 | Map page: the zoom tiles in the new frame | e2e: zoom and drag still work |
 | SR10 | 404, favicon, five share images in the new look | `art/og/make-og.mjs` output matches the new look |
-| SR15 | Audit (Jake, 2026-11-30: "review & audit historical intent from sessions related to the website in meta & the website repo"): his own words about the site from the meta sessions of 5 to 30 November, the three archived site plans and his decisions, checked against this plan | every contradiction is fixed in this plan and sent to the build lanes; the findings are under "Audit" |
+| SR15 | Audit (Jake, 2026-11-30: "review & audit historical intent from sessions related to the website in meta & the website repo"): his own words about the site from the meta sessions of 5 to 30 November, the three archived site plans and his decisions, checked against this plan | done: the findings are under "Audit", the plan carries the fixes and the two build lanes have them |
 | SR14 | A board of every built page at 1440 and 402 wide, opened for Jake; the cut-over does not wait on it | the board is published and open in his Chrome |
-| SR11 | Cut over: `site-next` becomes `site`; the old templates, stylesheet, fonts, images and unused copy go | `pnpm check` green; no file from the old look is left |
+| SR11 | Cut over: `site-next` becomes `site`; the old templates, stylesheet, fonts, images and unused copy go; the word gate gains "third-party", "trusted" and "hybrid" (J364) | `pnpm check` green; no file from the old look is left |
 | SR12 | Ship and verify end to end | wildshard.io serves the new pages at 1440 and 402; every footer link answers |
 
 Lanes: one for SR4 and SR5; one for SR3; then one a page for SR6 to SR9
@@ -148,21 +169,30 @@ name, columns stack, wide rows scroll sideways inside themselves.
   two tabs, Build a zone (teal) and Play free (gold). The framed
   picture beside "For players" is the trailer (`id="trailer"`: a plain
   `<video>` with its poster, no autoplay), so the footer's Trailer
-  link lands on it. Each of the ten zone pictures shows its sentence.
+  link lands on it; the October trailer sits in a smaller frame
+  below it, labelled "Alpha 1 · October" (J520 (7), J535 (3)). Each of
+  the ten zone pictures shows its sentence.
 - Play: a short hero (about 560 px) on Driftwood Isle with the three
-  ways in (Play now, Explore, the test world). Then one band a zone,
+  ways in: Play now, the multiplayer world, as the one big button;
+  Explore (alone, a builder's tool) and the test world as two small
+  links. Then one band a zone,
   ten in all, each on its own wide picture: the name, the sentence
   that made it in mono, what you carry, fight and find, and three
-  links (play it, its showcase page, its source). Text sides alternate.
+  links (play it, its showcase page where it has one, its source).
+  Text sides alternate. After the zones, one band for how you play:
+  the phone and desktop controls and the Home Screen how-to, reusing
+  their `COPY.md` lines.
 - Build: a short hero on Mossgate Hollow, the template. The three
   commands as numbered steps in a frame; the excerpt of the template's
   `shard.json` in a frame; the grid with its open plots; uploading
-  (`id="upload"`); the format site, the template and the CLI on npm.
+  (`id="upload"`, headed "Upload your zone", ending on the link to
+  share); the budgets a zone is checked against; the format site, the
+  template and the CLI on npm.
 - The MMO: a short hero on Signal Dunes at dusk. What the MMO gives a
   zone, in full; the grid drawn to scale from `facts.json`, in gold
   line on the night ground; how a road joins two zones; the questions
   (`id="faq"`) as rows that open; the dated journey and the cleanroom
-  saga, kept short, at the end.
+  saga, kept short, at the end, the saga labelled "in development".
 - Map: no hero. The zoom-and-drag map in a gold frame filling most of
   the screen, a heading and the concept-art note above it.
 - 404: one picture, one line, both buttons.
@@ -199,11 +229,54 @@ are present. SR12 repeats it against wildshard.io.
   and build it all."
 - D2 (Jake, 2026-11-30): no design round for the other pages. "Build
   all the pages etc."
-- D3, a default Jake can overturn: media is captures from the MMO and
-  frames from the clean room games, each labelled.
+- D3 (changed by the audit, SR15): a picture that stands for a zone is
+  a capture from the MMO, in engine. A clean room frame appears only
+  with the words "in development". It replaces "captures and clean
+  room frames, each labelled".
 - D4, a default: the footer lists every site as version A shows it,
   staging and drafts included.
 - D5, a default: the dated journey and the cleanroom saga leave home
   and sit, shorter, at the end of The MMO page.
 - D6 (Jake, 2026-11-30): the site exists to get people to build zones
   and to play the MMO in multiplayer; see "What the site is for".
+- D7 (default, SR15; Jake can flip it): on home the builders' section
+  sits above the players'. The hero's two doors stay equal. His record
+  pulls both ways: "The main page is for players & builders 50/50"
+  (2026-11-30, 15:51) and J536 (1) against "the whole point of this
+  marketing website is to bait and encourage people to build cool
+  zones" (2026-11-30, 17:16). Swapping the two sections back is one
+  edit.
+- D8 (default, SR15): the zone sentences are examples of what to type,
+  never a claim about how a zone was made.
+
+## Audit
+
+SR15, 2026-11-30. Read: every message Jake typed about the site in the
+meta sessions of 5 to 30 November (295 messages; the www sessions hold
+only reviews and the tweet batches), the three archived site plans,
+his numbered decisions and this repo's asks. What it changed here:
+
+- The zone sentences were written for the design and the hero said
+  each zone "began as" its sentence. Only Mirror Salt has a recorded
+  pitch. Fixed: D8.
+- The October trailer had no place. Fixed: home, below the alpha 2
+  trailer.
+- The Play row asked for a showcase link on all ten zones; two have
+  none. Fixed in SR6.
+- The plan was silent on J536 (3) (never "copied or reused"), on
+  "convert your one-shot", on "Upload your zone" and on the "in
+  development" label. Fixed under "Recent work this build keeps".
+- Clean room frames stood for Driftwood Isle and Sky Reach in the
+  approved design. Fixed: D3; SR3's in-engine stills replace them.
+- The share link, friends and free hosting were missing from the
+  builders' pitch. Fixed under "What the site is for".
+- The controls, the Home Screen how-to and the budgets had no place.
+  Fixed: Play and Build.
+- Open, for Jake: D7, builders above players on home.
+
+Kept as it was: the five pages, the full footer and the socials in the
+bar, the retired words, open uploads and the npx commands, 32 players
+in each zone from `facts.json`, the Discord invite, the showcase
+links, no status line above the fold, one plan for the site, main
+only. Not done here: `words.ts` does not list "third-party", "trusted"
+or "hybrid" (J364); SR11 adds them when the old copy goes.

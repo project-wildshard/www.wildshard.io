@@ -83,3 +83,8 @@ with no design round for the other four.
   The www sessions hold nothing on it; the steer is all in meta, 295
   messages over 22 days. Three readers are going through them and the
   written decisions, and the plan takes what they find.
+- The audit is in the plan. The worst find was mine: the design said
+  each zone began as its sentence, and I wrote nine of those
+  sentences. They are now framed as what you would type. The October
+  trailer gets its smaller frame back, clean room frames no longer
+  stand for a zone, and the builders' pitch ends on the link to share.
