@@ -140,11 +140,11 @@ Build a zone with Claude Code, in its own repo. We run the MMO for it: the serve
 
 ## Hero · author button
 
-Become a founding builder
+Upload your zone
 
 ## Hero · author button note
 
-upload to the test world first
+three steps · any email
 
 # Trailer
 
@@ -516,7 +516,7 @@ Walk it in your browser as you build
 
 ## How · step 6
 
-`wildshard upload` puts it on the test world with a link to share (founding builders first)
+`wildshard upload` puts it on the grid with a link to share: sign in with your email
 
 ## How · more page link
 
@@ -881,7 +881,7 @@ A moonlit mangrove fen of spirit lanterns and slow rafts, with no fights at all.
 
 Pictures: each zone as it plays today, in engine. Lines: where its cleanroom is heading. In development, not live.
 
-# Become a creator (the waitlist)
+# Become a creator (upload your zone)
 
 ## Author · question
 
@@ -889,55 +889,43 @@ I want to build one
 
 ## Author · title
 
-Become a founding builder.
+Upload your zone.
 
 ## Author · intro
 
-Founding builders upload to the test world first and get a link to share. Tell us the zone you'd build, and claim the open plot you'd build it on.
+Anyone with an email can upload. Your zone takes the nearest open plot on the grid, on the test world and the live world together, with a link to share.
 
-## Author · founding authors
+## Author · cap
 
-**Founding builders:** the first creators to upload get a permanent Founding Author title and a plaque on their zone.
+**Three zones an email.** Upload a new version whenever you like: it replaces the old one. The team can take a zone down.
 
-## Author · form path
+## Author · steps path
 
-~/waitlist
+~/my-zone
 
-## Author · email label
+## Author · step 1 title
 
-Email
+Make a zone
 
-## Author · email placeholder
+## Author · step 1 text
 
-you@example.com
+`npx @wildshard/cli new my-zone`, then `wildshard dev` to walk it as you build.
 
-## Author · build label
+## Author · step 2 title
 
-What would you build?
+Upload it
 
-## Author · build placeholder
+## Author · step 2 text
 
-build me a frozen fjord where you are the last ferryman
+`wildshard upload` from the zone's folder.
 
-## Author · claim label
+## Author · step 3 title
 
-Claim an open plot (a wish, not a promise)
+Sign in with your email
 
-## Author · claim map description
+## Author · step 3 text
 
-Tap an open plot to claim it; the {=zonesWord} zones are taken
-
-## Author · send button
-
-Ask for an invite
-
-## Author · send button note
-
-enter ↵
-
-## Author · privacy note
-
-We only use your email to send your invite and to tell you when uploads open wider.
+Open the link we mail you. The upload goes on by itself and prints your zone's links.
 
 ## Author · discord button
 
@@ -950,38 +938,6 @@ Play now ↗
 ## Author · write to
 
 or write to
-
-## Author · error no email
-
-Add your email, so we can send your invite.
-
-## Author · error bad email
-
-That doesn't look like an email address.
-
-## Author · error no build
-
-Tell us what you would build: one line is enough.
-
-## Author · thanks
-
-You're on the list. We'll write with your invite.
-
-## Author · sending
-
-Sending…
-
-## Author · sent
-
-You're on the list
-
-## Author · bad email
-
-Check your email
-
-## Author · failed
-
-Try again later
 
 # Grid map labels
 
@@ -1024,10 +980,6 @@ Mirror Salt
 ## Map · Mossgate
 
 Mossgate
-
-## Map · your wish
-
-Your wish
 
 # FAQ
 
@@ -1085,7 +1037,7 @@ Can I upload a zone today?
 
 ## FAQ · 6 answer
 
-Founding builders can: invited builders upload to the test world and get a link to share. Anyone can build and walk a zone on their own machine today, with `wildshard new` and `wildshard dev`. Uploads open wider after.
+Yes. Anyone with an email can: make a zone with `npx @wildshard/cli new my-zone`, run `wildshard upload`, and sign in with the link we mail you. It takes the nearest open plot on the grid, on the test world and the live world together. Three zones an email; a new version replaces the old one.
 
 # FAQ · install it (the last answer)
 
@@ -1504,7 +1456,7 @@ Coming next
 ## Play · coming
 
 - **The cleanroom saga:** every zone raised to the bar of a standalone game.
-- **Zones by founding builders,** on the grid's open plots.
+- **Zones by players,** on the grid's open plots.
 - **Whole one-shot games brought across,** mechanics and all.
 
 ## Play · mmo page link
@@ -1611,11 +1563,11 @@ a lighthouse on a storm coast, and a keeper who won't leave
 
 ## Build · session line 5
 
-· `wildshard upload --channel staging`: a link to share
+· `wildshard upload`: a link to share
 
 ## Build · status
 
-**Today:** anyone can start, build and walk a zone on their own machine, from npm. **Founding builders** upload to the test world and get a link to share. Uploads open wider after.
+**Today:** anyone can start, build and walk a zone on their own machine, from npm, and anyone with an email can upload it to the grid with a link to share.
 
 ## Build · you title
 
@@ -1653,7 +1605,7 @@ From a prompt to a link.
 
 ## Build · steps intro
 
-Six steps. Anyone can do the first five today; the sixth is open to founding builders first.
+Six steps, all open today.
 
 ## Build · step 1 text
 
@@ -1697,7 +1649,7 @@ One verdict after every change: lint, build, the format's checks, a headless run
 
 ## Build · step 6 text
 
-Founding builders upload to the test world: the zone takes a free cell on the ring around today's 5 × 5 and gets its own link. The team places zones on the live world.
+`wildshard upload` asks for your email the first time and mails you a link. Once you open it, the zone takes the nearest open plot on the test world and the live world together and gets its own link. Three zones an email; a new version replaces the old one.
 
 # Build page · one pitch to a zone (Mirror Salt)
 
@@ -1901,27 +1853,23 @@ You build the zone; we run the MMO around it.
 
 Live today on play.wildshard.io
 
-# Build page · the end: founding authors and the waitlist
+# Build page · the end: upload your zone
 
 ## Build · grid description
 
-A 5 by 5 map of the grid: the live zones by name and the open plots you can claim
-
-## Build · grid yours
-
-Yours?
+A 5 by 5 map of the grid: the live zones by name and the open plots
 
 ## Build · grid note
 
-The live grid · claim an open plot when you join
+The live grid · a new zone takes the nearest open plot
 
 ## Build · author button
 
-Become a founding builder
+Upload your zone
 
 ## Build · author button note
 
-ask for an invite · claim an open plot
+three steps · any email
 
 # MMO page (wildshard.io/mmo/)
 
@@ -1950,7 +1898,7 @@ The technical side, for builders and the curious: what a zone is made of, how zo
 
 ## MMO · status
 
-**Live:** an MMO of {=zones} zones and {=plots} open plots on one grid, on one server. **Now:** founding builders upload to the test world. **Next:** the cleanroom saga. Every part below says which it is.
+**Live:** an MMO of {=zones} zones and {=plots} open plots on one grid, on one server. **Now:** anyone with an email uploads a zone. **Next:** the cleanroom saga. Every part below says which it is.
 
 <!-- The flow: MMO-REQUIREMENTS A2, A3, S1, W6; docs/SHARDFILE.md (the build product); src/sdk/cli.ts (new, dev, build, validate). -->
 
@@ -1958,9 +1906,9 @@ The technical side, for builders and the curious: what a zone is made of, how zo
 
 From your machine to the grid, in four steps
 
-## MMO · tag founding
+## MMO · tag open
 
-Founding builders first
+Open to anyone
 
 ## MMO · flow 1 label
 
@@ -2008,7 +1956,7 @@ A cell and a link
 
 ## MMO · flow 4 text
 
-An upload to the test world takes a free cell on the ring around today's 5 × 5 and gets its own link. The team places zones on the live world.
+An upload takes the nearest open plot on the test world and the live world together and gets its own link.
 
 <!-- The shardfile: docs/SHARDFILE.md ("Shardfile 0.x", its section table), docs/api/SHARDFILE.md (coverage line), the shardfile excerpt in site/facts.json. -->
 
@@ -2358,13 +2306,13 @@ Playing is free. Building is free with your own Claude, and uploads are never ch
 
 ## MMO · own points
 
-- `wildshard account` makes your account key; the first upload of a slug makes that zone yours.
-- Founding builders upload to the test world first; the team places zones on the live world.
-- The first builders to upload become Founding Authors, with a plaque on their zone.
+- Your email is your account: `wildshard upload` mails you a sign-in link, and the first upload of a slug makes that zone yours.
+- An upload goes on the test world and the live world together.
+- Three zones an email; a new version replaces the old one, and the team can take any zone down.
 
 ## MMO · own note
 
-Account keys and uploads are built today; founding builders are invited first.
+Uploads are open to anyone with an email.
 
 <!-- The road: MMO-REQUIREMENTS §5 (milestones), SHARD-PLATFORM (M3 100 % on 2026-10-23; the grid behind Developer, src/game/grid/menu.ts GRID_GATES_PASSED; the crossing and loading-speed mini plans open), OCTOBER-BACKLOG ("no live plan yet for multiplayer or the API server"). No dates (§1.1). -->
 
@@ -2426,11 +2374,11 @@ One world on one server since 12 Nov: guests, chat, voice and a queue.
 
 ## MMO · road 5 title
 
-Uploads by founding builders
+Uploads open to anyone
 
 ## MMO · road 5 text
 
-Account keys and uploads are built; invited builders upload to the test world first.
+Anyone with an email uploads a zone; it goes live on the grid with a link to share.
 
 ## MMO · road 6 title
 

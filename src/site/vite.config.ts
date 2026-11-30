@@ -14,15 +14,14 @@ import { join } from 'node:path'
 //                         %ALPHA1_WIDE% / %ALPHA1_POSTER% the alpha 1 trailer's, in its smaller slot
 //   <!--gen:grid-->       /mmo's grid to scale and <!--gen:gridmini--> home's lit 5 × 5 (desktop only), both drawn from
 //                         facts.json's grid (MR11, MR5); %SEAM% sizes /mmo's seam from the same facts
-//   <!--gen:claimgrid-->  home's waitlist radios and <!--gen:buildgrid--> /build's picture of them, from the same grid
-//                         (tools/claim-grid.ts); api-server refuses the same cells
+//   <!--gen:buildgrid-->  /build's picture of the grid (tools/claim-grid.ts)
 //   <!--gen:games-->      Play, Staging and Preview, and %PLAY_URL% on every Play button (tools/games.ts, J212)
 // It also emits /version.json, which tools/deploy.sh reads back. deploy.sh builds a clean export of this folder (no
 // .git), so it passes SITE_BUILD_SHA; a local build asks this checkout.
 import { defineConfig } from 'vite'
 
 import { viteTmpRoot } from '../scripts/.kit/vite-tmp.mjs'
-import { MAP_LABEL, buildGridHtml, claimGridHtml } from './tools/claim-grid.ts'
+import { MAP_LABEL, buildGridHtml } from './tools/claim-grid.ts'
 import { PAGES, fillCopy, parseCopy, unusedCopy } from './tools/copy.ts'
 import { fillFacts, readFacts } from './tools/facts.ts'
 import { fillGames } from './tools/games.ts'
@@ -140,9 +139,7 @@ function expand(template: string): string {
     out = out.replace('<!--gen:gridmini-->', gridMini())
   }
   const slot = (c: FactCell): string => `{{${label(c)}}}`
-  out = out
-    .replace('<!--gen:claimgrid-->', claimGridHtml(FACTS.cells, slot))
-    .replace('<!--gen:buildgrid-->', buildGridHtml(FACTS.cells, slot))
+  out = out.replace('<!--gen:buildgrid-->', buildGridHtml(FACTS.cells, slot))
   if (out.includes('%SEAM%')) {
     out = out.replace(
       '%SEAM%',

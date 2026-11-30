@@ -239,39 +239,23 @@
     border-top: 1px solid var(--act); box-shadow: 0 -18px 40px -20px var(--act-glow); }
   .door-end h2 { font-size: 60px; max-width: none; color: var(--act); text-shadow: 0 0 24px var(--act-glow); }
   .door-end > .wrap { padding: 0 var(--g); }
-  .founding { margin-top: 18px; padding: 12px 14px; font-size: 16.5px; line-height: 1.35; }
-  .founding b { color: var(--act); }
-  form { margin-top: 20px; }
-  .field { display: block; padding: 12px 14px; border-bottom: 1px solid var(--cyan-faint); }
-  .field .lab { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); margin-bottom: 6px; }
-  /* real form fields (Jake, E465): a boxed input you can see, a clear focus, red when something is missing */
-  .field input, .field textarea { width: 100%; background: rgba(0, 0, 0, .45); border: 1px solid var(--cyan-line); border-radius: 6px; padding: 12px; color: var(--ink); resize: vertical; font-family: var(--mono); font-size: 16px; line-height: 1.45; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5); }
-  .field input::placeholder, .field textarea::placeholder { color: #5d7488; }
-  .field input:focus, .field textarea:focus { outline: none; border-color: var(--act); box-shadow: 0 0 0 3px var(--act-glow); }
-  .field.invalid input, .field.invalid textarea { border-color: #ff5c6c; box-shadow: 0 0 0 3px rgba(255, 92, 108, .25); }
-  .field .err { display: block; margin-top: 6px; font-family: var(--mono); font-size: 11.5px; color: #ff6b78; }
-  .field .err:empty { display: none; }
-  .prompt-field { display: block; }
-  /* the claim map: 25 plain cells; a free one is a radio button, the shards are taken */
-  .claim-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 8px; border: 1.4px solid var(--violet); box-shadow: 0 0 8px rgba(164,135,255,.35); max-width: 420px; }
-  .claim-grid .cell { min-width: 0; position: relative; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 4px 5px; border: 1px solid var(--cyan-line); background: rgba(143,227,255,.03); font-family: var(--mono); font-size: 8.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
-  .claim-grid .cell i { font-style: normal; }
-  .claim-grid .cell b { font-weight: 500; font-size: 7.6px; letter-spacing: .02em; line-height: 1.1; color: var(--ink); overflow-wrap: anywhere; }
-  .claim-grid .taken { background: rgba(143,227,255,.16); border-color: var(--cyan); box-shadow: 0 0 6px rgba(143,227,255,.5); }
-  .claim-grid label { cursor: pointer; }
-  .claim-grid label b { visibility: hidden; color: var(--act); }
-  .claim-grid input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; box-shadow: none; cursor: pointer; }
-  .claim-grid label:has(input:checked) { border: 2px dashed var(--act); box-shadow: 0 0 8px var(--act-glow); }
-  .claim-grid label:has(input:checked) b { visibility: visible; }
-  .claim-grid label:has(input:focus-visible) { outline: 2px solid var(--act); outline-offset: 2px; }
-  /* a post without the script lands back here with #thanks */
-  .thanks { display: none; margin: 0; padding: 14px; color: var(--act); font-family: var(--mono); font-size: 12.5px; }
-  .thanks:target, .thanks.on { display: block; }
-  .trap { position: absolute; left: -9999px; }
-  .privacy { margin: 0; padding: 12px 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--mute); }
-  .send { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; padding: 16px 14px; cursor: pointer; background: var(--act); color: var(--act-ink);
-    font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 0 26px var(--act-glow); }
-  .send small { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .06em; }
+  .cap-note { margin-top: 18px; padding: 12px 14px; font-size: 16.5px; line-height: 1.35; }
+  .cap-note b { color: var(--act); }
+  /* the upload steps (meta OPEN-UPLOADS OU5, J540): three numbered lines in a pane, the commands in code */
+  .up-steps { margin-top: 20px; }
+  .up-steps ol { margin: 0; padding: 0; list-style: none; counter-reset: up; }
+  .up-steps li { counter-increment: up; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; padding: 14px; border-bottom: 1px solid var(--cyan-faint); }
+  .up-steps li:last-child { border-bottom: 0; }
+  .up-steps li::before { content: counter(up, decimal-leading-zero); grid-row: span 2; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--act); padding-top: 3px; }
+  .up-steps b { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink); }
+  .up-steps p { margin: 6px 0 0; font-size: 15.5px; line-height: 1.45; color: #c6dbea; }
+  .up-steps code { font-family: var(--mono); font-size: 14px; color: var(--act); overflow-wrap: anywhere; }
+  /* the grid picture on /build: 25 plain cells, the zones by name */
+  .zone-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 8px; border: 1.4px solid var(--violet); box-shadow: 0 0 8px rgba(164,135,255,.35); max-width: 420px; }
+  .zone-grid .cell { min-width: 0; position: relative; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 4px 5px; border: 1px solid var(--cyan-line); background: rgba(143,227,255,.03); font-family: var(--mono); font-size: 8.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  .zone-grid .cell i { font-style: normal; }
+  .zone-grid .cell b { font-weight: 500; font-size: 7.6px; letter-spacing: .02em; line-height: 1.1; color: var(--ink); overflow-wrap: anywhere; }
+  .zone-grid .taken { background: rgba(143,227,255,.16); border-color: var(--cyan); box-shadow: 0 0 6px rgba(143,227,255,.5); }
   .ends { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
   .ends .soon { display: flex; align-items: center; justify-content: center; min-height: 54px; font-weight: 700; font-size: 18px; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
   .ends a { display: flex; align-items: center; justify-content: center; min-height: 54px; text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: .04em; text-transform: uppercase; }
@@ -368,16 +352,16 @@
     .install { padding: 22px 24px; }
     .install ol { font-size: 20px; }
 
-    /* the author door: the pitch stays put while you fill the form */
+    /* the author door: the pitch stays put beside the steps */
     .door-end { margin-top: 160px; padding: 80px 0 90px; display: block; }
     .door-end > .wrap { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); column-gap: 72px; align-items: start; }
     .door-end h2 { font-size: 92px; max-width: 8ch; }
-    .founding { font-size: 18px; padding: 16px 18px; margin-top: 26px; }
-    form { margin-top: 0; }
-    .field { padding: 16px 20px; }
-    .field input, .field textarea { font-size: 16px; padding: 14px; }
-
-    .send { padding: 20px; font-size: 26px; }
+    .cap-note { font-size: 18px; padding: 16px 18px; margin-top: 26px; }
+    .up-steps { margin-top: 0; }
+    .up-steps li { padding: 18px 20px; grid-template-columns: 44px minmax(0, 1fr); }
+    .up-steps b { font-size: 24px; }
+    .up-steps p { font-size: 17px; }
+    .up-steps code { font-size: 16px; }
     .ends a { min-height: 64px; font-size: 21px; }
     .mail { font-size: 14px; }
     footer { max-width: 1360px; margin: 0 auto; padding: 28px var(--g) 48px; font-size: 11px; }
@@ -470,8 +454,6 @@ footer { flex-wrap: wrap; }
 .b-tools code { font-family: var(--mono); font-size: 12.5px; color: var(--cyan); }
 #build-grow .note { margin-top: 12px; }
 #build-author .b-grid .cell:not(.taken) { border-style: dashed; background: none; }
-#build-author .b-grid .b-yours { border: 2px dashed var(--act); box-shadow: 0 0 10px var(--act-glow); }
-#build-author .b-grid .b-yours b { color: var(--act); }
 #build-author .note { margin-top: 10px; }
 .b-door { margin-top: 22px; min-height: 84px; font-size: 28px; }
 .b-door small { font-size: 11px; }

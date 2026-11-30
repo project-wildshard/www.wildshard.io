@@ -280,23 +280,17 @@
       <div class="q"><p class="ask">{{Author · question}}</p></div>
       <h2>{{Author · title}}</h2>
       <p class="lede">{{Author · intro}}</p>
-      <div class="founding bk">{{Author · founding authors}}</div>
+      <div class="cap-note bk">{{Author · cap}}</div>
     </div>
     <div class="body">
-      <form class="bk" id="waitlist" action="https://api.wildshard.io/api/waitlist" method="post">
-        <div class="pane-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{Author · form path}}</span></div>
-        <label class="field" id="f-email"><span class="lab">{{Author · email label}}</span><input type="email" name="email" placeholder="{{@Author · email placeholder}}" autocomplete="email" inputmode="email" required aria-describedby="err-email"><span class="err" id="err-email" role="alert"></span></label>
-        <input class="trap" type="text" name="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="field" id="f-build"><span class="lab">{{Author · build label}}</span><span class="prompt-field"><textarea name="build" rows="3" maxlength="500" placeholder="{{@Author · build placeholder}}" required aria-describedby="err-build"></textarea></span><span class="err" id="err-build" role="alert"></span></label>
-        <div class="field"><span class="lab">{{Author · claim label}}</span>
-          <div class="claim-grid" role="radiogroup" aria-label="{{@Author · claim map description}}">
-            <!--gen:claimgrid-->
-          </div>
-        </div>
-        <button class="send" type="submit"><span id="send-label" aria-live="polite">{{Author · send button}}</span> <small>{{Author · send button note}}</small></button>
-        <p class="privacy">{{Author · privacy note}}</p>
-        <p class="thanks" id="thanks" role="status">{{Author · thanks}}</p>
-      </form>
+      <div class="bk up-steps" id="upload-steps">
+        <div class="pane-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{Author · steps path}}</span></div>
+        <ol>
+          <li><b>{{Author · step 1 title}}</b><p>{{Author · step 1 text}}</p></li>
+          <li><b>{{Author · step 2 title}}</b><p>{{Author · step 2 text}}</p></li>
+          <li><b>{{Author · step 3 title}}</b><p>{{Author · step 3 text}}</p></li>
+        </ol>
+      </div>
       <div class="ends">
         <a class="bk" href="https://discord.gg/dTqw9mdBVX" target="_blank" rel="noopener">{{Author · discord button}}</a>
         <a class="bk" href="%PLAY_URL%" target="_blank" rel="noopener">{{Author · play button}}</a>
@@ -382,34 +376,6 @@
   var moreBtn = document.querySelector(".more-shards");
   if (moreBtn) moreBtn.addEventListener("click", function () { document.querySelector(".shards").classList.add("open"); moreBtn.setAttribute("aria-expanded", "true"); });
 
-  // the waitlist posts to api-server; the form's action is the one place its URL lives
-  var form = document.getElementById("waitlist"), label = document.getElementById("send-label"), send = form.querySelector(".send");
-  var thanks = document.getElementById("thanks"), thanksText = thanks.textContent; thanks.textContent = ""; // filled when it's true, so it's announced
-  form.noValidate = true; // the script shows its own messages; without it, the browser's own checks and a plain post
-  // say in red what's missing, under the field, and clear it as soon as the field is touched
-  function fieldError(name, message) {
-    var box = document.getElementById("f-" + name), err = document.getElementById("err-" + name);
-    box.classList.toggle("invalid", !!message); err.textContent = message || "";
-    form[name].setAttribute("aria-invalid", message ? "true" : "false");
-  }
-  ["email", "build"].forEach(function (n) { form[n].addEventListener("input", function () { fieldError(n, ""); }); });
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var email = form.email.value.trim(), build = form.build.value.trim();
-    var emailError = email === "" ? {{$Author · error no email}} : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "" : {{$Author · error bad email}});
-    var buildError = build === "" ? {{$Author · error no build}} : "";
-    fieldError("email", emailError); fieldError("build", buildError);
-    if (emailError || buildError) { (emailError ? form.email : form.build).focus(); return; }
-    var cell = form.querySelector("input[name=cell]:checked");
-    var data = { email: email, build: build, cell: cell ? cell.value : "", trap: form.trap.value };
-    label.textContent = {{$Author · sending}}; send.disabled = true;
-    fetch(form.action, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
-      .then(function (res) {
-        label.textContent = res.ok ? {{$Author · sent}} : (res.status === 400 ? {{$Author · bad email}} : {{$Author · failed}}); send.disabled = res.ok;
-        if (res.ok) { thanks.textContent = thanksText; thanks.classList.add("on"); }
-      })
-      .catch(function () { label.textContent = {{$Author · failed}}; send.disabled = false; });
-  });
   // the hero types its prompt (the full text is in the markup; CSS opens the world and shows the build lines)
   var p = document.getElementById("typed"), t = p.querySelector(".t"), full = p.getAttribute("data-text");
   if (still) return;
