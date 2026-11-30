@@ -1,0 +1,449 @@
+/* The Play page's own styles (meta site-redo SR6), beside the shared style.css: a short hero with the one big Play
+   door, one band a zone on its own picture with the text side alternating, and a compact band of controls. Home's
+   parts and nothing new: full-bleed pictures darkened only behind the text, Marcellus in tan, gold and teal. */
+
+/* ---- The hero: short, on Driftwood Isle ------------------------------------------------------------------------ */
+
+.phero {
+  position: relative;
+  overflow: hidden;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: calc(var(--bar-h) + 56px);
+  background: var(--night);
+}
+.phero .art {
+  object-position: center 58%;
+}
+.phero > .veil {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--night-rgb), 0.55) 0%,
+    rgba(var(--night-rgb), 0.42) 30%,
+    rgba(var(--night-rgb), 0.5) 62%,
+    rgba(var(--night-rgb), 0.9) 100%
+  );
+}
+.h1 {
+  margin: 0;
+  font-size: clamp(46px, 5.6vw, 84px);
+  line-height: 1.04;
+  color: var(--tan);
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.7);
+}
+.phero .lede {
+  max-width: 32em;
+  margin-top: 16px;
+  font-size: 21px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+}
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 30px;
+  margin-top: 28px;
+}
+.btn.big {
+  min-height: 68px;
+  min-width: 280px;
+  font-size: 23px;
+}
+.ways .small {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+}
+.ways .small a {
+  padding: 6px 0 2px;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--tan);
+  border-bottom: 1px solid var(--rule);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+}
+.ways .small a:hover {
+  border-color: var(--tan);
+}
+.phero .fine {
+  margin-top: 18px;
+  font-size: 17px;
+  color: var(--mute);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+}
+
+/* The ten zones under the hero, each a link to its band */
+.index {
+  position: relative;
+  margin-top: 40px;
+  padding: 18px var(--gutter) 22px;
+  border-top: 1px solid var(--rule);
+  background: rgba(var(--night-rgb), 0.62);
+  text-align: center;
+}
+.index p {
+  font-size: 17px;
+  color: var(--mute);
+}
+.index nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  margin-top: 8px;
+}
+.index a {
+  padding: 4px 0;
+  font-family: var(--display);
+  font-size: 17px;
+  color: var(--tan);
+}
+.index a:hover {
+  color: var(--cream);
+}
+
+/* ---- One band a zone ------------------------------------------------------------------------------------------- */
+
+/* The build puts this file before style.css, so a rule that overrides a shared one (.wrap's padding) names its band */
+
+.zb {
+  scroll-margin-top: var(--bar-h);
+}
+.zb.left .veil {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--night-rgb), 0.93) 0%,
+    rgba(var(--night-rgb), 0.86) 48%,
+    rgba(var(--night-rgb), 0.55) 68%,
+    rgba(var(--night-rgb), 0.1) 100%
+  );
+}
+.zb.right .veil {
+  background: linear-gradient(
+    270deg,
+    rgba(var(--night-rgb), 0.93) 0%,
+    rgba(var(--night-rgb), 0.86) 48%,
+    rgba(var(--night-rgb), 0.55) 68%,
+    rgba(var(--night-rgb), 0.1) 100%
+  );
+}
+.zb .zt {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 420px);
+  align-items: center;
+  gap: 52px;
+  padding-top: 46px;
+  padding-bottom: 46px;
+}
+.zb.right .zt {
+  justify-content: end;
+}
+.zh {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.zh .h2 {
+  font-size: clamp(36px, 3.5vw, 52px);
+}
+.zh .who,
+.said {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+.badge {
+  margin-right: 10px;
+  padding: 2px 8px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  font-size: 14px;
+}
+.zh .quiet {
+  font-size: 17px;
+}
+.said {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 14px;
+  border-left: 2px solid var(--gold);
+}
+.said span {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.said code {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--tan);
+}
+.said:has(code:empty) {
+  display: none;
+}
+.zh .links {
+  margin-top: 4px;
+  gap: 10px;
+}
+.zh .btn.gold,
+.zh .btn.teal {
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 26px;
+  font-size: 19px;
+}
+.facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.facts li {
+  padding: 9px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 17px;
+  line-height: 1.45;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+.facts li:first-child {
+  border-top: 0;
+}
+.facts b {
+  margin-right: 4px;
+  color: var(--gold);
+}
+
+/* A clean room picture's caption, on the picture's side of the band (home's .note lives in pages/home.css) */
+.note {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: rgba(var(--night-rgb), 0.78);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tan);
+}
+.note:hover {
+  border-color: var(--tan);
+}
+.zb.left .note {
+  right: var(--gutter);
+}
+.zb.right .note {
+  left: var(--gutter);
+}
+
+/* ---- How you play: compact help ------------------------------------------------------------------------------- */
+
+.howto .veil.even {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--night-rgb), 0.86) 0%,
+    rgba(var(--night-rgb), 0.78) 50%,
+    rgba(var(--night-rgb), 0.88) 100%
+  );
+}
+.howto .hw {
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+.hw .head {
+  margin-bottom: 40px;
+}
+.hw .head .h2 {
+  font-size: clamp(36px, 3.8vw, 54px);
+}
+.hw .cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 52px;
+}
+.hw h3 {
+  margin: 0 0 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--gold);
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--tan);
+}
+.hw .facts li,
+.keys li {
+  font-size: 16px;
+}
+.keys {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.keys li {
+  padding: 7px 0;
+  border-top: 1px solid var(--rule);
+  line-height: 1.6;
+}
+.keys li:first-child {
+  border-top: 0;
+}
+.keys code {
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: rgba(var(--night-rgb), 0.7);
+  font-size: 13px;
+  color: var(--tan);
+  white-space: nowrap;
+}
+.hw .quiet {
+  margin-top: 10px;
+  font-size: 16px;
+}
+#install p {
+  font-size: 17px;
+}
+.hw .steps {
+  margin: 10px 0 0;
+  padding-left: 22px;
+  font-size: 17px;
+}
+.hw .steps li {
+  padding: 4px 0;
+}
+.hw .steps li::marker {
+  color: var(--gold);
+  font-family: var(--display);
+}
+
+/* ---- Narrower screens ---------------------------------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .zb .zt {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+    gap: 24px;
+  }
+  .zb.right .zt {
+    margin-right: 0;
+  }
+  .zb .veil,
+  .zb.left .veil,
+  .zb.right .veil {
+    background: rgba(var(--night-rgb), 0.78);
+  }
+  .hw .cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+/* A phone: each band is its picture, uncropped, with the text under it on the picture's fade */
+@media (max-width: 720px) {
+  .phero {
+    min-height: 0;
+    padding-top: calc(var(--bar-h) + 40px);
+  }
+  .phero .lede {
+    font-size: 18px;
+  }
+  .ways {
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+  .btn.big {
+    width: 100%;
+    min-width: 0;
+    min-height: 60px;
+    font-size: 21px;
+  }
+  .ways .small a {
+    font-size: 17px;
+  }
+  .phero .fine {
+    font-size: 16px;
+  }
+  .index {
+    margin-top: 28px;
+    padding: 14px 0 16px;
+  }
+  .index p {
+    padding: 0 20px;
+    font-size: 16px;
+  }
+  .index nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 0 20px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .index nav::-webkit-scrollbar {
+    display: none;
+  }
+  .index a {
+    flex: none;
+    font-size: 17px;
+  }
+  .zb .art {
+    position: relative;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .zb .veil,
+  .zb.left .veil,
+  .zb.right .veil {
+    background: linear-gradient(
+      180deg,
+      rgba(var(--night-rgb), 0) 0,
+      rgba(var(--night-rgb), 0) 34vw,
+      var(--night) 62.5vw,
+      var(--night) 100%
+    );
+  }
+  .zb .zt {
+    margin-top: -64px;
+    padding-top: 0;
+    padding-bottom: 52px;
+  }
+  .zh .h2 {
+    font-size: 36px;
+  }
+  .said code {
+    font-size: 14px;
+  }
+  .zh .links {
+    width: 100%;
+  }
+  .zh .btn.gold {
+    flex: 1 1 100%;
+    min-height: 54px;
+  }
+  .zh .btn.teal {
+    flex: 1 1 100%;
+  }
+  .facts li {
+    font-size: 16px;
+  }
+  .zb .note,
+  .zb.left .note,
+  .zb.right .note {
+    top: 10px;
+    right: auto;
+    left: 10px;
+    padding: 3px 7px;
+    font-size: 12px;
+  }
+  .howto .hw {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  .hw h3 {
+    font-size: 24px;
+  }
+}

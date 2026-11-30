@@ -1,0 +1,5 @@
+{
+  "$doc": "The Play page's own pictures (pictures/shared.json says how this works). The ten zone bands use the shared still/<slug> names. Both of these are captures from the MMO.",
+  "play/hero": "/media/wide-pier.webp",
+  "play/howto": "/media/wide-glowfen.webp"
+}
