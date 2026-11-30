@@ -1,0 +1,209 @@
+/* The map page's own styles (meta site-redo SR9), beside the shared style.css. No hero: the heading and the concept
+   note sit over a darkened Glowfen night, the map fills most of the screen in the thin gold frame, and one row under
+   it sends people on to play and to build. */
+
+.atlas {
+  padding: calc(var(--bar-h) + 26px) 0 64px;
+}
+.atlas .veil {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--night-rgb), 0.8) 0%,
+    rgba(var(--night-rgb), 0.5) 45%,
+    rgba(var(--night-rgb), 0.86) 100%
+  );
+}
+.atlas .wrap {
+  max-width: 1440px;
+  padding: 0 clamp(16px, 2.8vw, 40px);
+}
+
+/* ---- The heading and the note that says it is a draft ---------------------------------------------------------- */
+
+.atlas-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 40px;
+  margin-bottom: 18px;
+}
+.atlas-head .h2 {
+  font-size: clamp(32px, 3.3vw, 48px);
+}
+.atlas-note {
+  max-width: 30em;
+  font-size: 17px;
+  color: var(--mute);
+}
+
+/* ---- The map: tiles inside the gold frame, the label that it is a draft, the zoom buttons down the right edge ---- */
+
+.wm {
+  position: relative;
+  margin: 0;
+  height: max(620px, calc(100svh - var(--bar-h) - 150px));
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  outline: none;
+}
+.wm:active {
+  cursor: grabbing;
+}
+.wm:focus-visible {
+  border-color: var(--tan);
+}
+.wm-stage {
+  position: absolute;
+  inset: 9px;
+  overflow: hidden;
+}
+.wm-stage img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+.frame .wm-still {
+  position: absolute;
+  inset: 9px;
+  width: calc(100% - 18px);
+  height: calc(100% - 18px);
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.wm-tag {
+  position: absolute;
+  z-index: 9;
+  left: 21px;
+  bottom: 21px;
+  max-width: calc(100% - 42px);
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: rgba(var(--night-rgb), 0.85);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tan);
+}
+.wm-ctl {
+  position: absolute;
+  z-index: 9;
+  top: 21px;
+  right: 21px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wm-ctl button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: rgba(var(--night-rgb), 0.85);
+  color: var(--tan);
+  font-family: var(--text);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.wm-ctl button[data-zoom='fit'] {
+  font-size: 16px;
+}
+.wm-ctl button:hover {
+  border-color: var(--tan);
+}
+
+/* The hint names what the device uses: the wheel at a desk, the fingers on a phone */
+.wm-hint {
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--mute);
+  text-align: center;
+}
+.wm-hint .mouse {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wm-hint .mouse {
+    display: inline;
+  }
+  .wm-hint .touch {
+    display: none;
+  }
+}
+
+/* ---- Under the map: what it is, and where to go from here ------------------------------------------------------- */
+
+.onward {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 40px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+.onward > * {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.onward > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.onward > div p {
+  flex: 1 0 auto;
+}
+
+@media (max-width: 720px) {
+  .atlas {
+    padding: calc(var(--bar-h) + 16px) 0 48px;
+  }
+  .atlas .wrap {
+    padding: 0 10px;
+  }
+  .atlas-head {
+    margin-bottom: 12px;
+    padding: 0 6px;
+  }
+  .atlas-note {
+    font-size: 16px;
+  }
+  .wm {
+    height: max(420px, calc(100svh - var(--bar-h) - 190px));
+    padding: 5px;
+  }
+  .wm-stage,
+  .frame .wm-still {
+    inset: 5px;
+  }
+  .wm-tag {
+    left: 13px;
+    bottom: 13px;
+    max-width: calc(100% - 26px);
+    font-size: 13px;
+  }
+  /* on a phone the buttons sit under the thumb, bottom right, clear of the map's title */
+  .wm-ctl {
+    top: auto;
+    right: 13px;
+    bottom: 13px;
+  }
+  .wm-tag {
+    max-width: calc(100% - 90px);
+  }
+  .onward {
+    margin-top: 28px;
+    padding: 26px 6px 0;
+  }
+  .onward .btn {
+    align-self: stretch;
+  }
+}
