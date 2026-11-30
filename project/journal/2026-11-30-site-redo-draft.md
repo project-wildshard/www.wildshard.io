@@ -151,3 +151,9 @@ The new site now builds from `src/site-next/`, which nothing deploys.
   shows its description's line, and Mirror Salt and Glowfen say
   "pitch, picked at random". The words all eight descriptions open
   with ("A single hand-made MMO zone, played alone:") are cut.
+- The media lane's sharper stills are in: Nine Dragon, Brasscap and
+  Signal Dunes from the MMO, Sky Reach and Driftwood from their clean
+  rooms, the closing band on Sky Reach in engine. Four zones would
+  not load on explore, so they keep last week's pictures. Vite linked
+  each page's stylesheet before the shared one, which flattened a
+  home section; the build now puts the shared one first.

@@ -172,6 +172,34 @@ function assemble(): Plugin {
   }
 }
 
+const SHARED_STYLES =
+  /[ \t]*<link rel="stylesheet"[^>]*href="\/assets\/style-[^"]+\.css"[^>]*>\n?/u
+const FIRST_STYLES = /[ \t]*<link rel="stylesheet"/u
+
+/** The built page with the shared stylesheet linked before the page's own, so a page's rule wins a tie */
+function sharedFirst(html: string): string {
+  const [link] = SHARED_STYLES.exec(html) ?? []
+  const rest = link === undefined ? html : html.replace(link, '')
+  if (link === undefined || !FIRST_STYLES.test(rest)) {
+    return html
+  }
+  return rest.replace(FIRST_STYLES, (first: string): string => link + first)
+}
+
+/** Vite links a page's own stylesheet before the chunk the pages share; this puts the shared one first */
+function styleOrder(): Plugin {
+  return {
+    name: 'site-next-style-order',
+    transformIndexHtml: {
+      // After Vite has written its stylesheet links into the page
+      order: 'post',
+      handler(html: string): string {
+        return sharedFirst(html)
+      },
+    },
+  }
+}
+
 /** Rolldown's inputs: each page by its folder, home as main */
 function inputs(): Record<string, string> {
   const out: Record<string, string> = {}
@@ -192,5 +220,5 @@ export default defineConfig({
     sourcemap: false,
     rolldownOptions: { input: inputs() },
   },
-  plugins: [viteTmpRoot(), assemble()],
+  plugins: [viteTmpRoot(), assemble(), styleOrder()],
 })
