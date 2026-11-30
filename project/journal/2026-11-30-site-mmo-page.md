@@ -34,3 +34,8 @@ The journey's dates come from SR17's `journey.json` through
 `vite.config.ts`, so `{=datePhone}` and the rest read like any number.
 `journey-copy.md` is gone; its words are in `copy/mmo.md` and the journey
 test reads them there.
+
+The page itself landed in a second commit, after the hook: the build
+had to know the journey's dates before a page could ask for them. The
+grid's small label above the heading reads "How zones become one
+world", the live page's question, so it doesn't repeat "The grid."

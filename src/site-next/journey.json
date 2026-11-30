@@ -1,5 +1,5 @@
 {
-  "$source": "The journey, rebuilt from the record (meta site-redo SR17): the same shape as src/site/facts.json's timeline, so the facts tool serves each entry as {=date<Id>} and {=weeksWord} counts day 1 to asOf. Every entry carries its exact date and the commit, tag, decision or registry record it comes from; shown marks the twelve the page shows, the rest are the candidates behind them. The words are in journey-copy.md; the research is docs/plans-jake/support/site-redo-journey.md.",
+  "$source": "The journey, rebuilt from the record (meta site-redo SR17): the same shape as src/site/facts.json's timeline, so src/site-next/tools/mmo.ts serves each entry as {=date<Id>} and {=weeksWord} counts day 1 to asOf. Every entry carries its exact date and the commit, tag, decision or registry record it comes from; shown marks the twelve the page shows, the rest are the candidates behind them. The words are in copy/mmo.md, on The MMO page; the research is docs/plans-jake/support/site-redo-journey.md.",
   "asOf": "2026-11-30",
   "intro": {
     "source": "day 1 is singleplayer b39cc8b8af (2026-09-16); decisions: singleplayer docs/plans/decisions.md G1 to G1015 (2026-10-03 to 11-04, Jake's answers verbatim) and meta MULTI-REPO-SAGA decisions J1 to J561 (11-04 to 11-30), 1,576 in all; two humans: meta docs/flow/PEOPLE.md"

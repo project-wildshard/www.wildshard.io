@@ -3,11 +3,10 @@
 > Written by: Claude
 
 > **State:** done, 2026-11-30: 25 dated candidates, 12 shown, 3 next.
-> The data is `src/site-next/journey.json`, the words
-> `src/site-next/journey-copy.md`, the test
-> `src/site-next/tools/journey.test.ts`. The lane that builds The MMO
-> page (SR8) pastes the words into its copy file and points the facts
-> tool's timeline at `journey.json`.
+> The data is `src/site-next/journey.json`, the words The MMO page's
+> `src/site-next/copy/mmo.md` (SR8 moved them there), the test
+> `src/site-next/tools/journey.test.ts`. `tools/mmo.ts` serves each
+> entry as a `{=date<Id>}` fact.
 
 Jake, 2026-11-30: "redo the journey basedo n all the data in meta,
 singleplayer archive etc etc etc". The journey sits at the end of The

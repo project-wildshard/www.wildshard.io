@@ -8,8 +8,8 @@ import { journeyDate } from '../../site/tools/facts.ts'
 import { retiredWords } from '../../site/tools/words.ts'
 
 // Meta site-redo SR17: the journey, rebuilt from the record. journey.json holds every candidate with its date and
-// source (facts.json's timeline shape, so the facts tool serves {=date<Id>}); journey-copy.md holds the words of
-// the shown ones. Every shown entry has a date, a source and its words, the dates run in order, and no word trips
+// source (facts.json's timeline shape; tools/mmo.ts serves each as {=date<Id>}); copy/mmo.md holds the words of the
+// shown ones. Every shown entry has a date, a source and its words, the dates run in order, and no word trips
 // the retired-word gate.
 
 interface Entry {
@@ -24,8 +24,12 @@ const ROOT = path.join(import.meta.dirname, '..')
 const RAW: unknown = JSON.parse(
   readFileSync(path.join(ROOT, 'journey.json'), 'utf8'),
 )
-const COPY: ReadonlyMap<string, string> = parseCopy(
-  readFileSync(path.join(ROOT, 'journey-copy.md'), 'utf8'),
+// The journey's words sit on The MMO page (SR8): copy/mmo.md's "Journey · " entries
+const MMO_COPY = readFileSync(path.join(ROOT, 'copy', 'mmo.md'), 'utf8')
+const COPY: ReadonlyMap<string, string> = new Map(
+  [...parseCopy(MMO_COPY)].filter(([key]: readonly [string, string]): boolean =>
+    key.startsWith('Journey · '),
+  ),
 )
 const DAY = /^\d{4}-\d{2}-\d{2}$/u
 // A source names something a reader can look up: a commit, a tag, a decision, a file or a registry record
@@ -86,10 +90,7 @@ function wordCount(line: string): number {
 
 function copy(key: string): string {
   const value = COPY.get(key)
-  assert.ok(
-    value !== undefined && value !== '',
-    `journey-copy.md has "## ${key}"`,
-  )
+  assert.ok(value !== undefined && value !== '', `copy/mmo.md has "## ${key}"`)
   return value
 }
 
