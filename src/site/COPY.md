@@ -65,7 +65,7 @@ build me an open ocean, with as much under the sea as above it
 
 ## Hero · build line 3
 
-· wildshard upload --channel staging
+· wildshard upload: a link to share
 
 ## Hero · image description
 
@@ -1609,7 +1609,7 @@ Six steps, all open today.
 
 ## Build · step 1 text
 
-One command makes a repo of your own: Mossgate Hollow as one three.js scene, its quests and proof tape, the guide and the Claude skills. The install is about 700 MB, and the first `dev` fetches the game once (about 300 MB more).
+One command makes a repo of your own: Mossgate Hollow as one three.js scene, its quests and proof tape, the guide and the Claude skills. The install is about 700 MB, and the first `dev` fetches the game once (about 300 MB more). Every `wildshard` command runs from the zone's folder as `npx @wildshard/cli <command>`.
 
 ## Build · step 1 command
 
@@ -1743,7 +1743,7 @@ A zone runs on a phone, next to its neighbours. `wildshard check` measures it ev
 
 ## Build · validate command
 
-wildshard check .
+npx @wildshard/cli check .
 
 ## Build · validate line 1
 
@@ -1763,7 +1763,7 @@ wildshard check .
 
 ## Build · validate text
 
-Over a hard limit, nothing is written. `wildshard check . --json` gives your agent the same verdict, each refusal with its rule, its fix and the guide's section.
+Over a hard limit, nothing is written. `npx @wildshard/cli check . --json` gives your agent the same verdict, each refusal with its rule, its fix and the guide's section.
 
 ## Build · mmo deep link
 
@@ -2012,7 +2012,7 @@ Nothing loads until it fits. A zone declares what it costs, and admission checks
 
 ## MMO · budgets command
 
-wildshard check .
+npx @wildshard/cli check .
 
 ## MMO · budgets command output
 
