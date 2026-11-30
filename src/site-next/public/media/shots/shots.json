@@ -1,0 +1,382 @@
+{
+  "$doc": "Written by pnpm site:shots (src/tools/capture/shoot.ts): shots: one in-engine still and tile per zone on the grid, shot in the MMO on explore.wildshard.io (cleanroom: false). cleanrooms: one still per clean room game on showcase.wildshard.io (cleanroom: true), which the site captions as in development and never shows as the MMO. The cameras are in src/tools/capture/cameras.json and cleanroom-cameras.json.",
+  "shots": [
+    {
+      "zone": "driftwood-isle",
+      "wide": {
+        "file": "driftwood-isle-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 164662
+      },
+      "tile": {
+        "file": "driftwood-isle-tile.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 22310
+      },
+      "camera": {
+        "pos": [-40, 22, -330],
+        "look": [10, 20, -60],
+        "fov": 46,
+        "center": 0.4,
+        "time": "golden",
+        "weather": "clear"
+      },
+      "capture": "in-engine",
+      "cleanroom": false,
+      "shotOn": "https://explore.wildshard.io/driftwood-isle",
+      "engine": "v0.1.107",
+      "shotAt": "2026-11-30"
+    },
+    {
+      "zone": "nalati-grasslands",
+      "wide": {
+        "file": "nalati-grasslands-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 401922
+      },
+      "tile": {
+        "file": "nalati-grasslands-tile.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 39528
+      },
+      "camera": {
+        "pos": [30, 17.205932289669875, 240],
+        "look": [0, 40, -300],
+        "fov": 40,
+        "center": 0.45,
+        "time": "golden",
+        "weather": "clear"
+      },
+      "capture": "in-engine",
+      "cleanroom": false,
+      "shotOn": "https://explore.wildshard.io/nalati-grasslands",
+      "engine": "1",
+      "shotAt": "2026-11-30"
+    },
+    {
+      "zone": "far-reach",
+      "wide": {
+        "file": "far-reach-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 416422
+      },
+      "tile": {
+        "file": "far-reach-tile.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 52580
+      },
+      "camera": {
+        "pos": [6, 52, 6],
+        "look": [0, 33, -68],
+        "fov": 55,
+        "center": 0.35,
+        "time": "golden",
+        "weather": "clear"
+      },
+      "capture": "in-engine",
+      "cleanroom": false,
+      "shotOn": "https://explore.wildshard.io/far-reach",
+      "engine": "v0.1.107",
+      "shotAt": "2026-11-30"
+    },
+    {
+      "zone": "sunscar-dunes",
+      "wide": {
+        "file": "sunscar-dunes-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 98514
+      },
+      "tile": {
+        "file": "sunscar-dunes-tile.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 10310
+      },
+      "camera": {
+        "pos": [1, 24.23845037683757, 64],
+        "look": [8, 26, -75],
+        "fov": 46,
+        "center": 0.4,
+        "time": "sunset",
+        "weather": "clear"
+      },
+      "capture": "in-engine",
+      "cleanroom": false,
+      "shotOn": "https://explore.wildshard.io/sunscar-dunes",
+      "engine": "v0.1.107",
+      "shotAt": "2026-11-30"
+    },
+    {
+      "zone": "nine-dragon-stack",
+      "wide": {
+        "file": "nine-dragon-stack-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 373850
+      },
+      "tile": {
+        "file": "nine-dragon-stack-tile.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 60072
+      },
+      "camera": {
+        "pos": [1.8, 126.2, 2],
+        "look": [6.05, 131, -24.5],
+        "fov": 66,
+        "center": 0.4,
+        "time": "night",
+        "weather": "rain"
+      },
+      "capture": "in-engine",
+      "cleanroom": false,
+      "shotOn": "https://explore.wildshard.io/nine-dragon-stack",
+      "engine": "v0.1.107",
+      "shotAt": "2026-11-30"
+    },
+    {
+      "zone": "brasscap-mesa",
+      "wide": {
+        "file": "brasscap-mesa-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 110068
+      },
+      "tile": {
+        "file": "brasscap-mesa-tile.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 19992
+      },
+      "camera": {
+        "pos": [14, 11.894622093079729, 20],
+        "look": [-4, 3.9184224338715428, -60],
+        "fov": 55,
+        "center": 0.42,
+        "time": "sunset",
+        "weather": "clear"
+      },
+      "capture": "in-engine",
+      "cleanroom": false,
+      "shotOn": "https://explore.wildshard.io/brasscap-mesa",
+      "engine": "1",
+      "shotAt": "2026-11-30"
+    }
+  ],
+  "cleanrooms": [
+    {
+      "game": "driftwood",
+      "zone": "driftwood-isle",
+      "wide": {
+        "file": "driftwood-isle-cleanroom-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 225414
+      },
+      "camera": {
+        "pos": [-30, 26, 140],
+        "look": [-110, 16, 67],
+        "fov": 50,
+        "center": 0.45,
+        "time": "own",
+        "weather": "own"
+      },
+      "capture": "clean-room",
+      "cleanroom": true,
+      "shotOn": "https://showcase.wildshard.io/driftwood/",
+      "pin": "42ac11039b807b02b7014c656bb6a95a6a571fb4",
+      "shotAt": "2026-11-30"
+    },
+    {
+      "game": "sky-reach",
+      "zone": "far-reach",
+      "wide": {
+        "file": "far-reach-cleanroom-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 231958
+      },
+      "camera": {
+        "pos": [-287, 279, -13],
+        "look": [-188, 274, 0],
+        "fov": 56,
+        "center": 0.5,
+        "time": "own",
+        "weather": "own"
+      },
+      "capture": "clean-room",
+      "cleanroom": true,
+      "shotOn": "https://showcase.wildshard.io/sky-reach/",
+      "pin": "2b9ea44efca52ee9e1c377c6c8be84da7e654358",
+      "shotAt": "2026-11-30"
+    },
+    {
+      "game": "nine-dragon",
+      "zone": "nine-dragon-stack",
+      "wide": {
+        "file": "nine-dragon-stack-cleanroom-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 242306
+      },
+      "camera": {
+        "pos": [1.3, 223.5, 100.8],
+        "look": [35, 232, 15],
+        "fov": 42,
+        "center": 0.55,
+        "time": "own",
+        "weather": "own"
+      },
+      "capture": "clean-room",
+      "cleanroom": true,
+      "shotOn": "https://showcase.wildshard.io/nine-dragon/",
+      "pin": "401dbe5d23144045b27053c469b559bd99d3df82",
+      "shotAt": "2026-11-30"
+    },
+    {
+      "game": "nalati",
+      "zone": "nalati-grasslands",
+      "wide": {
+        "file": "nalati-grasslands-cleanroom-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 178738
+      },
+      "camera": {
+        "pos": [-5, 24, 215],
+        "look": [-38, 26, 140],
+        "fov": 40,
+        "center": 0.5,
+        "time": "own",
+        "weather": "own"
+      },
+      "capture": "clean-room",
+      "cleanroom": true,
+      "shotOn": "https://showcase.wildshard.io/nalati/",
+      "pin": "62b9bfea7c548ab644e59092f26b5676d31e89f7",
+      "shotAt": "2026-11-30"
+    },
+    {
+      "game": "signal-dunes",
+      "zone": "sunscar-dunes",
+      "wide": {
+        "file": "sunscar-dunes-cleanroom-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 164800
+      },
+      "camera": {
+        "pos": [6.7, 4, 236],
+        "look": [3.7, 8, 131],
+        "fov": 52,
+        "center": 0.5,
+        "time": "own",
+        "weather": "own"
+      },
+      "capture": "clean-room",
+      "cleanroom": true,
+      "shotOn": "https://showcase.wildshard.io/signal-dunes/",
+      "pin": "aa92536d719e913882eb598ae93bed08f5096967",
+      "shotAt": "2026-11-30"
+    },
+    {
+      "game": "pine-hollow",
+      "zone": "pine-hollow",
+      "wide": {
+        "file": "pine-hollow-cleanroom-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 197432
+      },
+      "camera": {
+        "pos": [3.3, 19.5, 226],
+        "look": [3.3, 24, 130],
+        "fov": 54,
+        "center": 0.5,
+        "time": "own",
+        "weather": "own"
+      },
+      "capture": "clean-room",
+      "cleanroom": true,
+      "shotOn": "https://showcase.wildshard.io/pine-hollow/",
+      "pin": "132ff9ff70b659bbfa7bd2d0756024a242d94df0",
+      "shotAt": "2026-11-30"
+    },
+    {
+      "game": "mossgate",
+      "zone": "mossgate",
+      "wide": {
+        "file": "mossgate-cleanroom-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 61520
+      },
+      "camera": {
+        "pos": [3.4, 241, 18],
+        "look": [3.4, 236, -60],
+        "fov": 56,
+        "center": 0.5,
+        "time": "own",
+        "weather": "own"
+      },
+      "capture": "clean-room",
+      "cleanroom": true,
+      "shotOn": "https://showcase.wildshard.io/mossgate/",
+      "pin": "afc2ac0a738757439c73be1a7d268d6257e584ae",
+      "shotAt": "2026-11-30"
+    },
+    {
+      "game": "brasscap",
+      "zone": "brasscap-mesa",
+      "wide": {
+        "file": "brasscap-mesa-cleanroom-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 197374
+      },
+      "camera": {
+        "pos": [249.6, 253, 13],
+        "look": [249.6, 255, 110],
+        "fov": 52,
+        "center": 0.5,
+        "time": "own",
+        "weather": "own"
+      },
+      "capture": "clean-room",
+      "cleanroom": true,
+      "shotOn": "https://showcase.wildshard.io/brasscap/",
+      "pin": "c374dea1e95eb9d6461b194c1d357b346f6bb461",
+      "shotAt": "2026-11-30"
+    },
+    {
+      "game": "showcase",
+      "zone": "showcase",
+      "wide": {
+        "file": "showcase-cleanroom-wide.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 403334
+      },
+      "camera": {
+        "pos": [-1.96, 22.85, 39.19],
+        "look": [-47.5, 10.7, 2.05],
+        "fov": 46,
+        "center": 0.5,
+        "time": "own",
+        "weather": "own"
+      },
+      "capture": "clean-room",
+      "cleanroom": true,
+      "shotOn": "https://showcase.wildshard.io/showcase/",
+      "pin": "26d30fcb348449077632d7ba2daedcae1879bcee",
+      "shotAt": "2026-11-30"
+    }
+  ]
+}

@@ -25,3 +25,6 @@ it; `pnpm site:shots:cleanroom` adds the clean room set he asked for
   (one shared timestamp); every callback of an admitted frame now
   runs.
 - No loops: the stills and the blocked zones took the time.
+- The pictures themselves: six in-engine stills and tiles, nine clean
+  room stills, all from the stored cameras, each looked at before it
+  was kept.
