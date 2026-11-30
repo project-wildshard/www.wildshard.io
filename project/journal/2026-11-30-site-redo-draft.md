@@ -160,3 +160,11 @@ The new site now builds from `src/site-next/`, which nothing deploys.
 
 SR14: the review board is published as a claude.ai artifact and opened
 in Jake's Chrome: https://claude.ai/artifact/NekybL4uPMP8mS7dNpRp7Y
+- The cut-over: `src/site-next/` is now `src/site/`, so the next push
+  ships version A to wildshard.io. The old pages, `COPY.md`, the old
+  stylesheet, fonts, pictures and share cards are gone. The old tests
+  that read those pages now read the new ones (game links, map labels,
+  seat lines); the claim-grid picture and the three-links block went
+  with the pages that drew them. The build writes `/version.json`
+  again, which the deploy reads back. The word gate also refuses
+  "third-party", "trusted" and "hybrid" (J364).

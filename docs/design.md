@@ -8,14 +8,18 @@ Living doc: **how** this repo is built. What it does and why is
 ## Today
 
 The marketing site lives in `src/site/`. It is a static Vite build of
-six pages: Jake's words from `COPY.md`, the game's numbers and grid from
-`facts.json`, and media URLs from `media.json`. `tools/deploy.sh` builds
+six pages in version A's look (rebuilt 2026-11-30, site-redo): each
+page's words from `copy/<page>.md`, its styles from `pages/<page>.css`
+and its pictures from `pictures/<page>.json`, the shared bar, closing
+band and footer from `parts/`, the game's numbers and grid from
+`facts.json`, the zone sentences from `prompts.json`, the journey from
+`journey.json`, and media URLs from `media.json`. `src/site/README.md`
+has the page contract. `tools/deploy.sh` builds
 a clean export of HEAD and uploads it to the Cloudflare Worker
 `wildshard-www` (`wrangler.jsonc`: static assets plus `worker.ts`),
 which owns `wildshard.io` and `www` as custom domains. The Worker
 308s www to the apex and serves the mp4s from R2 at `/media/v/`. It
-left Vercel on 2026-11-11 (meta WWW-CLOUDFLARE-PLAN, J271). The
-waitlist form posts to `api.wildshard.io/api/waitlist`.
+left Vercel on 2026-11-11 (meta WWW-CLOUDFLARE-PLAN, J271).
 
 The repo-kit scaffold sits beside it:
 

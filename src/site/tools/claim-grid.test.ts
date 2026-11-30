@@ -1,11 +1,8 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
-import { buildGridHtml, cellName, takenCells } from './claim-grid.ts'
+import { cellName, takenCells } from './claim-grid.ts'
 import { readFacts } from './facts.ts'
-
-import type { FactCell } from './facts.ts'
 
 // /build's map against the committed facts. The literal lists are the bug
 // this file exists for: the old waitlist form had Driftwood on B2 and
@@ -17,7 +14,6 @@ const { cells } = readFacts(new URL('facts.json', site).pathname)
 // The live grid (meta WWW-REFRESH WW1, from api.wildshard.io's catalogue on
 // 2026-11-27): ten zones, Mirror Salt alone in the top row.
 const TAKEN = ['B1', 'B2', 'C2', 'D2', 'B3', 'C3', 'D3', 'B4', 'C4', 'D4']
-const label = (c: FactCell): string => `{{${c.slug}}}`
 const shardOn = (name: string): string | undefined =>
   cells.find(c => cellName(c) === name)?.slug
 
@@ -34,33 +30,4 @@ test('the shards sit where the facts put them', () => {
   assert.equal(shardOn('C3'), 'driftwood-isle')
   assert.equal(shardOn('D4'), 'nine-dragon-stack')
   assert.equal(shardOn('B1'), 'mirror-salt')
-})
-
-test('/build draws the zones where the facts put them, and no wish', () => {
-  const html = buildGridHtml(cells, label)
-
-  assert.deepEqual(
-    [...html.matchAll(/taken"><i>(?<cell>[A-E][1-5])/gu)].map(
-      m => m.groups?.cell,
-    ),
-    TAKEN,
-  )
-  assert.match(html, /<i>C3<\/i><b>\{\{driftwood-isle\}\}/u)
-  assert.doesNotMatch(html, /b-yours|wish/u)
-})
-
-test('no page keeps a hand-written grid', () => {
-  for (const [page, marker] of [
-    ['build/index.html', '<!--gen:buildgrid-->'],
-  ] as const) {
-    const html = readFileSync(new URL(page, site), 'utf8')
-    assert.ok(html.includes(marker), page)
-    assert.doesNotMatch(html, /class="cell[ "]/u, page)
-  }
-})
-
-test('home offers the upload steps, not a waitlist', () => {
-  const html = readFileSync(new URL('index.html', site), 'utf8')
-  assert.match(html, /id="upload-steps"/u)
-  assert.doesNotMatch(html, /waitlist|claimgrid|name="cell"/u)
 })

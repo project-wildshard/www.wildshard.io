@@ -1,244 +1,535 @@
 <!doctype html>
-<html lang="en" data-accent="violet">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050a12">
-<title>{{Play page · title}}</title>
-<meta name="description" content="{{@Play page · description}}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="canonical" href="https://wildshard.io/play/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="{{@Page · title}}">
-<meta property="og:title" content="{{@Play page · title}}">
-<meta property="og:description" content="{{@Play page · description}}">
-<meta property="og:url" content="https://wildshard.io/play/">
-<meta property="og:image" content="https://wildshard.io/og-play.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{@Page · image description}}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{@Play page · title}}">
-<meta name="twitter:description" content="{{@Play page · description}}">
-<meta name="twitter:image" content="https://wildshard.io/og-play.jpg">
-<link rel="preload" href="/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<script type="application/json" id="media"><!--gen:media--></script>
-<header class="page-top">
-  <a class="home" href="/"><img src="/favicon.svg" width="22" height="22" alt="">{{Nav · home}}</a>
-  <a class="play" href="%PLAY_URL%" target="_blank" rel="noopener">{{Nav · play now}}</a>
-  <nav class="page-nav" aria-label="{{@Nav · label}}"><a href="/play/" aria-current="page">{{Nav · play}}</a><a href="/build/">{{Nav · build}}</a><a href="/mmo/">{{Nav · mmo}}</a><a href="/map/">{{Nav · map}}</a></nav>
-</header>
-<main class="wrap">
-  <section id="play-top">
-    <div class="side">
-      <div class="q"><p class="ask">{{Play · question}}</p></div>
-      <h1 class="title">{{Play · title}}</h1>
-      <p class="lede">{{Play · intro}}</p>
-    </div>
-    <div class="body">
-      <ul class="grow">{{list:Play · verbs}}</ul>
-      <nav class="doors games pl-games" aria-label="{{@Games · label}}">
-        <!--gen:games-->
-      </nav>
-    </div>
-  </section>
-
-  <section id="play-shards">
-    <div class="side">
-      <div class="q"><p class="ask">{{Play · shards question}}</p></div>
-      <h2>{{Play · shards title}}</h2>
-      <p class="lede">{{Play · shards intro}}</p>
-      <nav class="pl-index" aria-label="{{@Play · shards index label}}">
-        <a href="#play-driftwood">{{Driftwood Isle · name}}</a><a href="#play-mirrorsalt">{{Mirror Salt · name}}</a><a href="#play-brasscap">{{Brasscap Mesa · name}}</a><a href="#play-nalati">{{Nalati Grasslands · name}}</a><a href="#play-skyreach">{{Sky Reach · name}}</a><a href="#play-pine">{{Pine Hollow · name}}</a><a href="#play-ninedragon">{{Nine Dragon Stack · name}}</a><a href="#play-dunes">{{Signal Dunes · name}}</a><a href="#play-glowfen">{{Glowfen · name}}</a><a href="#play-mossgate">{{Mossgate Hollow · name}}</a>
-      </nav>
-    </div>
-    <div class="body">
-      <article class="pl-shard" id="play-driftwood">
-        <div class="pl-shot" data-loop="driftwood-isle"><img src="/media/wide-driftwood.webp" alt="{{@Driftwood Isle · image description}}" loading="lazy" decoding="async"><span class="tag loop">{{Shards · loop tag}}</span></div>
-        <div class="pl-tags"><span class="pl-look">{{Play · Driftwood Isle look}}</span></div>
-        <h3>{{Driftwood Isle · name}} <span class="go"><a href="%PLAY_URL%slug/driftwood-isle" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-driftwood" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-        <p>{{Play · Driftwood Isle text}}</p>
-        <ul class="pl-facts">{{list:Play · Driftwood Isle facts}}</ul>
-      </article>
-      <article class="pl-shard" id="play-mirrorsalt">
-        <div class="pl-shot"><img src="/media/wide-mirrorsalt.webp" alt="{{@Mirror Salt · image description}}" loading="lazy" decoding="async"><span class="tag">{{Shards · still tag}}</span></div>
-        <div class="pl-tags"><span class="pl-look">{{Play · Mirror Salt look}}</span></div>
-        <h3>{{Mirror Salt · name}} <span class="go"><a href="%PLAY_URL%slug/mirror-salt" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-mirror-salt" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-        <p>{{Play · Mirror Salt text}}</p>
-        <ul class="pl-facts">{{list:Play · Mirror Salt facts}}</ul>
-      </article>
-      <article class="pl-shard" id="play-brasscap">
-        <div class="pl-shot"><img src="/media/wide-brasscap.webp" alt="{{@Brasscap Mesa · image description}}" loading="lazy" decoding="async"><span class="tag">{{Shards · still tag}}</span></div>
-        <div class="pl-tags"><span class="pl-look">{{Play · Brasscap Mesa look}}</span></div>
-        <h3>{{Brasscap Mesa · name}} <span class="go"><a href="%PLAY_URL%slug/brasscap-mesa" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-brasscap" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-        <p>{{Play · Brasscap Mesa text}}</p>
-        <ul class="pl-facts">{{list:Play · Brasscap Mesa facts}}</ul>
-      </article>
-      <article class="pl-shard" id="play-nalati">
-        <div class="pl-shot" data-loop="nalati-grasslands"><img src="/media/wide-nalati.webp" alt="{{@Nalati Grasslands · image description}}" loading="lazy" decoding="async"><span class="tag loop">{{Shards · loop tag}}</span></div>
-        <div class="pl-tags"><span class="pl-look">{{Play · Nalati Grasslands look}}</span></div>
-        <h3>{{Nalati Grasslands · name}} <span class="go"><a href="%PLAY_URL%slug/nalati-grasslands" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-nalati" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-        <p>{{Play · Nalati Grasslands text}}</p>
-        <ul class="pl-facts">{{list:Play · Nalati Grasslands facts}}</ul>
-      </article>
-      <article class="pl-shard" id="play-skyreach">
-        <div class="pl-shot" data-loop="far-reach"><img src="/media/wide-skyreach.webp" alt="{{@Sky Reach · image description}}" loading="lazy" decoding="async"><span class="tag loop">{{Shards · loop tag}}</span></div>
-        <div class="pl-tags"><span class="pl-look">{{Play · Sky Reach look}}</span></div>
-        <h3>{{Sky Reach · name}} <span class="go"><a href="%PLAY_URL%slug/far-reach" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-sky-reach" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-        <p>{{Play · Sky Reach text}}</p>
-        <ul class="pl-facts">{{list:Play · Sky Reach facts}}</ul>
-      </article>
-      <article class="pl-shard" id="play-pine">
-        <div class="pl-shot" data-loop="pine-hollow"><img src="/media/wide-pine.webp" alt="{{@Pine Hollow · image description}}" loading="lazy" decoding="async"><span class="tag loop">{{Shards · loop tag}}</span></div>
-        <div class="pl-tags"><span class="pl-look">{{Play · Pine Hollow look}}</span></div>
-        <h3>{{Pine Hollow · name}} <span class="go"><a href="%PLAY_URL%slug/pine-hollow" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-pine-hollow" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-        <p>{{Play · Pine Hollow text}}</p>
-        <ul class="pl-facts">{{list:Play · Pine Hollow facts}}</ul>
-      </article>
-      <article class="pl-shard" id="play-ninedragon">
-        <div class="pl-shot" data-loop="nine-dragon-stack"><img src="/media/wide-ninedragon.webp" alt="{{@Nine Dragon Stack · image description}}" loading="lazy" decoding="async"><span class="tag loop">{{Shards · loop tag}}</span></div>
-        <div class="pl-tags"><span class="pl-look">{{Play · Nine Dragon Stack look}}</span></div>
-        <h3>{{Nine Dragon Stack · name}} <span class="go"><a href="%PLAY_URL%slug/nine-dragon-stack" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-nine-dragon" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-        <p>{{Play · Nine Dragon Stack text}}</p>
-        <ul class="pl-facts">{{list:Play · Nine Dragon Stack facts}}</ul>
-      </article>
-      <article class="pl-shard" id="play-dunes">
-        <div class="pl-shot" data-loop="sunscar-dunes"><img src="/media/wide-dunes.webp" alt="{{@Signal Dunes · image description}}" loading="lazy" decoding="async"><span class="tag loop">{{Shards · loop tag}}</span></div>
-        <div class="pl-tags"><span class="pl-look">{{Play · Signal Dunes look}}</span></div>
-        <h3>{{Signal Dunes · name}} <span class="go"><a href="%PLAY_URL%slug/sunscar-dunes" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-dunes" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-        <p>{{Play · Signal Dunes text}}</p>
-        <ul class="pl-facts">{{list:Play · Signal Dunes facts}}</ul>
-      </article>
-      <article class="pl-shard" id="play-glowfen">
-        <div class="pl-shot"><img src="/media/wide-glowfen.webp" alt="{{@Glowfen · image description}}" loading="lazy" decoding="async"><span class="tag">{{Shards · still tag}}</span></div>
-        <div class="pl-tags"><span class="pl-look">{{Play · Glowfen look}}</span></div>
-        <h3>{{Glowfen · name}} <span class="go"><a href="%PLAY_URL%slug/glowfen" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-glowfen" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-        <p>{{Play · Glowfen text}}</p>
-        <ul class="pl-facts">{{list:Play · Glowfen facts}}</ul>
-      </article>
-      <article class="pl-shard" id="play-mossgate">
-        <div class="pl-shot"><img src="/media/wide-mossgate.webp" alt="{{@Mossgate Hollow · image description}}" loading="lazy" decoding="async"><span class="tag">{{Shards · still tag}}</span></div>
-        <div class="pl-tags"><span class="pl-badge">{{Play · badge template}}</span><span class="pl-look">{{Play · Mossgate Hollow look}}</span></div>
-        <h3>{{Mossgate Hollow · name}} <span class="go"><a href="%PLAY_URL%slug/mossgate" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/sharddev/tree/main/packages/sdk/src/shards/mossgate" target="_blank" rel="noopener">{{Shards · repo link}}</a><a class="repo" href="/build/">{{Shards · build link}}</a></span></h3>
-        <p>{{Play · Mossgate Hollow text}}</p>
-        <ul class="pl-facts">{{list:Play · Mossgate Hollow facts}}</ul>
-      </article>
-    </div>
-  </section>
-
-  <section id="play-controls">
-    <div class="side">
-      <div class="q"><p class="ask">{{Play · controls question}}</p></div>
-      <h2>{{Play · controls title}}</h2>
-      <p class="lede">{{Play · controls intro}}</p>
-    </div>
-    <div class="body">
-      <div class="pl-pane bk">
-        <div class="pane-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{Play · phone pane}}</span></div>
-        <div class="pl-touch">
-          <figure class="pl-hud" aria-label="{{@Play · hud description}}">
-            <span class="pl-h pause">{{Play · hud pause}}</span>
-            <span class="pl-h edge hover">{{Play · hud hover}}</span>
-            <span class="pl-h swap">{{Play · hud swap}}</span>
-            <span class="pl-h free">{{Play · hud free look}}</span>
-            <span class="pl-h use">{{Play · hud use}}</span>
-            <span class="pl-h disc lock">{{Play · hud lock}}</span>
-            <span class="pl-h disc dodge">{{Play · hud dodge}}</span>
-            <span class="pl-h disc jump">{{Play · hud jump}}</span>
-            <span class="pl-h bar"><span class="pl-zone move"><i class="stick"></i><b>{{Play · hud move}}</b></span><span class="pl-zone look"><i class="pad"></i><b>{{Play · hud look}}</b></span></span>
-            <span class="pl-h attack">{{Play · hud attack}}</span>
-            <span class="tag warn pl-diagram">{{Play · diagram tag}}</span>
-          </figure>
-          <ul class="pl-facts pl-ctl">{{list:Play · phone controls}}</ul>
+<html lang="en">
+  <head>
+    <!--part:head-->
+    <link rel="stylesheet" href="/pages/play.css" />
+    <title>{{Play · browser title}}</title>
+    <meta name="description" content="{{@Play · description}}" />
+    <link rel="canonical" href="https://wildshard.io/play/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{@Play · browser title}}" />
+    <meta property="og:description" content="{{@Play · description}}" />
+    <meta property="og:url" content="https://wildshard.io/play/" />
+    <link rel="preload" as="image" href="%pic:play/hero%" />
+  </head>
+  <body>
+    <!--part:bar-->
+    <main id="main">
+      <!-- The hero (meta site-redo SR6): Play now, the multiplayer world, is the one big door; Explore (alone, a builder's
+tool) and the test world are two small links beside it. Under it, the ten zones as links to their bands. -->
+      <section class="phero">
+        <img
+          class="art"
+          src="%pic:play/hero%"
+          alt="{{@Play · hero description}}"
+          fetchpriority="high"
+        />
+        <div class="veil" aria-hidden="true"></div>
+        <div class="lock">
+          <h1 class="h1 disp">{{Play · title}}</h1>
+          <p class="lede">{{Hero · play line}}</p>
+          <div class="ways">
+            <a class="btn gold big" href="%PLAY_URL%">{{Home · play now}}</a>
+            <nav class="small" aria-label="{{@Play · ways label}}">
+              <a href="%EXPLORE_URL%">{{Home · explore}}</a>
+              <a href="%STAGING_URL%">{{Home · test world}}</a>
+            </nav>
+          </div>
+          <p class="fine">{{Play · hero fine}}</p>
         </div>
-      </div>
-      <div class="pl-pane bk">
-        <div class="pane-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{Play · desktop pane}}</span></div>
-        <ul class="pl-keys">{{list:Play · desktop controls}}</ul>
-        <p class="pl-keys-note">{{Play · desktop note}}</p>
-      </div>
-    </div>
-  </section>
+        <div class="index">
+          <p>{{Play · shards intro}}</p>
+          <nav aria-label="{{@Play · shards index label}}">
+            <a href="#zone-nalati-grasslands">{{Nalati Grasslands · name}}</a>
+            <a href="#zone-nine-dragon-stack">{{Nine Dragon Stack · name}}</a>
+            <a href="#zone-far-reach">{{Sky Reach · name}}</a>
+            <a href="#zone-driftwood-isle">{{Driftwood Isle · name}}</a>
+            <a href="#zone-pine-hollow">{{Pine Hollow · name}}</a>
+            <a href="#zone-sunscar-dunes">{{Signal Dunes · name}}</a>
+            <a href="#zone-brasscap-mesa">{{Brasscap Mesa · name}}</a>
+            <a href="#zone-mirror-salt">{{Mirror Salt · name}}</a>
+            <a href="#zone-glowfen">{{Glowfen · name}}</a>
+            <a href="#zone-mossgate">{{Mossgate Hollow · name}}</a>
+          </nav>
+        </div>
+      </section>
 
-  <section id="play-next">
-    <div class="side">
-      <div class="q"><p class="ask">{{Play · next question}}</p></div>
-      <h2>{{Play · next title}}</h2>
-      <p class="lede">{{Play · next intro}}</p>
-    </div>
-    <div class="body">
-      <figure class="plate bk pl-concept">
-        <img src="/media/journey-mmo.webp" width="640" height="480" alt="{{@Play · together description}}" loading="lazy" decoding="async">
-        <span class="tag">{{Play · together tag}}</span>
-        <figcaption>{{Play · together caption}}</figcaption>
-      </figure>
-      <div class="pl-road">
-        <h3>{{Play · live label}}</h3>
-        <ul class="pl-live">{{list:Play · live}}</ul>
-        <h3>{{Play · coming label}}</h3>
-        <ul class="pl-coming">{{list:Play · coming}}</ul>
-      </div>
-      <a class="more-page" href="/mmo/">{{Play · mmo page link}}</a>
-    </div>
-  </section>
+      <!-- One band a zone, in home's order, the text side alternating: its look, its name, its sentence from
+prompts.json (Mirror Salt and Glowfen: the pitch, labelled as one), its links (play it; its clean room game's page
+on the showcase where it has one, eight of ten; its source), and what you carry, fight and find. -->
+      <section
+        class="sec zb left"
+        id="zone-nalati-grasslands"
+        data-zone="nalati-grasslands"
+      >
+        <img
+          class="art"
+          src="%pic:still/nalati-grasslands%"
+          alt="{{@Nalati Grasslands · still description}}"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil left" aria-hidden="true"></div>
+        %picnote:still/nalati-grasslands%
+        <div class="wrap zt">
+          <div class="zh">
+            <p class="who">{{Play · Nalati Grasslands look}}</p>
+            <h2 class="h2 disp">{{Nalati Grasslands · name}}</h2>
+            <p class="said">
+              <span>{{Play · opening label}}</span
+              ><code>%prompt:nalati-grasslands%</code>
+            </p>
+            <div class="links">
+              <a class="btn gold" href="%PLAY_URL%slug/nalati-grasslands"
+                >{{Play · play it}}</a
+              >
+              <a
+                class="btn line small"
+                data-showcase
+                href="https://showcase.wildshard.io/zone/nalati/"
+                >{{Play · showcase link}}</a
+              >
+              <a
+                class="btn line small"
+                data-source
+                href="https://github.com/project-wildshard/shard-nalati"
+                >{{Play · source link}}</a
+              >
+            </div>
+          </div>
+          <ul class="facts">
+            {{list:Play · Nalati Grasslands facts}}
+          </ul>
+        </div>
+      </section>
+      <section
+        class="sec zb right"
+        id="zone-nine-dragon-stack"
+        data-zone="nine-dragon-stack"
+      >
+        <img
+          class="art"
+          src="%pic:still/nine-dragon-stack%"
+          alt="{{@Nine Dragon Stack · still description}}"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil right" aria-hidden="true"></div>
+        %picnote:still/nine-dragon-stack%
+        <div class="wrap zt">
+          <div class="zh">
+            <p class="who">{{Play · Nine Dragon Stack look}}</p>
+            <h2 class="h2 disp">{{Nine Dragon Stack · name}}</h2>
+            <p class="said">
+              <span>{{Play · opening label}}</span
+              ><code>%prompt:nine-dragon-stack%</code>
+            </p>
+            <div class="links">
+              <a class="btn gold" href="%PLAY_URL%slug/nine-dragon-stack"
+                >{{Play · play it}}</a
+              >
+              <a
+                class="btn line small"
+                data-showcase
+                href="https://showcase.wildshard.io/zone/nine-dragon/"
+                >{{Play · showcase link}}</a
+              >
+              <a
+                class="btn line small"
+                data-source
+                href="https://github.com/project-wildshard/shard-nine-dragon"
+                >{{Play · source link}}</a
+              >
+            </div>
+          </div>
+          <ul class="facts">
+            {{list:Play · Nine Dragon Stack facts}}
+          </ul>
+        </div>
+      </section>
+      <section class="sec zb left" id="zone-far-reach" data-zone="far-reach">
+        <img
+          class="art"
+          src="%pic:still/far-reach%"
+          alt="{{@Sky Reach · still description}}"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil left" aria-hidden="true"></div>
+        %picnote:still/far-reach%
+        <div class="wrap zt">
+          <div class="zh">
+            <p class="who">{{Play · Sky Reach look}}</p>
+            <h2 class="h2 disp">{{Sky Reach · name}}</h2>
+            <p class="said">
+              <span>{{Play · opening label}}</span
+              ><code>%prompt:far-reach%</code>
+            </p>
+            <div class="links">
+              <a class="btn gold" href="%PLAY_URL%slug/far-reach"
+                >{{Play · play it}}</a
+              >
+              <a
+                class="btn line small"
+                data-showcase
+                href="https://showcase.wildshard.io/zone/sky-reach/"
+                >{{Play · showcase link}}</a
+              >
+              <a
+                class="btn line small"
+                data-source
+                href="https://github.com/project-wildshard/shard-sky-reach"
+                >{{Play · source link}}</a
+              >
+            </div>
+          </div>
+          <ul class="facts">
+            {{list:Play · Sky Reach facts}}
+          </ul>
+        </div>
+      </section>
+      <section
+        class="sec zb right"
+        id="zone-driftwood-isle"
+        data-zone="driftwood-isle"
+      >
+        <img
+          class="art"
+          src="%pic:still/driftwood-isle%"
+          alt="{{@Driftwood Isle · still description}}"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil right" aria-hidden="true"></div>
+        %picnote:still/driftwood-isle%
+        <div class="wrap zt">
+          <div class="zh">
+            <p class="who">{{Play · Driftwood Isle look}}</p>
+            <h2 class="h2 disp">{{Driftwood Isle · name}}</h2>
+            <p class="said">
+              <span>{{Play · opening label}}</span
+              ><code>%prompt:driftwood-isle%</code>
+            </p>
+            <div class="links">
+              <a class="btn gold" href="%PLAY_URL%slug/driftwood-isle"
+                >{{Play · play it}}</a
+              >
+              <a
+                class="btn line small"
+                data-showcase
+                href="https://showcase.wildshard.io/zone/driftwood/"
+                >{{Play · showcase link}}</a
+              >
+              <a
+                class="btn line small"
+                data-source
+                href="https://github.com/project-wildshard/shard-driftwood"
+                >{{Play · source link}}</a
+              >
+            </div>
+          </div>
+          <ul class="facts">
+            {{list:Play · Driftwood Isle facts}}
+          </ul>
+        </div>
+      </section>
+      <section
+        class="sec zb left"
+        id="zone-pine-hollow"
+        data-zone="pine-hollow"
+      >
+        <img
+          class="art"
+          src="%pic:still/pine-hollow%"
+          alt="{{@Pine Hollow · still description}}"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil left" aria-hidden="true"></div>
+        %picnote:still/pine-hollow%
+        <div class="wrap zt">
+          <div class="zh">
+            <p class="who">{{Play · Pine Hollow look}}</p>
+            <h2 class="h2 disp">{{Pine Hollow · name}}</h2>
+            <p class="said">
+              <span>{{Play · opening label}}</span
+              ><code>%prompt:pine-hollow%</code>
+            </p>
+            <div class="links">
+              <a class="btn gold" href="%PLAY_URL%slug/pine-hollow"
+                >{{Play · play it}}</a
+              >
+              <a
+                class="btn line small"
+                data-showcase
+                href="https://showcase.wildshard.io/zone/pine-hollow/"
+                >{{Play · showcase link}}</a
+              >
+              <a
+                class="btn line small"
+                data-source
+                href="https://github.com/project-wildshard/shard-pine-hollow"
+                >{{Play · source link}}</a
+              >
+            </div>
+          </div>
+          <ul class="facts">
+            {{list:Play · Pine Hollow facts}}
+          </ul>
+        </div>
+      </section>
+      <section
+        class="sec zb right"
+        id="zone-sunscar-dunes"
+        data-zone="sunscar-dunes"
+      >
+        <img
+          class="art"
+          src="%pic:still/sunscar-dunes%"
+          alt="{{@Signal Dunes · still description}}"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil right" aria-hidden="true"></div>
+        %picnote:still/sunscar-dunes%
+        <div class="wrap zt">
+          <div class="zh">
+            <p class="who">{{Play · Signal Dunes look}}</p>
+            <h2 class="h2 disp">{{Signal Dunes · name}}</h2>
+            <p class="said">
+              <span>{{Play · opening label}}</span
+              ><code>%prompt:sunscar-dunes%</code>
+            </p>
+            <div class="links">
+              <a class="btn gold" href="%PLAY_URL%slug/sunscar-dunes"
+                >{{Play · play it}}</a
+              >
+              <a
+                class="btn line small"
+                data-showcase
+                href="https://showcase.wildshard.io/zone/signal-dunes/"
+                >{{Play · showcase link}}</a
+              >
+              <a
+                class="btn line small"
+                data-source
+                href="https://github.com/project-wildshard/shard-dunes"
+                >{{Play · source link}}</a
+              >
+            </div>
+          </div>
+          <ul class="facts">
+            {{list:Play · Signal Dunes facts}}
+          </ul>
+        </div>
+      </section>
+      <section
+        class="sec zb left"
+        id="zone-brasscap-mesa"
+        data-zone="brasscap-mesa"
+      >
+        <img
+          class="art"
+          src="%pic:still/brasscap-mesa%"
+          alt="{{@Brasscap Mesa · still description}}"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil left" aria-hidden="true"></div>
+        %picnote:still/brasscap-mesa%
+        <div class="wrap zt">
+          <div class="zh">
+            <p class="who">{{Play · Brasscap Mesa look}}</p>
+            <h2 class="h2 disp">{{Brasscap Mesa · name}}</h2>
+            <p class="said">
+              <span>{{Play · opening label}}</span
+              ><code>%prompt:brasscap-mesa%</code>
+            </p>
+            <div class="links">
+              <a class="btn gold" href="%PLAY_URL%slug/brasscap-mesa"
+                >{{Play · play it}}</a
+              >
+              <a
+                class="btn line small"
+                data-showcase
+                href="https://showcase.wildshard.io/zone/brasscap/"
+                >{{Play · showcase link}}</a
+              >
+              <a
+                class="btn line small"
+                data-source
+                href="https://github.com/project-wildshard/shard-brasscap"
+                >{{Play · source link}}</a
+              >
+            </div>
+          </div>
+          <ul class="facts">
+            {{list:Play · Brasscap Mesa facts}}
+          </ul>
+        </div>
+      </section>
+      <section
+        class="sec zb right"
+        id="zone-mirror-salt"
+        data-zone="mirror-salt"
+      >
+        <img
+          class="art"
+          src="%pic:still/mirror-salt%"
+          alt="{{@Mirror Salt · still description}}"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil right" aria-hidden="true"></div>
+        %picnote:still/mirror-salt%
+        <div class="wrap zt">
+          <div class="zh">
+            <p class="who">{{Play · Mirror Salt look}}</p>
+            <h2 class="h2 disp">{{Mirror Salt · name}}</h2>
+            <p class="said">
+              <span>{{Play · pitch label}}</span
+              ><code>%prompt:mirror-salt%</code>
+            </p>
+            <div class="links">
+              <a class="btn gold" href="%PLAY_URL%slug/mirror-salt"
+                >{{Play · play it}}</a
+              >
+              <a
+                class="btn line small"
+                data-source
+                href="https://github.com/project-wildshard/shard-mirror-salt"
+                >{{Play · source link}}</a
+              >
+            </div>
+          </div>
+          <ul class="facts">
+            {{list:Play · Mirror Salt facts}}
+          </ul>
+        </div>
+      </section>
+      <section class="sec zb left" id="zone-glowfen" data-zone="glowfen">
+        <img
+          class="art"
+          src="%pic:still/glowfen%"
+          alt="{{@Glowfen · still description}}"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil left" aria-hidden="true"></div>
+        %picnote:still/glowfen%
+        <div class="wrap zt">
+          <div class="zh">
+            <p class="who">{{Play · Glowfen look}}</p>
+            <h2 class="h2 disp">{{Glowfen · name}}</h2>
+            <p class="said">
+              <span>{{Play · pitch label}}</span><code>%prompt:glowfen%</code>
+            </p>
+            <div class="links">
+              <a class="btn gold" href="%PLAY_URL%slug/glowfen"
+                >{{Play · play it}}</a
+              >
+              <a
+                class="btn line small"
+                data-source
+                href="https://github.com/project-wildshard/shard-glowfen"
+                >{{Play · source link}}</a
+              >
+            </div>
+          </div>
+          <ul class="facts">
+            {{list:Play · Glowfen facts}}
+          </ul>
+        </div>
+      </section>
+      <section class="sec zb right" id="zone-mossgate" data-zone="mossgate">
+        <img
+          class="art"
+          src="%pic:still/mossgate%"
+          alt="{{@Mossgate Hollow · still description}}"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil right" aria-hidden="true"></div>
+        %picnote:still/mossgate%
+        <div class="wrap zt">
+          <div class="zh">
+            <p class="who">
+              <span class="badge">{{Play · badge template}}</span>{{Play ·
+              Mossgate Hollow look}}
+            </p>
+            <h2 class="h2 disp">{{Mossgate Hollow · name}}</h2>
+            <p class="quiet">{{Play · Mossgate Hollow text}}</p>
+            <p class="said">
+              <span>{{Play · opening label}}</span
+              ><code>%prompt:mossgate%</code>
+            </p>
+            <div class="links">
+              <a class="btn gold" href="%PLAY_URL%slug/mossgate"
+                >{{Play · play it}}</a
+              >
+              <a class="btn teal" href="/build/">{{Home · build}}</a>
+              <a
+                class="btn line small"
+                data-showcase
+                href="https://showcase.wildshard.io/zone/mossgate/"
+                >{{Play · showcase link}}</a
+              >
+              <a
+                class="btn line small"
+                data-source
+                href="https://github.com/project-wildshard/sharddev/tree/main/packages/sdk/src/shards/mossgate"
+                >{{Play · source link}}</a
+              >
+            </div>
+          </div>
+          <ul class="facts">
+            {{list:Play · Mossgate Hollow facts}}
+          </ul>
+        </div>
+      </section>
 
-  <section id="play-install">
-    <div class="side">
-      <div class="q"><p class="ask">{{Play · install question}}</p></div>
-      <h2>{{Play · install title}}</h2>
-      <p class="lede">{{Play · install intro}}</p>
-    </div>
-    <div class="body">
-      <div class="install bk">
-        <p class="install-intro">{{Install · home screen intro}}</p>
-        <ol>{{list:Install · steps}}</ol>
-        <ul class="pl-facts pl-devices">{{list:Play · install devices}}</ul>
-        <ul class="grow pl-perks">{{list:Play · install perks}}</ul>
-        <p>{{Install · apps note}}</p>
-      </div>
-    </div>
-  </section>
-</main>
-
-<section class="pl-end" id="play-end">
-  <div class="wrap">
-    <p class="ask">{{Play · end prompt}}</p>
-    <h2>{{Play · end title}}</h2>
-    <p class="lede">{{Play · end text}}</p>
-    <a class="pl-go" href="%PLAY_URL%" target="_blank" rel="noopener">{{Play · end button}}<small>{{Play · end button note}}</small></a>
-    <a class="more-page pl-on" href="/build/">{{Play · build link}}</a>
-  </div>
-</section>
-
-<footer><span class="brand"><img src="/favicon.svg" width="18" height="18" alt="" loading="lazy" decoding="async">{{Footer · name}}</span><nav class="foot-nav" aria-label="{{@Nav · label}}"><a href="/play/">{{Nav · play}}</a><a href="/build/">{{Nav · build}}</a><a href="/mmo/">{{Nav · mmo}}</a><a href="/map/">{{Nav · map}}</a><a href="mailto:project.wildshard@gmail.com">project.wildshard@gmail.com</a></nav><span>&gt; <span class="cursor" aria-hidden="true"></span></span></footer>
-
-<script>
-(function () {
-  // each shard's loop fades in over its still: on a phone when it scrolls into view, on desktop on hover (as the home page)
-  var media = {}; try { media = JSON.parse(document.getElementById("media").textContent || "{}"); } catch (e) { media = {}; }
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var hover = window.matchMedia("(hover: hover) and (min-width: 1024px)").matches;
-  function start(v, src) { if (!v.src) v.src = src; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  document.querySelectorAll("[data-loop]").forEach(function (shot) {
-    var m = media.loops && media.loops[shot.getAttribute("data-loop")];
-    if (!m) return;
-    var v = document.createElement("video");
-    v.className = "loop"; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("aria-hidden", "true"); v.preload = "none";
-    v.addEventListener("playing", function () { v.classList.add("on"); });
-    shot.appendChild(v);
-    if (hover) {
-      var card = shot.closest(".pl-shard") || shot;
-      card.addEventListener("mouseenter", function () { start(v, m.wide); });
-      card.addEventListener("mouseleave", function () { v.pause(); v.classList.remove("on"); });
-    } else if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) start(v, m.wide); else if (v.src) v.pause(); }); }, { threshold: 0.5 }).observe(shot);
-    }
-  });
-})();
-</script>
-</body>
+      <!-- How you play: the controls and the Home Screen, help rather than pitch, so it is compact. -->
+      <section class="sec howto" id="controls">
+        <img
+          class="art"
+          src="%pic:play/howto%"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil even" aria-hidden="true"></div>
+        <div class="wrap hw">
+          <div class="head">
+            <h2 class="h2 disp">{{Play · controls title}}</h2>
+            <p>{{Play · controls intro}}</p>
+          </div>
+          <div class="cols">
+            <div>
+              <h3 class="disp">{{Play · phone heading}}</h3>
+              <ul class="facts">
+                {{list:Play · phone controls}}
+              </ul>
+            </div>
+            <div>
+              <h3 class="disp">{{Play · desktop heading}}</h3>
+              <ul class="keys">
+                {{list:Play · desktop controls}}
+              </ul>
+              <p class="quiet">{{Play · desktop note}}</p>
+            </div>
+            <div id="install">
+              <h3 class="disp">{{Play · install title}}</h3>
+              <p>{{Install · home screen intro}}</p>
+              <ol class="steps">
+                {{list:Install · steps}}
+              </ol>
+              <p class="quiet">{{Install · apps note}}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!--part:close-->
+    <!--part:foot-->
+  </body>
 </html>

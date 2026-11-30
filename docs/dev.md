@@ -42,7 +42,7 @@ goes in `tmp/<task>/` and is deleted when done.
 - `src/server/`: the Hono app (`GET /api/health`) and `serve.ts`.
 - `src/shared/`: zod schemas used on both sides of the wire.
 - `src/web/`: the Preact web app, with its own `tsconfig.json` (DOM lib).
-- `src/site/`: the marketing site, a Vite build with its own `tsconfig.json`. Jake's words are in `COPY.md`.
+- `src/site/`: the marketing site, a Vite build with its own `tsconfig.json`. Each page's words are in `copy/<page>.md`.
 - `src/tools/build-web.ts`: esbuild into `src/dist/web` (`--dev` watches and serves).
 - `src/e2e/`: Playwright smoke test (CI).
 - `src/scripts/`: this repo's own tooling, plain JS; the kit's scripts
@@ -102,7 +102,8 @@ The form is drawn from `grid.cells`. api-server refuses claims from
 its own copy, `src/server/routes/waitlist-grid.json`, so change both:
 
 1. Run `pnpm site:facts` here and push. A new zone also needs its map
-   label in `src/site/tools/zones.ts` and `COPY.md`, or the test stops.
+   label in `src/site/tools/map-labels.ts` and `copy/build.md`, or the
+   test stops.
 2. In api-server, run `pnpm site:grid ../www.wildshard.io/src/site/facts.json`
    and push.
 

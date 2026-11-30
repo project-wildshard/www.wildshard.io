@@ -1,5 +1,5 @@
 // The site's words (MARKETING-SITE, Jake 2026-10-09: "a single file I can go and hand edit"): every piece of text on the
-// page lives in src/site/COPY.md under a `## Name` heading, and src/site/index.html holds only slots that name them.
+// page lives in src/site/copy under a `## Name` heading, and src/site/index.html holds only slots that name them.
 //   {{Name}}        text, with inline markdown: **bold**, `code`, [links](url); a ✓ is drawn in the accent colour
 //   {{@Name}}       an attribute (alt, aria-label, placeholder, meta content): plain text
 //   {{$Name}}       a string in the page's script
@@ -7,7 +7,7 @@
 // The build stops on a slot with no entry, an entry no slot uses, or a heading used twice, so the file and the page
 // can't drift apart. src/site/vite.config.ts runs it.
 
-/** the entries of COPY.md by heading; notes (HTML comments) and `# Section` lines are for people */
+/** the entries of copy/*.md by heading; notes (HTML comments) and `# Section` lines are for people */
 export function parseCopy(md: string): Map<string, string> {
   const text = md.replaceAll(/<!--[\s\S]*?-->/gu, '')
   const entries = new Map<string, string>()
@@ -18,7 +18,7 @@ export function parseCopy(md: string): Map<string, string> {
       return
     }
     if (entries.has(key)) {
-      throw new Error(`src/site/COPY.md: "## ${key}" appears twice`)
+      throw new Error(`src/site/copy: "## ${key}" appears twice`)
     }
     entries.set(key, body.join('\n').trim())
   }
@@ -114,7 +114,7 @@ export function fillCopy(
   )
   if (missing.size > 0) {
     throw new Error(
-      `src/site/COPY.md has no entry for: ${[...missing].map(m => `"## ${m}"`).join(', ')}`,
+      `src/site/copy has no entry for: ${[...missing].map(m => `"## ${m}"`).join(', ')}`,
     )
   }
   return { html: out, used }
@@ -129,4 +129,3 @@ export function unusedCopy(
 }
 
 // The pages whose slots it fills (tools/pages.ts, meta WEBSITE-POLISH WP14)
-export { PAGES } from './pages.ts'

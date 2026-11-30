@@ -1,27 +1,33 @@
 <!doctype html>
-<html lang="en" data-accent="violet">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050a12">
-<meta name="robots" content="noindex">
-<title>{{Not found · browser title}}</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<header class="page-top">
-  <a class="home" href="/"><img src="/favicon.svg" width="22" height="22" alt="">{{Nav · home}}</a>
-  <a class="play" href="%PLAY_URL%" target="_blank" rel="noopener">{{Nav · play now}}</a>
-  <nav class="page-nav" aria-label="{{@Nav · label}}"><a href="/play/">{{Nav · play}}</a><a href="/build/">{{Nav · build}}</a><a href="/mmo/">{{Nav · mmo}}</a><a href="/map/">{{Nav · map}}</a></nav>
-</header>
-<main class="wrap lost">
-  <p class="ask">{{Not found · prompt}}<span class="cursor" aria-hidden="true"></span></p>
-  <h1 class="title">{{Not found · title}}</h1>
-  <p class="lede">{{Not found · text}}</p>
-  <a class="door author" href="/">{{Not found · home link}}</a>
-</main>
-</body>
+<html lang="en">
+  <head>
+    <!--part:head-->
+    <link rel="stylesheet" href="/pages/404.css" />
+    <title>{{Not found · browser title}}</title>
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <!--part:bar-->
+    <!-- The page a wrong address lands on (meta site-redo SR10): one full-height picture of an empty zone, one line, and
+both doors. It is its own closing band, so it carries no second one. Cloudflare serves it for any address the site
+does not have (src/site/wrangler.jsonc, not_found_handling). -->
+    <main id="main" class="lost">
+      <img
+        class="art"
+        src="%pic:still/sunscar-dunes%"
+        alt="{{@Signal Dunes · still description}}"
+        fetchpriority="high"
+      />
+      <div class="veil" aria-hidden="true"></div>
+      <div class="lock">
+        <h1 class="disp">{{Not found · title}}</h1>
+        <p>{{Not found · text}}</p>
+        <div class="cta">
+          <a class="btn gold" href="%PLAY_URL%">{{Close · play}}</a>
+          <a class="btn teal" href="/build/">{{Close · build}}</a>
+        </div>
+      </div>
+    </main>
+    <!--part:foot-->
+  </body>
 </html>

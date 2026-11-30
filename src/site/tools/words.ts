@@ -1,7 +1,7 @@
 // The site's words (meta WWW-REFRESH WW2, J535): what a player reads matches what the game says. The glossary is the
-// comment at the top of COPY.md; this is the list of words the site no longer uses, and the check that finds them.
-//   retiredWords(copy)   every retired word in COPY.md's text, with the heading it sits under
-// The page templates hold no prose of their own (every word is a COPY.md slot), so COPY.md is the whole check.
+// comment at the top of copy/shared.md; this is the list of words the site no longer uses, and the check that finds them.
+//   retiredWords(copy)   every retired word in the copy files' text, with the heading it sits under
+// The page templates hold no prose of their own (every word is a copy/*.md slot), so the copy files and the zone sentences are the whole check.
 
 /** A retired word or phrase, and what to say instead */
 export interface Retired {
@@ -38,6 +38,9 @@ export const RETIRED: readonly Retired[] = [
     instead: 'one shard format (J364)',
   },
   { pattern: /\bfirst[- ]party\b/giu, instead: 'one shard format (J364)' },
+  { pattern: /\bthird[- ]party\b/giu, instead: 'one shard format (J364)' },
+  { pattern: /\btrusted\b/giu, instead: 'one shard format (J364)' },
+  { pattern: /\bhybrid\b/giu, instead: 'one shard format (J364)' },
   { pattern: /\bInfinite Wildshard\b/gu, instead: 'Enter the MMO (J387)' },
   { pattern: /\bShard Select\b/gu, instead: 'Zone Select (J387)' },
 ]

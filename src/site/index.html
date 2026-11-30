@@ -1,388 +1,312 @@
 <!doctype html>
-<html lang="en" data-accent="violet">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050a12">
-<title>{{Page · browser title}}</title>
-<meta name="description" content="{{@Page · description}}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="canonical" href="https://wildshard.io/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="{{@Page · title}}">
-<meta property="og:title" content="{{@Page · browser title}}">
-<meta property="og:description" content="{{@Page · description}}">
-<meta property="og:url" content="https://wildshard.io/">
-<meta property="og:image" content="https://wildshard.io/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{@Page · image description}}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{@Page · browser title}}">
-<meta name="twitter:description" content="{{@Page · description}}">
-<meta name="twitter:image" content="https://wildshard.io/og.jpg">
-<link rel="preload" href="/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/jetbrainsmono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<script>document.documentElement.classList.add("js");</script>
-<script type="application/json" id="media"><!--gen:media--></script>
-<header class="page-top only-nav">
-  <nav class="page-nav" aria-label="{{@Nav · label}}"><a href="/play/">{{Nav · play}}</a><a href="/build/">{{Nav · build}}</a><a href="/mmo/">{{Nav · mmo}}</a><a href="/map/">{{Nav · map}}</a></nav>
-</header>
-
-<header class="hero hero2">
-  <div class="masthead">
-    <div class="kicker">{{Hero · kicker}}</div>
-    <h1>{{Hero · title}}</h1>
-    <p class="tagline">{{Hero · tagline}}</p>
-  </div>
-  <div class="two">
-    <div class="door2 play-door bk">
-      <div class="world" id="world">
-        <img src="/media/hero-driftwood-pier-m.webp" srcset="/media/hero-driftwood-pier-m.webp 800w, /media/hero-driftwood-pier.webp 1600w" sizes="(min-width: 1024px) 45vw, 100vw" alt="{{@Hero · image description}}" fetchpriority="high">
-        <span class="tag">{{Hero · image tag}}</span>
-      </div>
-      <h2>{{Hero · play title}}</h2>
-      <p class="sub">{{Hero · play line}}</p>
-      <nav class="doors games" aria-label="{{@Games · label}}">
-        <!--gen:games-->
-      </nav>
-    </div>
-    <div class="door2 build-door bk">
-      <div class="pane bk">
-        <div class="pane-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{Hero · terminal path}}</span></div>
-        <div class="pane-body">
-          <p class="ask" id="typed" data-text="{{@Hero · prompt}}"><span class="t">{{Hero · prompt}}</span><span class="cursor" aria-hidden="true"></span></p>
-          <div class="out" aria-hidden="true">
-            <div class="line">{{Hero · build line 1}}</div>
-            <div class="line">{{Hero · build line 2}}</div>
-            <div class="line">{{Hero · build line 3}}</div>
+<html lang="en">
+  <head>
+    <!--part:head-->
+    <link rel="stylesheet" href="/pages/home.css" />
+    <title>{{Home · browser title}}</title>
+    <meta name="description" content="{{@Home · description}}" />
+    <link rel="canonical" href="https://wildshard.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{@Home · browser title}}" />
+    <meta property="og:description" content="{{@Home · description}}" />
+    <meta property="og:url" content="https://wildshard.io/" />
+    <link rel="preload" as="image" href="%pic:still/nalati-grasslands%" />
+  </head>
+  <body>
+    <!--part:bar-->
+    <main id="main">
+      <!-- The hero: the name, the line and two equal doors (J535). The ten thumbnails swap the picture, the zone's name, its
+sentence and the Play door's zone; with script off each is a link to that zone's card below. -->
+      <section class="hero" data-hero>
+        <img
+          class="art kb"
+          data-hero-still
+          src="%pic:still/nalati-grasslands%"
+          alt="{{@Nalati Grasslands · still description}}"
+          fetchpriority="high"
+        />
+        <div class="veil" aria-hidden="true"></div>
+        <a
+          class="note hero-note"
+          data-hero-note
+          href="https://showcase.wildshard.io/"
+          hidden
+          >{{Pictures · clean room}}</a
+        >
+        <div class="lock">
+          <svg
+            class="shard"
+            aria-hidden="true"
+            width="54"
+            height="72"
+            viewBox="0 0 48 64"
+          >
+            <polygon points="24,0 4,26 22,30" fill="#f6e2a4" />
+            <polygon points="24,0 22,30 44,22" fill="#d2a94e" />
+            <polygon points="4,26 22,30 14,60" fill="#b98a34" />
+            <polygon points="22,30 14,60 30,64" fill="#8f6722" />
+            <polygon points="22,30 30,64 44,22" fill="#e3bf66" />
+          </svg>
+          <h1 class="mark disp">{{Bar · name}}</h1>
+          <p class="tag disp">{{Hero · tagline}}</p>
+          <p class="lede">{{Home · lede}}</p>
+          <div class="cta">
+            <a
+              class="btn gold"
+              data-hero-play
+              href="%PLAY_URL%slug/nalati-grasslands"
+              >{{Home · play}}</a
+            >
+            <a class="btn teal" href="/build/">{{Home · build}}</a>
+          </div>
+          <p class="fine">{{Hero · play line}}</p>
+        </div>
+        <div class="pick">
+          <p class="said">
+            <span
+              ><span data-hero-name>{{Nalati Grasslands · name}}</span
+              ><span data-hero-frame="brief">{{Home · brief frame}}</span
+              ><span data-hero-frame="pitch" hidden
+                >{{Home · pitch frame}}</span
+              ></span
+            >
+            <code data-hero-prompt>%prompt:nalati-grasslands%</code>
+          </p>
+          <div class="row" role="group" aria-label="{{@Home · picker label}}">
+            <!--gen:zone-picker-->
           </div>
         </div>
-      </div>
-      <h2>{{Hero · build title}}</h2>
-      <p class="sub">{{Hero · build line}}</p>
-      <ul class="gets">{{list:Hero · build gets}}</ul>
-      <a class="door author author-bar" href="#author">{{Hero · author button}}<small>{{Hero · author button note}}</small></a>
-    </div>
-  </div>
-</header>
+      </section>
 
-<div class="trailer bk">
-  <video id="trailer" controls autoplay muted loop playsinline preload="metadata" poster="/media/trailer-alpha-2-poster.webp" aria-label="{{@Trailer · description}}">
-    <source media="(min-width: 1024px)" src="%TRAILER_WIDE%" type="video/mp4">
-    <source src="%TRAILER_PHONE%" type="video/mp4">
-  </video>
-  <p class="trailer-cap">{{Trailer · caption}}</p>
-</div>
-<div class="trailer-alpha1">
-  <div class="a1-frame">
-    <video controls muted loop playsinline preload="metadata" poster="%ALPHA1_POSTER%" aria-label="{{@Trailer · alpha 1 description}}">
-      <source src="%ALPHA1_WIDE%" type="video/mp4">
-    </video>
-  </div>
-  <div class="a1-text"><p class="trailer-cap">{{Trailer · alpha 1 caption}}</p><p class="a1-line">{{Trailer · alpha 1 line}}</p></div>
-</div>
-
-<main class="wrap">
-  <section id="what">
-    <div class="side">
-      <div class="q"><p class="ask">{{What · question}}</p></div>
-      <h2>{{What · title}}</h2>
-      <p class="lede">{{What · intro}}</p>
-    </div>
-    <div class="body">
-      <figure class="plate bk">
-        <a href="/map/"><img src="/media/map-full-m.webp" srcset="/media/map-full-m.webp 1100w, /media/map-full.webp 1400w" sizes="(min-width: 1024px) 50vw, 100vw" width="1100" height="991" alt="{{@What · map description}}" loading="lazy" decoding="async"></a>
-        <span class="tag warn">{{What · map tag}}</span>
-      </figure>
-      <div class="note">{{What · map note}}</div>
-      <a class="more-page" href="/map/">{{What · map link}}</a>
-      <ul class="grow">{{list:What · points}}</ul>
-    </div>
-  </section>
-
-  <section id="shards">
-    <div class="side">
-      <div class="q"><p class="ask">{{Shards · question}}</p></div>
-      <h2>{{Shards · title}}</h2>
-      <figure class="grid-mini"><!--gen:gridmini--><figcaption>{{Shards · grid note}}</figcaption></figure>
-    </div>
-    <div class="body">
-      <ul class="shards">
-        <li class="shard" data-cell="driftwood-isle">
-          <p class="ask">{{Driftwood Isle · prompt}}</p>
-          <div class="shot" data-loop="driftwood-isle"><picture class="d"><source media="(min-width: 1024px)" srcset="/media/wide-driftwood.webp"><img src="/media/card-driftwood.webp" alt="{{@Driftwood Isle · image description}}" loading="lazy" decoding="async"></picture><span class="tag loop">{{Shards · loop tag}}</span></div>
-          <h3>{{Driftwood Isle · name}} <span class="go"><a href="%PLAY_URL%slug/driftwood-isle" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-driftwood" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-          <p>{{Driftwood Isle · line}}</p>
-        </li>
-        <li class="shard" data-cell="mirror-salt">
-          <p class="ask">{{Mirror Salt · prompt}}</p>
-          <div class="shot"><picture class="d"><source media="(min-width: 1024px)" srcset="/media/wide-mirrorsalt.webp"><img src="/media/card-mirrorsalt.webp" alt="{{@Mirror Salt · image description}}" loading="lazy" decoding="async"></picture><span class="tag">{{Shards · still tag}}</span></div>
-          <h3>{{Mirror Salt · name}} <span class="go"><a href="%PLAY_URL%slug/mirror-salt" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-mirror-salt" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-          <p>{{Mirror Salt · line}}</p>
-        </li>
-        <li class="shard" data-cell="brasscap-mesa">
-          <p class="ask">{{Brasscap Mesa · prompt}}</p>
-          <div class="shot"><picture class="d"><source media="(min-width: 1024px)" srcset="/media/wide-brasscap.webp"><img src="/media/card-brasscap.webp" alt="{{@Brasscap Mesa · image description}}" loading="lazy" decoding="async"></picture><span class="tag">{{Shards · still tag}}</span></div>
-          <h3>{{Brasscap Mesa · name}} <span class="go"><a href="%PLAY_URL%slug/brasscap-mesa" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-brasscap" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-          <p>{{Brasscap Mesa · line}}</p>
-        </li>
-        <li class="shard" data-cell="nalati-grasslands">
-          <p class="ask">{{Nalati Grasslands · prompt}}</p>
-          <div class="shot" data-loop="nalati-grasslands"><picture class="d"><source media="(min-width: 1024px)" srcset="/media/wide-nalati.webp"><img src="/media/card-nalati.webp" alt="{{@Nalati Grasslands · image description}}" loading="lazy" decoding="async"></picture><span class="tag loop">{{Shards · loop tag}}</span></div>
-          <h3>{{Nalati Grasslands · name}} <span class="go"><a href="%PLAY_URL%slug/nalati-grasslands" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-nalati" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-          <p>{{Nalati Grasslands · line}}</p>
-        </li>
-        <li class="shard more" data-cell="far-reach">
-          <p class="ask">{{Sky Reach · prompt}}</p>
-          <div class="shot" data-loop="far-reach"><picture class="d"><source media="(min-width: 1024px)" srcset="/media/wide-skyreach.webp"><img src="/media/card-skyreach.webp" alt="{{@Sky Reach · image description}}" loading="lazy" decoding="async"></picture><span class="tag loop">{{Shards · loop tag}}</span></div>
-          <h3>{{Sky Reach · name}} <span class="go"><a href="%PLAY_URL%slug/far-reach" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-sky-reach" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-          <p>{{Sky Reach · line}}</p>
-        </li>
-        <li class="shard more" data-cell="pine-hollow">
-          <p class="ask">{{Pine Hollow · prompt}}</p>
-          <div class="shot" data-loop="pine-hollow"><picture class="d"><source media="(min-width: 1024px)" srcset="/media/wide-pine.webp"><img src="/media/card-pine.webp" alt="{{@Pine Hollow · image description}}" loading="lazy" decoding="async"></picture><span class="tag loop">{{Shards · loop tag}}</span></div>
-          <h3>{{Pine Hollow · name}} <span class="go"><a href="%PLAY_URL%slug/pine-hollow" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-pine-hollow" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-          <p>{{Pine Hollow · line}}</p>
-        </li>
-        <li class="shard more" data-cell="nine-dragon-stack">
-          <p class="ask">{{Nine Dragon Stack · prompt}}</p>
-          <div class="shot" data-loop="nine-dragon-stack"><picture class="d"><source media="(min-width: 1024px)" srcset="/media/wide-ninedragon.webp"><img src="/media/card-ninedragon.webp" alt="{{@Nine Dragon Stack · image description}}" loading="lazy" decoding="async"></picture><span class="tag loop">{{Shards · loop tag}}</span></div>
-          <h3>{{Nine Dragon Stack · name}} <span class="go"><a href="%PLAY_URL%slug/nine-dragon-stack" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-nine-dragon" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-          <p>{{Nine Dragon Stack · line}}</p>
-        </li>
-        <li class="shard more" data-cell="sunscar-dunes">
-          <p class="ask">{{Signal Dunes · prompt}}</p>
-          <div class="shot" data-loop="sunscar-dunes"><picture class="d"><source media="(min-width: 1024px)" srcset="/media/wide-dunes.webp"><img src="/media/card-dunes.webp" alt="{{@Signal Dunes · image description}}" loading="lazy" decoding="async"></picture><span class="tag loop">{{Shards · loop tag}}</span></div>
-          <h3>{{Signal Dunes · name}} <span class="go"><a href="%PLAY_URL%slug/sunscar-dunes" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-dunes" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-          <p>{{Signal Dunes · line}}</p>
-        </li>
-        <li class="shard more" data-cell="glowfen">
-          <p class="ask">{{Glowfen · prompt}}</p>
-          <div class="shot"><picture class="d"><source media="(min-width: 1024px)" srcset="/media/wide-glowfen.webp"><img src="/media/card-glowfen.webp" alt="{{@Glowfen · image description}}" loading="lazy" decoding="async"></picture><span class="tag">{{Shards · still tag}}</span></div>
-          <h3>{{Glowfen · name}} <span class="go"><a href="%PLAY_URL%slug/glowfen" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/shard-glowfen" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-          <p>{{Glowfen · line}}</p>
-        </li>
-        <li class="shard more" data-cell="mossgate">
-          <p class="ask">{{Mossgate Hollow · prompt}}</p>
-          <div class="shot"><picture class="d"><source media="(min-width: 1024px)" srcset="/media/wide-mossgate.webp"><img src="/media/card-mossgate.webp" alt="{{@Mossgate Hollow · image description}}" loading="lazy" decoding="async"></picture><span class="tag">{{Shards · still tag}}</span></div>
-          <h3>{{Mossgate Hollow · name}} <span class="go"><a href="%PLAY_URL%slug/mossgate" target="_blank" rel="noopener">{{Shards · play link}}</a><a class="repo" href="https://github.com/project-wildshard/sharddev/tree/main/packages/sdk/src/shards/mossgate" target="_blank" rel="noopener">{{Shards · repo link}}</a></span></h3>
-          <p>{{Mossgate Hollow · line}}</p>
-        </li>
-      </ul>
-      <button class="more-shards" type="button" aria-expanded="false">{{Shards · more button}}</button>
-      <a class="more-page" href="/play/">{{Shards · more page link}}</a>
-    </div>
-  </section>
-
-  <section id="safe">
-    <div class="side">
-      <div class="q"><p class="ask">{{Together · question}}</p></div>
-      <h2>{{Together · title}}</h2>
-      <p class="lede">{{Together · intro}}</p>
-    </div>
-    <div class="body">
-      <ul class="grow">{{list:Grow · points}}</ul>
-      <a class="more-page" href="/mmo/">{{Together · more page link}}</a>
-    </div>
-  </section>
-
-  <section id="how">
-    <div class="side">
-      <div class="q"><p class="ask">{{How · question}}</p></div>
-      <h2>{{How · title}}</h2>
-    </div>
-    <div class="body">
-      <div class="session bk">
-        <div class="pane-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{How · terminal path}}</span></div>
-        <ol class="steps">
-          <li><div><strong>{{How · step 1}}</strong><div class="term"><p class="out">{{How · step 1 terminal}}</p></div></div></li>
-          <li><div><strong>{{How · step 2}}</strong></div></li>
-          <li><div><strong>{{How · step 3}}</strong>
-            <div class="term"><p class="ask">{{How · step 3 prompt}}</p><p class="out">{{How · step 3 terminal}}</p></div>
-            <div class="chain">
-              <figure><span class="n">{{Sentence · step 1 label}}</span><div class="sentence bk"><p class="ask">{{Sentence · the line}}</p></div></figure>
-              <figure><span class="n">{{Sentence · step 5 label}}</span><div data-tag="{{@How · in engine tag}}"><img src="/media/wide-glowfen.webp" alt="{{@Sentence · step 5 image description}}" loading="lazy" decoding="async"><figcaption>{{Sentence · step 5 caption}}</figcaption></div></figure>
+      <!-- For builders, right under the hero (D7): the three commands, then the share link (the pitch ends on it). -->
+      <section class="sec" id="builders">
+        <img
+          class="art"
+          src="%pic:still/mossgate%"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil right" aria-hidden="true"></div>
+        <div class="wrap two">
+          <div class="pic">
+            <div class="frame">
+              <ol class="steps">
+                <li>
+                  <span class="num disp" aria-hidden="true">1</span>
+                  <div>
+                    <b>{{Home · step 1}}</b
+                    ><code>{{Build · step 1 command}}</code>
+                  </div>
+                </li>
+                <li>
+                  <span class="num disp" aria-hidden="true">2</span>
+                  <div>
+                    <b>{{Home · step 2}}</b
+                    ><code>{{Home · step 2 command}}</code>
+                  </div>
+                </li>
+                <li>
+                  <span class="num disp" aria-hidden="true">3</span>
+                  <div>
+                    <b>{{Home · step 3}}</b
+                    ><code>{{Home · step 3 command}}</code>
+                  </div>
+                </li>
+              </ol>
             </div>
-            <div class="note">{{Sentence · note}}</div>
-          </div></li>
-          <li><div><strong>{{How · step 4}}</strong>
-            <div class="term"><p class="out">{{How · step 4 terminal}}</p></div></div></li>
-          <li><div><strong>{{How · step 5}}</strong></div></li>
-          <li><div><strong>{{How · step 6}}</strong></div></li>
-        </ol>
-      </div>
-      <p class="story bk">{{How · story}}</p>
-      <a class="more-page" href="/build/">{{How · more page link}}</a>
-    </div>
-  </section>
-
-  <section id="road">
-    <div class="side">
-      <div class="q"><p class="ask">{{Journey · question}}</p></div>
-      <h2>{{Journey · title}}</h2>
-      <p class="lede">{{Journey · intro}}</p>
-    </div>
-    <div class="body">
-      <ol class="journey">
-        <li><img src="/media/card-pine.webp" alt="{{@Journey · 1 image description}}" loading="lazy" decoding="async"><div><time>{{Journey · 1 date}}</time><b>{{Journey · 1 title}}</b><p>{{Journey · 1 text}}</p></div></li>
-        <li><img src="/media/card-nalati.webp" alt="{{@Journey · 2 image description}}" loading="lazy" decoding="async"><div><time>{{Journey · 2 date}}</time><b>{{Journey · 2 title}}</b><p>{{Journey · 2 text}}</p></div></li>
-        <li><img src="/media/card-skyreach.webp" alt="{{@Journey · 3 image description}}" loading="lazy" decoding="async"><div><time>{{Journey · 3 date}}</time><b>{{Journey · 3 title}}</b><p>{{Journey · 3 text}}</p></div></li>
-        <li><img src="/media/hero-driftwood-aerial.webp" alt="{{@Journey · 4 image description}}" loading="lazy" decoding="async"><div><time>{{Journey · 4 date}}</time><b>{{Journey · 4 title}}</b><p>{{Journey · 4 text}}</p></div></li>
-        <li><img src="/media/card-dunes.webp" alt="{{@Journey · 5 image description}}" loading="lazy" decoding="async"><div><time>{{Journey · 5 date}}</time><b>{{Journey · 5 title}}</b><p>{{Journey · 5 text}}</p></div></li>
-        <li><img src="/media/journey-road.webp" alt="{{@Journey · 6 image description}}" loading="lazy" decoding="async"><div><time>{{Journey · 6 date}}</time><b>{{Journey · 6 title}}</b><p>{{Journey · 6 text}}</p></div></li>
-        <li><img src="/media/card-ninedragon.webp" alt="{{@Journey · 7 image description}}" loading="lazy" decoding="async"><div><time>{{Journey · 7 date}}</time><b>{{Journey · 7 title}}</b><p>{{Journey · 7 text}}</p></div></li>
-        <li><img src="/media/journey-mmo.webp" alt="{{@Journey · 8 image description}}" loading="lazy" decoding="async"><div><time>{{Journey · 8 date}}</time><b>{{Journey · 8 title}}</b><p>{{Journey · 8 text}}</p></div></li>
-        <li><img src="/media/card-mirrorsalt.webp" alt="{{@Journey · 9 image description}}" loading="lazy" decoding="async"><div><time>{{Journey · 9 date}}</time><b>{{Journey · 9 title}}</b><p>{{Journey · 9 text}}</p></div></li>
-        <li><img src="/media/card-glowfen.webp" alt="{{@Journey · 10 image description}}" loading="lazy" decoding="async"><div><time>{{Journey · 10 date}}</time><b>{{Journey · 10 title}}</b><p>{{Journey · 10 text}}</p></div></li>
-        <li><img src="/media/card-mossgate.webp" alt="{{@Journey · 11 image description}}" loading="lazy" decoding="async"><div><time>{{Journey · 11 date}}</time><b>{{Journey · 11 title}}</b><p>{{Journey · 11 text}}</p></div></li>
-        <li><img src="/media/journey-cleanroom.webp" alt="{{@Journey · 12 image description}}" loading="lazy" decoding="async"><div><time>{{Journey · 12 date}}</time><b>{{Journey · 12 title}}</b><p>{{Journey · 12 text}}</p></div></li>
-      </ol>
-      <p class="next">{{Journey · next}}</p>
-    </div>
-  </section>
-
-  <section id="ideas">
-    <div class="side">
-      <div class="q"><p class="ask">{{Ideas · question}}</p></div>
-      <h2>{{Ideas · title}}</h2>
-      <p class="lede">{{Ideas · intro}}</p>
-    </div>
-    <div class="body">
-      <p class="bar-h">{{Ideas · bar heading}}</p>
-      <ul class="grow">{{list:Ideas · bar}}</ul>
-      <div class="ideas saga">
-        <a class="idea bk" href="https://showcase.wildshard.io/zone/driftwood/" data-tag="{{@Ideas · tag}}"><img src="/media/card-driftwood.webp" alt="{{@Ideas · Driftwood Isle image description}}" loading="lazy" decoding="async"><b>{{Driftwood Isle · name}}</b><span>{{Ideas · Driftwood Isle line}}</span></a>
-        <a class="idea bk" href="https://showcase.wildshard.io/zone/pine-hollow/" data-tag="{{@Ideas · tag}}"><img src="/media/card-pine.webp" alt="{{@Ideas · Pine Hollow image description}}" loading="lazy" decoding="async"><b>{{Pine Hollow · name}}</b><span>{{Ideas · Pine Hollow line}}</span></a>
-        <a class="idea bk" href="https://showcase.wildshard.io/zone/nalati/" data-tag="{{@Ideas · tag}}"><img src="/media/card-nalati.webp" alt="{{@Ideas · Nalati Grasslands image description}}" loading="lazy" decoding="async"><b>{{Nalati Grasslands · name}}</b><span>{{Ideas · Nalati Grasslands line}}</span></a>
-        <a class="idea bk" href="https://showcase.wildshard.io/zone/nine-dragon/" data-tag="{{@Ideas · tag}}"><img src="/media/card-ninedragon.webp" alt="{{@Ideas · Nine Dragon Stack image description}}" loading="lazy" decoding="async"><b>{{Nine Dragon Stack · name}}</b><span>{{Ideas · Nine Dragon Stack line}}</span></a>
-        <a class="idea bk" href="https://showcase.wildshard.io/zone/sky-reach/" data-tag="{{@Ideas · tag}}"><img src="/media/card-skyreach.webp" alt="{{@Ideas · Sky Reach image description}}" loading="lazy" decoding="async"><b>{{Sky Reach · name}}</b><span>{{Ideas · Sky Reach line}}</span></a>
-        <a class="idea bk" href="https://showcase.wildshard.io/zone/signal-dunes/" data-tag="{{@Ideas · tag}}"><img src="/media/card-dunes.webp" alt="{{@Ideas · Signal Dunes image description}}" loading="lazy" decoding="async"><b>{{Signal Dunes · name}}</b><span>{{Ideas · Signal Dunes line}}</span></a>
-        <a class="idea bk" href="https://showcase.wildshard.io/zone/mossgate/" data-tag="{{@Ideas · tag}}"><img src="/media/card-mossgate.webp" alt="{{@Ideas · Mossgate Hollow image description}}" loading="lazy" decoding="async"><b>{{Mossgate Hollow · name}}</b><span>{{Ideas · Mossgate Hollow line}}</span></a>
-        <a class="idea bk" href="https://showcase.wildshard.io/zone/brasscap/" data-tag="{{@Ideas · tag}}"><img src="/media/card-brasscap.webp" alt="{{@Ideas · Brasscap Mesa image description}}" loading="lazy" decoding="async"><b>{{Brasscap Mesa · name}}</b><span>{{Ideas · Brasscap Mesa line}}</span></a>
-        <div class="idea bk" data-tag="{{@Ideas · tag}}"><img src="/media/card-mirrorsalt.webp" alt="{{@Ideas · Mirror Salt image description}}" loading="lazy" decoding="async"><b>{{Mirror Salt · name}}</b><span>{{Ideas · Mirror Salt line}}</span></div>
-        <div class="idea bk" data-tag="{{@Ideas · tag}}"><img src="/media/card-glowfen.webp" alt="{{@Ideas · Glowfen image description}}" loading="lazy" decoding="async"><b>{{Glowfen · name}}</b><span>{{Ideas · Glowfen line}}</span></div>
-      </div>
-      <div class="note">{{Ideas · note}}</div>
-    </div>
-  </section>
-
-
-</main>
-
-<section class="door-end" id="author">
-  <div class="wrap">
-    <div class="side">
-      <div class="q"><p class="ask">{{Author · question}}</p></div>
-      <h2>{{Author · title}}</h2>
-      <p class="lede">{{Author · intro}}</p>
-      <div class="cap-note bk">{{Author · cap}}</div>
-    </div>
-    <div class="body">
-      <div class="bk up-steps" id="upload-steps">
-        <div class="pane-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{Author · steps path}}</span></div>
-        <ol>
-          <li><b>{{Author · step 1 title}}</b><p>{{Author · step 1 text}}</p></li>
-          <li><b>{{Author · step 2 title}}</b><p>{{Author · step 2 text}}</p></li>
-          <li><b>{{Author · step 3 title}}</b><p>{{Author · step 3 text}}</p></li>
-        </ol>
-      </div>
-      <div class="ends">
-        <a class="bk" href="https://discord.gg/dTqw9mdBVX" target="_blank" rel="noopener">{{Author · discord button}}</a>
-        <a class="bk" href="%PLAY_URL%" target="_blank" rel="noopener">{{Author · play button}}</a>
-      </div>
-      <p class="mail">{{Author · write to}} <a href="mailto:project.wildshard@gmail.com">project.wildshard@gmail.com</a></p>
-    </div>
-  </div>
-</section>
-
-<div class="wrap after-door">
-  <section id="faq">
-    <div class="side">
-      <div class="q"><p class="ask">{{FAQ · question}}</p></div>
-      <h2>{{FAQ · title}}</h2>
-    </div>
-    <div class="body">
-      <div class="faq">
-        <details open><summary>{{FAQ · 1 question}}</summary><p>{{FAQ · 1 answer}}</p></details>
-        <details><summary>{{FAQ · 2 question}}</summary><p>{{FAQ · 2 answer}}</p></details>
-        <details><summary>{{FAQ · 3 question}}</summary><p>{{FAQ · 3 answer}}</p></details>
-        <details><summary>{{FAQ · 4 question}}</summary><p>{{FAQ · 4 answer}}</p></details>
-        <details><summary>{{FAQ · 5 question}}</summary><p>{{FAQ · 5 answer}}</p></details>
-        <details><summary>{{FAQ · 6 question}}</summary><p>{{FAQ · 6 answer}}</p></details>
-        <details class="peek"><summary>{{FAQ · shardfile question}}</summary>
-          <div class="json bk">
-            <div class="pane-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{Together · shardfile title}}</span></div>
-            <pre><!--gen:shardfile--></pre>
+            <p class="cap">{{Home · steps caption}}</p>
           </div>
-          <div class="note">{{Together · shardfile note}}</div>
-        </details>
-        <details class="install-faq"><summary>{{Install · title}}</summary>
-          <a class="door play bk install-play" href="%PLAY_URL%" target="_blank" rel="noopener">{{Install · play button}}<small>{{Install · play button note}}</small></a>
-          <div class="install bk">
-            <p class="install-intro">{{Install · home screen intro}}</p>
-            <ol>{{list:Install · steps}}</ol>
-            <p>{{Install · apps note}}</p>
+          <div class="txt">
+            <p class="who">{{Home · builders label}}</p>
+            <h2 class="h2 disp">{{Home · builders title}}</h2>
+            <p>{{Hero · build line}}</p>
+            <p class="quiet">{{Author · intro}}</p>
+            <p class="share">{{Home · share line}}</p>
+            <p class="proof">{{Build · chain intro}}</p>
+            <div class="links">
+              <a class="btn teal" href="/build/">{{Home · build guide}}</a>
+              <a class="btn line" href="/build/#upload">{{Home · upload}}</a>
+            </div>
           </div>
-        </details>
-      </div>
-    </div>
-  </section>
-</div>
+        </div>
+      </section>
 
-<footer><span class="brand"><img src="/favicon.svg" width="18" height="18" alt="" loading="lazy" decoding="async">{{Footer · name}}</span><nav class="foot-nav" aria-label="{{@Nav · label}}"><a href="/play/">{{Nav · play}}</a><a href="/build/">{{Nav · build}}</a><a href="/mmo/">{{Nav · mmo}}</a><a href="/map/">{{Nav · map}}</a><a href="mailto:project.wildshard@gmail.com">project.wildshard@gmail.com</a></nav><span>&gt; <span class="cursor" aria-hidden="true"></span></span></footer>
+      <!-- For players: both trailers (J520, J535). The footer's Trailer link lands on #trailer. -->
+      <section class="sec" id="players">
+        <img
+          class="art"
+          src="%pic:ground/pier%"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil left" aria-hidden="true"></div>
+        <div class="wrap two">
+          <div class="txt">
+            <p class="who">{{Home · players label}}</p>
+            <h2 class="h2 disp">{{Home · players title}}</h2>
+            <p>{{Home · players line}}</p>
+            <div class="links">
+              <a class="btn gold" href="%PLAY_URL%">{{Home · play now}}</a>
+              <a class="btn line" href="%EXPLORE_URL%">{{Home · explore}}</a>
+              <a class="btn line" href="%STAGING_URL%">{{Home · test world}}</a>
+            </div>
+            <a class="more" href="/play/">{{Home · players more}}</a>
+          </div>
+          <div class="pic">
+            <div class="frame">
+              <video
+                id="trailer"
+                controls
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="%TRAILER_POSTER%"
+                aria-label="{{@Trailer · description}}"
+              >
+                <source
+                  media="(min-width: 1024px)"
+                  src="%TRAILER_WIDE%"
+                  type="video/mp4"
+                />
+                <source src="%TRAILER_PHONE%" type="video/mp4" />
+              </video>
+            </div>
+            <p class="cap">{{Trailer · caption}}</p>
+            <div class="alpha1">
+              <div class="frame">
+                <video
+                  controls
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster="%ALPHA1_POSTER%"
+                  aria-label="{{@Trailer · alpha 1 description}}"
+                >
+                  <source src="%ALPHA1_WIDE%" type="video/mp4" />
+                </video>
+              </div>
+              <div>
+                <p class="who">{{Trailer · alpha 1 caption}}</p>
+                <p class="quiet">{{Trailer · alpha 1 line}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<script>
-(function () {
-  // MS11: motion. Each shard card fades its loop in over the still: on a phone when the card is in view, on desktop (where
-  // the loops are softer than the wide stills) on hover. The trailer is a plain <video> in the markup.
-  var media = {}; try { media = JSON.parse(document.getElementById("media").textContent || "{}"); } catch (e) { media = {}; }
-  var wide = window.matchMedia("(min-width: 1024px)").matches;
-  var hover = window.matchMedia("(hover: hover) and (min-width: 1024px)").matches; // a mouse: loops on hover; touch (iPad too): in view
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (still) { var trailer = document.getElementById("trailer"); trailer.removeAttribute("autoplay"); trailer.pause(); } // it waits for a tap
-  function start(v, src) { if (!v.src) v.src = src; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  document.querySelectorAll("[data-loop]").forEach(function (shot) {
-    var m = media.loops && media.loops[shot.getAttribute("data-loop")];
-    if (!m || still) return;
-    var v = document.createElement("video");
-    v.className = "loop"; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("aria-hidden", "true"); v.preload = "none";
-    v.addEventListener("playing", function () { v.classList.add("on"); });
-    shot.appendChild(v);
-    if (hover) {
-      var card = shot.closest(".shard") || shot;
-      card.addEventListener("mouseenter", function () { start(v, m.wide); });
-      card.addEventListener("mouseleave", function () { v.pause(); v.classList.remove("on"); });
-    } else if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) start(v, wide ? m.wide : m.card); else if (v.src) v.pause(); }); }, { threshold: 0.4 }).observe(shot);
-    }
-  });
+      <!-- The wall of ten: each zone's sentence is always shown, never behind a hover. -->
+      <section class="sec zones" id="zones">
+        <div class="wrap">
+          <div class="head">
+            <h2 class="h2 disp">{{Home · zones title}}</h2>
+            <p>{{Home · zones line}}</p>
+            <p class="opening">
+              <span>{{Home · opening frame}}</span>
+              <code>%prompt:opening%</code>
+            </p>
+          </div>
+        </div>
+        <div class="cards">
+          <!--gen:zone-cards-->
+        </div>
+        <div class="center">
+          <a class="btn teal" href="/build/">{{Home · zones build}}</a>
+        </div>
+      </section>
 
-  // desktop (MR5): the shard card in the middle of the screen lights its own cell on the sticky 5 × 5
-  var mini = document.querySelector(".grid-mini");
-  if (mini && wide && "IntersectionObserver" in window) {
-    var lights = new IntersectionObserver(function (es) { es.forEach(function (e) {
-      var g = mini.querySelector('[data-cell="' + e.target.getAttribute("data-cell") + '"]');
-      if (g) g.classList.toggle("lit", e.isIntersecting);
-    }); }, { rootMargin: "-40% 0px -40% 0px" });
-    document.querySelectorAll(".shard[data-cell]").forEach(function (li) { lights.observe(li); });
-  }
+      <section class="sec">
+        <img
+          class="art"
+          src="%pic:still/sunscar-dunes%"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil even" aria-hidden="true"></div>
+        <div class="wrap gives-wrap">
+          <div class="head">
+            <h2 class="h2 disp">{{Home · gives title}}</h2>
+            <p>{{Home · gives line}}</p>
+          </div>
+          <ul class="gives">
+            {{list:Home · gives}}
+          </ul>
+          <div class="center">
+            <a class="btn line" href="/mmo/">{{Home · gives more}}</a>
+          </div>
+        </div>
+      </section>
 
-  // phones: "+4 more shards" opens the rest of the cards
-  var moreBtn = document.querySelector(".more-shards");
-  if (moreBtn) moreBtn.addEventListener("click", function () { document.querySelector(".shards").classList.add("open"); moreBtn.setAttribute("aria-expanded", "true"); });
-
-  // the hero types its prompt (the full text is in the markup; CSS opens the world and shows the build lines)
-  var p = document.getElementById("typed"), t = p.querySelector(".t"), full = p.getAttribute("data-text");
-  if (still) return;
-  p.style.minHeight = p.offsetHeight + "px"; // hold the full prompt's height, so typing never shifts the page
-  t.textContent = ""; var i = 0;
-  (function type() { i += 1; t.textContent = full.slice(0, i); if (i < full.length) setTimeout(type, 24 + Math.random() * 30); })();
-})();
-</script>
-</body>
+      <section class="sec">
+        <img
+          class="art"
+          src="%pic:still/glowfen%"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="veil right soft" aria-hidden="true"></div>
+        <div class="wrap two">
+          <div class="pic">
+            <a class="frame" href="/map/"
+              ><img
+                class="map"
+                src="%pic:map%"
+                alt="{{@What · map description}}"
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <p class="cap">{{What · map note}}</p>
+          </div>
+          <div class="txt">
+            <p class="who">{{Home · map label}}</p>
+            <h2 class="h2 disp">{{Map · title}}</h2>
+            <p>{{Map · intro}}</p>
+            <a class="btn line" href="/map/">{{Home · map open}}</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!--part:close-->
+    <!--part:foot-->
+    <script>
+      // The hero's zone picker (SR5): a thumbnail swaps the picture, the name, the sentence and what it is (brief or pitch), the Play door's zone and the
+      // clean room caption. Plain script, no framework; without it each thumbnail links to its zone's card.
+      ;(function () {
+        var hero = document.querySelector('[data-hero]')
+        if (!hero) return
+        var still = hero.querySelector('[data-hero-still]')
+        var name = hero.querySelector('[data-hero-name]')
+        var prompt = hero.querySelector('[data-hero-prompt]')
+        var play = hero.querySelector('[data-hero-play]')
+        var note = hero.querySelector('[data-hero-note]')
+        var frames = hero.querySelectorAll('[data-hero-frame]')
+        var thumbs = hero.querySelectorAll('.pk')
+        thumbs.forEach(function (thumb) {
+          thumb.addEventListener('click', function (event) {
+            event.preventDefault()
+            var d = thumb.dataset
+            still.src = d.still
+            still.alt = d.alt
+            name.textContent = d.name
+            prompt.textContent = d.prompt
+            frames.forEach(function (frame) {
+              frame.hidden = frame.getAttribute('data-hero-frame') !== d.kind
+            })
+            play.href = d.play
+            note.hidden = !d.note
+            if (d.note) note.href = d.note
+            thumbs.forEach(function (other) {
+              if (other === thumb) other.setAttribute('aria-current', 'true')
+              else other.removeAttribute('aria-current')
+            })
+          })
+        })
+      })()
+    </script>
+  </body>
 </html>

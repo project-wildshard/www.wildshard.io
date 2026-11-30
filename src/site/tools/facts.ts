@@ -1,9 +1,9 @@
 // The site's numbers (E506 RD14, MR11 / MR12: "hand-copied numbers rot within days"), read from src/site/facts.json:
 // the one facts file, committed here. tools/refresh-facts.ts writes what @wildshard/format knows; docs/dev.md says what
 // stays hand-maintained. The site reads nothing else. A plain module: no plugin,
-// no new dependency. This file turns the raw numbers into the words COPY.md shows.
+// no new dependency. This file turns the raw numbers into the words copy/*.md shows.
 //   readFacts(file)      what src/site/vite.config.ts does
-// COPY.md says {=name} where a number belongs (src/site/tools/copy.ts fills it); the grid pictures read `cells`; the
+// copy/*.md says {=name} where a number belongs (src/site/tools/copy.ts fills it); the grid pictures read `cells`; the
 // shardfile peek (MS15) reads `shardfile`, an excerpt of the template zone's live shard.json (WW5).
 import { readFileSync } from 'node:fs'
 
@@ -96,7 +96,7 @@ function readCells(v: unknown, names: Record<string, string>): FactCell[] {
   return cells
 }
 
-/** The MMO's and the download's lines, as COPY.md shows them */
+/** The MMO's and the download's lines, as copy/*.md shows them */
 function serviceText(raw: Record<string, unknown>): Record<string, string> {
   const mmo = record(raw.mmo, 'mmo'),
     download = record(raw.download, 'download')
@@ -204,13 +204,13 @@ export function readFacts(file: string): SiteFacts {
   return { text, cells, names, shardfile: record(raw.shardfile, 'shardfile') }
 }
 
-/** COPY.md text with every {=name} replaced; an unknown name stops the build */
+/** A copy file's text with every {=name} replaced; an unknown name stops the build */
 export function fillFacts(s: string, facts: SiteFacts): string {
   return s.replaceAll(/\{=(\w+)\}/gu, (_m, name: string) => {
     const v = facts.text[name]
     if (v === undefined) {
       throw new Error(
-        `src/site/COPY.md: no site fact {=${name}} (src/site/tools/facts.ts)`,
+        `src/site/copy: no site fact {=${name}} (src/site/tools/facts.ts)`,
       )
     }
     return v

@@ -6,7 +6,7 @@
 #   bash src/site/tools/deploy.sh                 # commit first: it ships HEAD, not the working tree
 #   bash src/site/tools/deploy.sh --build-only    # build the export into src/site/dist and stop (no upload)
 #
-# The export holds this folder (P1-W1): its pages, COPY.md, public/ and facts.json, the game's facts committed here, plus
+# The export holds this folder (P1-W1): its pages, copy/, public/ and facts.json, the game's facts committed here, plus
 # the one file outside it that vite.config.ts imports, src/scripts/.kit/vite-tmp.mjs (d7acaff), at the same paths. It is
 # unpacked at tmp/site-deploy.XXXXXX, so `vite` resolves from the root's node_modules. EXPORT lists every path; the
 # deploy-export test fails when vite.config.ts imports a file outside src/site/ that EXPORT leaves out. CI runs it too

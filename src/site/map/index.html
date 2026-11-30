@@ -1,174 +1,310 @@
 <!doctype html>
-<html lang="en" data-accent="violet">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050a12">
-<title>{{Map page · title}}</title>
-<meta name="description" content="{{@Map page · description}}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="canonical" href="https://wildshard.io/map/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="{{@Page · title}}">
-<meta property="og:title" content="{{@Map page · title}}">
-<meta property="og:description" content="{{@Map page · description}}">
-<meta property="og:url" content="https://wildshard.io/map/">
-<meta property="og:image" content="https://wildshard.io/og-map.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{@Map page · image description}}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{@Map page · title}}">
-<meta name="twitter:description" content="{{@Map page · description}}">
-<meta name="twitter:image" content="https://wildshard.io/og-map.jpg">
-<link rel="preload" href="/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<header class="page-top">
-  <a class="home" href="/"><img src="/favicon.svg" width="22" height="22" alt="">{{Nav · home}}</a>
-  <a class="play" href="%PLAY_URL%" target="_blank" rel="noopener">{{Nav · play now}}</a>
-  <nav class="page-nav" aria-label="{{@Nav · label}}"><a href="/play/">{{Nav · play}}</a><a href="/build/">{{Nav · build}}</a><a href="/mmo/">{{Nav · mmo}}</a><a href="/map/" aria-current="page">{{Nav · map}}</a></nav>
-</header>
-<main class="map-page">
-  <!-- E506 MR4: the world-map concept, drawn by code (art/world-map/worldmap.py at scale 2: 8800 × 8820
-       for the chart, its legend panels left out), cut into 512 px WebP tiles, six levels, by art/world-map/cut-tiles.py (src/site/public/map/tiles/<z>/<x>_<y>.webp).
-       The viewer below loads only the tiles in view at the level the screen needs: the first phone screen is level 2. -->
-  <figure class="wm bk" id="wm" role="img" aria-label="{{@Map · viewer description}}" tabindex="0">
-    <div class="wm-stage" aria-hidden="true"></div>
-    <noscript><img class="wm-still" src="/media/map-heart-m.webp" alt=""></noscript>
-    <span class="tag warn">{{What · map tag}}</span>
-    <div class="wm-ctl">
-      <button type="button" data-zoom="in" aria-label="{{@Map · zoom in}}">+</button>
-      <button type="button" data-zoom="out" aria-label="{{@Map · zoom out}}">−</button>
-      <button type="button" data-zoom="fit">{{Map · zoom fit}}</button>
-    </div>
-  </figure>
-  <p class="wm-hint"><span class="touch">{{Map · hint}}</span><span class="mouse">{{Map · desktop hint}}</span></p>
-
-  <div class="wrap">
-    <section id="map-top">
-      <div class="side">
-        <div class="q"><p class="ask">{{Map · question}}</p></div>
-        <h1 class="title">{{Map · title}}</h1>
-        <p class="lede">{{Map · intro}}</p>
-        <p class="mmo-truth">{{What · map note}}</p>
-      </div>
-      <div class="body">
-        <div class="map-cols">
-          <div>
-            <h3>{{Map · legend title}}</h3>
-            <ul class="mmo-list map-legend">{{list:Map · legend}}</ul>
-            <p class="map-rings">{{Map · rings}}</p>
+<html lang="en">
+  <head>
+    <!--part:head-->
+    <link rel="stylesheet" href="/pages/map.css" />
+    <title>{{Map page · title}}</title>
+    <meta name="description" content="{{@Map page · description}}" />
+    <link rel="canonical" href="https://wildshard.io/map/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{@Map page · title}}" />
+    <meta property="og:description" content="{{@Map page · description}}" />
+    <meta property="og:url" content="https://wildshard.io/map/" />
+    <meta property="og:image:alt" content="{{@Map page · image description}}" />
+  </head>
+  <body>
+    <!--part:bar-->
+    <main id="main">
+      <!-- No hero (meta site-redo SR9): the heading and the concept note, then the map in the gold frame, filling most of
+the screen, then one row that sends people on. The map is concept art of where the world is heading, never the live
+grid: the label on it and the note above it both say so. -->
+      <section class="sec atlas">
+        <img class="art" src="%pic:still/glowfen%" alt="" decoding="async" />
+        <div class="veil" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="atlas-head">
+            <h1 class="h2 disp">{{Map · title}}</h1>
+            <p class="atlas-note">{{What · map note}}</p>
           </div>
-          <div>
-            <h3>{{Map · most played title}}</h3>
-            <ol class="map-top">{{list:Map · most played}}</ol>
-            <div class="note">{{Map · invented}}</div>
+          <!-- The world-map concept, drawn by code (art/world-map/worldmap.py at scale 2: 8800 × 8820), cut into 512 px
+WebP tiles over six levels by art/world-map/cut-tiles.py. The tiles live in src/site/public/map/tiles/ and reach this
+build through the public/map link (one copy in git). The script below loads only the tiles in view. -->
+          <figure
+            class="frame wm"
+            id="wm"
+            role="img"
+            aria-label="{{@Map · viewer description}}"
+            tabindex="0"
+          >
+            <div class="wm-stage" aria-hidden="true"></div>
+            <noscript><img class="wm-still" src="%pic:map%" alt="" /></noscript>
+            <span class="wm-tag">{{What · map tag}}</span>
+            <div class="wm-ctl">
+              <button
+                type="button"
+                data-zoom="in"
+                aria-label="{{@Map · zoom in}}"
+              >
+                +
+              </button>
+              <button
+                type="button"
+                data-zoom="out"
+                aria-label="{{@Map · zoom out}}"
+              >
+                −
+              </button>
+              <button type="button" data-zoom="fit">{{Map · zoom fit}}</button>
+            </div>
+          </figure>
+          <p class="wm-hint">
+            <span class="touch">{{Map · hint}}</span
+            ><span class="mouse">{{Map · desktop hint}}</span>
+          </p>
+          <div class="onward">
+            <p class="quiet">{{Map · intro}}</p>
+            <div>
+              <p>{{Map · play line}}</p>
+              <a class="btn gold" href="%PLAY_URL%">{{Close · play}}</a>
+            </div>
+            <div>
+              <p>{{Map · build line}}</p>
+              <a class="btn teal" href="/build/">{{Close · build}}</a>
+            </div>
           </div>
         </div>
-        <a class="more-page" href="/">{{Map · back link}}</a>
-      </div>
-    </section>
-  </div>
-</main>
-<footer><span class="brand"><img src="/favicon.svg" width="18" height="18" alt="" loading="lazy" decoding="async">{{Footer · name}}</span><nav class="foot-nav" aria-label="{{@Nav · label}}"><a href="/play/">{{Nav · play}}</a><a href="/build/">{{Nav · build}}</a><a href="/mmo/">{{Nav · mmo}}</a><a href="/map/">{{Nav · map}}</a><a href="mailto:project.wildshard@gmail.com">project.wildshard@gmail.com</a></nav><span>&gt; <span class="cursor" aria-hidden="true"></span></span></footer>
+      </section>
+    </main>
+    <!--part:close-->
+    <!--part:foot-->
+    <script>
+      // The map viewer, no library (kept from the live site, E506 MR4): pinch or wheel to zoom, drag to pan, double tap
+      // to zoom in. Only the tiles in view load, at the level the screen's pixels need; level 2 (1,100 px, 9 tiles)
+      // stays underneath so nothing flashes blank.
+      ;(function () {
+        var box = document.getElementById('wm')
+        var stage = box.querySelector('.wm-stage')
+        var W = 8800
+        var H = 8820
+        var T = 512
+        var TOP = 5
+        var BASE = 2
+        var MAX = 1
+        var dims = [[W, H]]
+        for (var k = 0; k < TOP; k++) {
+          dims.unshift([Math.ceil(dims[0][0] / 2), Math.ceil(dims[0][1] / 2)])
+        }
+        var dpr = Math.min(window.devicePixelRatio || 1, 3)
+        var s = 1
+        var tx = 0
+        var ty = 0
+        var minS = 1
+        var vw = 0
+        var vh = 0
+        var live = {}
+        var queued = false
 
-<script>
-(function () {
-  // A tiled map viewer, no library: pinch or wheel to zoom, drag to pan, double tap to zoom in. Only the tiles in view
-  // load, at the level the screen's pixels need; level 2 (1,100 px, 9 tiles) stays underneath so nothing flashes blank.
-  var box = document.getElementById("wm"), stage = box.querySelector(".wm-stage");
-  var W = 8800, H = 8820, T = 512, TOP = 5, BASE = 2, MAX = 1;
-  var dims = [[W, H]];
-  for (var k = 0; k < TOP; k++) dims.unshift([Math.ceil(dims[0][0] / 2), Math.ceil(dims[0][1] / 2)]);
-  var dpr = Math.min(window.devicePixelRatio || 1, 3), s = 1, tx = 0, ty = 0, minS = 1, vw = 0, vh = 0, live = {}, queued = false;
+        function clamp() {
+          s = Math.max(minS, Math.min(MAX, s))
+          var w = W * s
+          var h = H * s
+          tx = w <= vw ? (vw - w) / 2 : Math.min(0, Math.max(vw - w, tx))
+          ty = h <= vh ? (vh - h) / 2 : Math.min(0, Math.max(vh - h, ty))
+        }
+        function fit() {
+          vw = stage.clientWidth
+          vh = stage.clientHeight
+          minS = Math.min(vw / W, vh / H)
+          s = minS
+          clamp()
+          draw()
+        }
+        // A tall frame (a phone) opens with the map filling its height, centred, to drag around; Fit shows it all
+        function start() {
+          fit()
+          if (vh > vw * 1.15) {
+            s = Math.min(MAX, vh / H)
+            tx = (vw - W * s) / 2
+            ty = (vh - H * s) / 2
+            clamp()
+            draw()
+          }
+        }
+        function level() {
+          var want = TOP + Math.ceil(Math.log(s * dpr) / Math.LN2 - 0.25)
+          return Math.max(0, Math.min(TOP, want))
+        }
+        function layer(z, keep) {
+          var lw = dims[z][0]
+          var lh = dims[z][1]
+          var rx = (W / lw) * s
+          var ry = (H / lh) * s
+          var x0 = Math.max(0, Math.floor(-tx / rx / T))
+          var x1 = Math.min(
+            Math.ceil(lw / T) - 1,
+            Math.floor((vw - tx) / rx / T),
+          )
+          var y0 = Math.max(0, Math.floor(-ty / ry / T))
+          var y1 = Math.min(
+            Math.ceil(lh / T) - 1,
+            Math.floor((vh - ty) / ry / T),
+          )
+          for (var y = y0; y <= y1; y++) {
+            for (var x = x0; x <= x1; x++) {
+              var key = z + '/' + x + '_' + y
+              var img = live[key]
+              if (!img) {
+                img = document.createElement('img')
+                img.alt = ''
+                img.decoding = 'async'
+                img.draggable = false
+                img.src = '/map/tiles/' + key + '.webp'
+                img.style.zIndex = String(z)
+                live[key] = img
+                stage.appendChild(img)
+              }
+              var w = Math.min(T, lw - x * T)
+              var h = Math.min(T, lh - y * T)
+              // a hair of overlap hides the seams between tiles
+              img.style.left = tx + x * T * rx + 'px'
+              img.style.top = ty + y * T * ry + 'px'
+              img.style.width = w * rx + 0.5 + 'px'
+              img.style.height = h * ry + 0.5 + 'px'
+              keep[key] = true
+            }
+          }
+        }
+        function draw() {
+          queued = false
+          var keep = {}
+          var z = level()
+          layer(Math.min(BASE, z), keep)
+          if (z > BASE) layer(z, keep)
+          for (var key in live) {
+            if (!keep[key]) {
+              stage.removeChild(live[key])
+              delete live[key]
+            }
+          }
+          box.dataset.view = [s.toFixed(5), tx.toFixed(1), ty.toFixed(1)].join(
+            ' ',
+          )
+        }
+        function redraw() {
+          clamp()
+          if (!queued) {
+            queued = true
+            requestAnimationFrame(draw)
+          }
+        }
+        function zoomAt(px, py, f) {
+          var before = s
+          s = Math.max(minS, Math.min(MAX, s * f))
+          tx = px - (px - tx) * (s / before)
+          ty = py - (py - ty) * (s / before)
+          redraw()
+        }
 
-  function clamp() {
-    s = Math.max(minS, Math.min(MAX, s));
-    var w = W * s, h = H * s;
-    tx = w <= vw ? (vw - w) / 2 : Math.min(0, Math.max(vw - w, tx));
-    ty = h <= vh ? (vh - h) / 2 : Math.min(0, Math.max(vh - h, ty));
-  }
-  function fit() { vw = box.clientWidth; vh = box.clientHeight; minS = Math.min(vw / W, vh / H); s = minS; clamp(); draw(); }
-  function level() { return Math.max(0, Math.min(TOP, TOP + Math.ceil(Math.log(s * dpr) / Math.LN2 - 0.25))); }
-  function layer(z, keep) {
-    var lw = dims[z][0], lh = dims[z][1], rx = W / lw * s, ry = H / lh * s;
-    var x0 = Math.max(0, Math.floor(-tx / rx / T)), x1 = Math.min(Math.ceil(lw / T) - 1, Math.floor((vw - tx) / rx / T));
-    var y0 = Math.max(0, Math.floor(-ty / ry / T)), y1 = Math.min(Math.ceil(lh / T) - 1, Math.floor((vh - ty) / ry / T));
-    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
-      var key = z + "/" + x + "_" + y, img = live[key];
-      if (!img) {
-        img = document.createElement("img"); img.alt = ""; img.decoding = "async"; img.draggable = false;
-        img.src = "/map/tiles/" + key + ".webp"; img.style.zIndex = String(z); live[key] = img; stage.appendChild(img);
-      }
-      var w = Math.min(T, lw - x * T), h = Math.min(T, lh - y * T);
-      // a hair of overlap hides the seams between tiles
-      img.style.left = (tx + x * T * rx) + "px"; img.style.top = (ty + y * T * ry) + "px";
-      img.style.width = (w * rx + 0.5) + "px"; img.style.height = (h * ry + 0.5) + "px";
-      keep[key] = true;
-    }
-  }
-  function draw() {
-    queued = false;
-    var keep = {}, z = level();
-    layer(Math.min(BASE, z), keep);
-    if (z > BASE) layer(z, keep);
-    for (var key in live) if (!keep[key]) { stage.removeChild(live[key]); delete live[key]; }
-  }
-  function redraw() { clamp(); if (!queued) { queued = true; requestAnimationFrame(draw); } }
-  function zoomAt(px, py, f) {
-    var before = s; s = Math.max(minS, Math.min(MAX, s * f));
-    tx = px - (px - tx) * (s / before); ty = py - (py - ty) * (s / before); redraw();
-  }
-
-  var pts = {}, n = 0, prev = null, tap = 0, moved = false;
-  function local(e) { var r = box.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-  function gesture() {
-    var ids = Object.keys(pts), a = pts[ids[0]], b = pts[ids[1]] || a;
-    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
-  }
-  box.addEventListener("pointerdown", function (e) {
-    if (e.target.closest("button")) return;
-    box.setPointerCapture(e.pointerId); pts[e.pointerId] = local(e); n += 1; prev = gesture(); moved = false;
-  });
-  box.addEventListener("pointermove", function (e) {
-    if (!pts[e.pointerId]) return;
-    pts[e.pointerId] = local(e);
-    var g = gesture();
-    if (Math.abs(g.x - prev.x) + Math.abs(g.y - prev.y) > 3) moved = true;
-    tx += g.x - prev.x; ty += g.y - prev.y;
-    if (n > 1 && prev.d > 0) zoomAt(g.x, g.y, g.d / prev.d); else redraw();
-    prev = g;
-  });
-  function up(e) {
-    if (!pts[e.pointerId]) return;
-    var p = pts[e.pointerId]; delete pts[e.pointerId]; n -= 1; prev = n > 0 ? gesture() : null;
-    if (n === 0 && !moved) { var now = Date.now(); if (now - tap < 320) { zoomAt(p.x, p.y, 2); tap = 0; } else tap = now; }
-  }
-  box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
-  box.addEventListener("wheel", function (e) { e.preventDefault(); var p = local(e); zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0022)); }, { passive: false });
-  box.querySelectorAll("button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var z = b.getAttribute("data-zoom");
-      if (z === "fit") fit(); else zoomAt(vw / 2, vh / 2, z === "in" ? 2 : 0.5);
-    });
-  });
-  box.addEventListener("keydown", function (e) {
-    var step = 80;
-    if (e.key === "+" || e.key === "=") zoomAt(vw / 2, vh / 2, 1.5);
-    else if (e.key === "-") zoomAt(vw / 2, vh / 2, 1 / 1.5);
-    else if (e.key === "ArrowLeft") { tx += step; redraw(); } else if (e.key === "ArrowRight") { tx -= step; redraw(); }
-    else if (e.key === "ArrowUp") { ty += step; redraw(); } else if (e.key === "ArrowDown") { ty -= step; redraw(); }
-    else return;
-    e.preventDefault();
-  });
-  var resizing = 0;
-  window.addEventListener("resize", function () { clearTimeout(resizing); resizing = setTimeout(fit, 150); });
-  box.classList.add("on");
-  fit();
-})();
-</script>
-</body>
+        var pts = {}
+        var n = 0
+        var prev = null
+        var tap = 0
+        var moved = false
+        function local(e) {
+          var r = stage.getBoundingClientRect()
+          return { x: e.clientX - r.left, y: e.clientY - r.top }
+        }
+        function gesture() {
+          var ids = Object.keys(pts)
+          var a = pts[ids[0]]
+          var b = pts[ids[1]] || a
+          return {
+            x: (a.x + b.x) / 2,
+            y: (a.y + b.y) / 2,
+            d: Math.hypot(a.x - b.x, a.y - b.y),
+          }
+        }
+        box.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('button')) return
+          box.setPointerCapture(e.pointerId)
+          pts[e.pointerId] = local(e)
+          n += 1
+          prev = gesture()
+          moved = false
+        })
+        box.addEventListener('pointermove', function (e) {
+          if (!pts[e.pointerId]) return
+          pts[e.pointerId] = local(e)
+          var g = gesture()
+          if (Math.abs(g.x - prev.x) + Math.abs(g.y - prev.y) > 3) moved = true
+          tx += g.x - prev.x
+          ty += g.y - prev.y
+          if (n > 1 && prev.d > 0) zoomAt(g.x, g.y, g.d / prev.d)
+          else redraw()
+          prev = g
+        })
+        function up(e) {
+          if (!pts[e.pointerId]) return
+          var p = pts[e.pointerId]
+          delete pts[e.pointerId]
+          n -= 1
+          prev = n > 0 ? gesture() : null
+          if (n === 0 && !moved) {
+            var now = Date.now()
+            if (now - tap < 320) {
+              zoomAt(p.x, p.y, 2)
+              tap = 0
+            } else tap = now
+          }
+        }
+        box.addEventListener('pointerup', up)
+        box.addEventListener('pointercancel', up)
+        box.addEventListener(
+          'wheel',
+          function (e) {
+            e.preventDefault()
+            var p = local(e)
+            zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0022))
+          },
+          { passive: false },
+        )
+        box.querySelectorAll('button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var z = b.getAttribute('data-zoom')
+            if (z === 'fit') fit()
+            else zoomAt(vw / 2, vh / 2, z === 'in' ? 2 : 0.5)
+          })
+        })
+        box.addEventListener('keydown', function (e) {
+          var step = 80
+          if (e.key === '+' || e.key === '=') zoomAt(vw / 2, vh / 2, 1.5)
+          else if (e.key === '-') zoomAt(vw / 2, vh / 2, 1 / 1.5)
+          else if (e.key === 'ArrowLeft') {
+            tx += step
+            redraw()
+          } else if (e.key === 'ArrowRight') {
+            tx -= step
+            redraw()
+          } else if (e.key === 'ArrowUp') {
+            ty += step
+            redraw()
+          } else if (e.key === 'ArrowDown') {
+            ty -= step
+            redraw()
+          } else return
+          e.preventDefault()
+        })
+        // A phone's address bar coming and going fires resize too: refit only when the frame's size changed
+        var resizing = 0
+        window.addEventListener('resize', function () {
+          clearTimeout(resizing)
+          resizing = setTimeout(function () {
+            if (stage.clientWidth !== vw || stage.clientHeight !== vh) start()
+          }, 150)
+        })
+        box.classList.add('on')
+        start()
+      })()
+    </script>
+  </body>
 </html>
