@@ -149,8 +149,8 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR6 | Play page | done 248e1c5 |
 | SR7 | Build page | e2e as SR5; the three commands match `COPY.md`'s |
 | SR8 | The MMO page, with the questions | done 67bfcc0 |
-| SR9 | Map page: the zoom tiles in the new frame | e2e: zoom and drag still work |
-| SR10 | 404, favicon, five share images in the new look | `art/og/make-og.mjs` output matches the new look |
+| SR9 | Map page: the zoom tiles in the new frame | done ba974e0 |
+| SR10 | 404, favicon, five share images in the new look | done 583c638 |
 | SR15 | Audit (Jake, 2026-11-30: "review & audit historical intent from sessions related to the website in meta & the website repo"): his own words about the site from the meta sessions of 5 to 30 November, the three archived site plans and his decisions, checked against this plan | done: the findings are under "Audit", the plan carries the fixes and the two build lanes have them |
 | SR16 | The real first prompts | done d8c373b: `src/site-next/prompts.json`, its record in `support/site-redo-prompts.md` |
 | SR18 | Frame the real sentences | done 150b74f (home; Play frames its own in SR6) |
@@ -302,6 +302,23 @@ are present. SR12 repeats it against wildshard.io.
 - D24, a default (SR8): the journey's dates reach the copy as facts
   from `journey.json` (`tools/mmo.ts`, through `tools/blocks.ts`), and
   `journey-copy.md` is gone; its words are in `copy/mmo.md`.
+- D25, a default (SR9): the map's tiles stay in `src/site/public/map/`;
+  `src/site-next/public/map` is a symlink to them, which Vite's copy
+  follows into `dist/`. The cut-over moves the folder there in place
+  of the link.
+- D26, a default (SR9): the map page drops the live legend and the
+  most-played list (they send nobody to play or build); the intro
+  sits under the map beside Play and Build. On a phone the map opens
+  filling its frame's height, and the zoom buttons sit bottom right.
+- D27, a default (SR10): a page's share card is `og-<page>.jpg`
+  (`og-home.jpg` for home) in `public/`; the build adds its tags when
+  the file exists (`tools/share.ts`). `art/og/make-og-next.mjs` draws
+  the five from each page's headline copy entry and a named picture;
+  the map's card is the concept map, labelled as one.
+- D28, a default (SR10): the favicon is the shard in three facets so it
+  reads at 16 px; the 180 px Home Screen icon keeps all five.
+- D29, a default (SR10): the 404 sits on Signal Dunes and is its own
+  closing band, so it carries no second one.
 
 ## Audit
 
