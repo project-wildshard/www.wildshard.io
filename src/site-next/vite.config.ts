@@ -31,8 +31,8 @@ import {
   readPrompts,
   tidySlots,
 } from './tools/assemble.ts'
+import { fillBlocks, fillZones } from './tools/blocks.ts'
 import { PARTS, findPages, readCopySet } from './tools/sources.ts'
-import { fillZones } from './tools/zones.ts'
 
 import type { SiteFacts } from '../site/tools/facts.ts'
 import type { Plugin } from 'vite'
@@ -100,12 +100,10 @@ function trailerPoster(): string {
   return esc(poster)
 }
 
-/** A page with its parts, zones, pictures, sentences and links in, before its words */
+/** A page with its parts, zones, grid, shardfile, pictures, sentences and links in, before its words */
 function expand(template: string, page: string): string {
-  const withZones = fillZones(
-    tidySlots(fillParts(template, PART_HTML)),
-    FACTS.names,
-  )
+  const parted = tidySlots(fillParts(template, PART_HTML))
+  const withZones = fillBlocks(fillZones(parted, FACTS.names), FACTS)
   const withPictures = fillPrompts(fillPictures(withZones, PICTURES), PROMPTS)
   return markCurrent(
     fillLinks(withPictures).replaceAll('%TRAILER_POSTER%', trailerPoster()),
