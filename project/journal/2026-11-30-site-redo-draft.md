@@ -157,3 +157,6 @@ The new site now builds from `src/site-next/`, which nothing deploys.
   not load on explore, so they keep last week's pictures. Vite linked
   each page's stylesheet before the shared one, which flattened a
   home section; the build now puts the shared one first.
+
+SR14: the review board is published as a claude.ai artifact and opened
+in Jake's Chrome: https://claude.ai/artifact/NekybL4uPMP8mS7dNpRp7Y

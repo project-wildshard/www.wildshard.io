@@ -155,7 +155,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR16 | The real first prompts | done d8c373b: `src/site-next/prompts.json`, its record in `support/site-redo-prompts.md` |
 | SR18 | Frame the real sentences | done 150b74f (home; Play frames its own in SR6) |
 | SR17 | The journey redone | done 0e6ace3 |
-| SR14 | A board of every built page at 1440 and 402 wide, opened for Jake; the cut-over does not wait on it | the board is published and open in his Chrome |
+| SR14 | A board of every built page at 1440 and 402 wide, opened for Jake; the cut-over does not wait on it | done: board https://claude.ai/artifact/NekybL4uPMP8mS7dNpRp7Y |
 | SR11 | Cut over: `site-next` becomes `site`; the old templates, stylesheet, fonts, images and unused copy go; the word gate gains "third-party", "trusted" and "hybrid" (J364) | `pnpm check` green; no file from the old look is left |
 | SR12 | Ship and verify end to end | wildshard.io serves the new pages at 1440 and 402; every footer link answers |
 
