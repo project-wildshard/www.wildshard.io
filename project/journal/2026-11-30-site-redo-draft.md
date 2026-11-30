@@ -108,3 +108,8 @@ The new site now builds from `src/site-next/`, which nothing deploys.
   captures for now, and the closing band is on Mirror Salt.
 - On a phone the bar stays one row: the mark, the page links scrolling
   inside the bar, and both tabs.
+- Jake answered the audit's four questions: builders first, staging
+  and drafts in the footer, the journey redone from the record at the
+  end of The MMO page, and real first prompts from the clean rooms in
+  place of the sentences I wrote. Two research rows follow, SR16 and
+  SR17.

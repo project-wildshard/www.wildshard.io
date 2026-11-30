@@ -30,12 +30,12 @@ down on play + build". So:
 - The hero keeps two equal doors, Play and Build, under "The MMO whose
   world is built by its players." (J535 (1), J536 (1): the words lean
   to builders, the hero is not Build-led).
-- The bait is that you start a zone with a sentence. Wherever a zone
-  is shown, a sentence you could type for one like it is shown with
-  it, not hidden behind a hover. The sentences are examples and are
-  framed as that ("the way you'd ask Claude Code for it"): the site
-  never says a zone began as its sentence. Mirror Salt's pitch is the
-  one true story and is told with `COPY.md`'s checked line.
+- The bait is the prompt. Wherever a zone is shown, the real opening
+  prompt its clean room game was built from is shown with it, word
+  for word, not hidden behind a hover (Jake, 2026-11-30: real first
+  prompts only, "use the cleanrooms they are cool"; SR16). Until SR16
+  lands the design's ten sentences stand in, framed as examples; the
+  site never says a zone began as a sentence nobody typed.
 - The builders' pitch ends on the link (Jake, 2026-11-27: "anyone can
   build zones, anyone can play them with their friends, anyone can
   share the zones, we will host the zones"): upload, get a link to
@@ -71,9 +71,11 @@ the facts and the words. The look and the layout are new; these stay:
   write a three.js one-shot", and that bringing whole one-shot games
   across is next, in development). The upload button reads "Upload
   your zone" (J540 (5)).
-- A picture that stands for a zone is a capture from the MMO, in
-  engine (J520, J535 (4)). Anything from a clean room game carries the
-  words "in development".
+- The clean room games are shown, pictures and prompts (Jake,
+  2026-11-30: "use the cleanrooms they are cool"). A clean room
+  picture says it is the zone's clean room, in development, and links
+  its showcase page (J535 (4)); an unlabelled picture is a capture
+  from the MMO, in engine. No concept art.
 - The eight clean room zones link to their showcase page; Mirror Salt
   and Glowfen have none. The play links keep the slugs the API serves
   (`far-reach`, `sunscar-dunes`).
@@ -147,6 +149,8 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR9 | Map page: the zoom tiles in the new frame | e2e: zoom and drag still work |
 | SR10 | 404, favicon, five share images in the new look | `art/og/make-og.mjs` output matches the new look |
 | SR15 | Audit (Jake, 2026-11-30: "review & audit historical intent from sessions related to the website in meta & the website repo"): his own words about the site from the meta sessions of 5 to 30 November, the three archived site plans and his decisions, checked against this plan | done: the findings are under "Audit", the plan carries the fixes and the two build lanes have them |
+| SR16 | The real first prompts (Jake, 2026-11-30: "2 use the cleanrooms they are cool,"): for each zone, the opening prompt its clean room game was built from, word for word, with where it was found (repo, commit or session, date). One checked file holds them; home and Play read it | a test fails on a zone sentence that is not in the checked file; a zone with no prompt found shows none |
+| SR17 | The journey redone (Jake, 2026-11-30: "redo the journey basedo n all the data in meta, singleplayer archive etc etc etc"): the dated timeline rebuilt from the record (meta, the singleplayer repo and its archive, the org repos' history and tags), each entry with its date and source in `facts.json`'s timeline; it sits at the end of The MMO page | every entry on the page has a source row; `pnpm check` green |
 | SR14 | A board of every built page at 1440 and 402 wide, opened for Jake; the cut-over does not wait on it | the board is published and open in his Chrome |
 | SR11 | Cut over: `site-next` becomes `site`; the old templates, stylesheet, fonts, images and unused copy go; the word gate gains "third-party", "trusted" and "hybrid" (J364) | `pnpm check` green; no file from the old look is left |
 | SR12 | Ship and verify end to end | wildshard.io serves the new pages at 1440 and 402; every footer link answers |
@@ -229,25 +233,21 @@ are present. SR12 repeats it against wildshard.io.
   and build it all."
 - D2 (Jake, 2026-11-30): no design round for the other pages. "Build
   all the pages etc."
-- D3 (changed by the audit, SR15): a picture that stands for a zone is
-  a capture from the MMO, in engine. A clean room frame appears only
-  with the words "in development". It replaces "captures and clean
-  room frames, each labelled".
-- D4, a default: the footer lists every site as version A shows it,
-  staging and drafts included.
-- D5, a default: the dated journey and the cleanroom saga leave home
-  and sit, shorter, at the end of The MMO page.
+- D3 (Jake, 2026-11-30: "use the cleanrooms they are cool"): the site
+  shows the clean room games, each picture labelled as the zone's
+  clean room, in development; unlabelled pictures are MMO captures.
+  It replaces the audit's "MMO captures only".
+- D4 (Jake, 2026-11-30): the footer lists every site, staging and
+  drafts included.
+- D5 (Jake, 2026-11-30): the journey and the cleanroom saga leave home
+  for the end of The MMO page, and the journey is redone from the
+  record (SR17).
 - D6 (Jake, 2026-11-30): the site exists to get people to build zones
   and to play the MMO in multiplayer; see "What the site is for".
-- D7 (default, SR15; Jake can flip it): on home the builders' section
-  sits above the players'. The hero's two doors stay equal. His record
-  pulls both ways: "The main page is for players & builders 50/50"
-  (2026-11-30, 15:51) and J536 (1) against "the whole point of this
-  marketing website is to bait and encourage people to build cool
-  zones" (2026-11-30, 17:16). Swapping the two sections back is one
-  edit.
-- D8 (default, SR15): the zone sentences are examples of what to type,
-  never a claim about how a zone was made.
+- D7 (Jake, 2026-11-30): on home the builders' section sits above the
+  players'. The hero's two doors stay equal.
+- D8 (Jake, 2026-11-30): zone sentences are real first prompts only
+  (SR16). It replaces the audit's "examples of what to type".
 
 ## Audit
 
@@ -272,7 +272,7 @@ his numbered decisions and this repo's asks. What it changed here:
   builders' pitch. Fixed under "What the site is for".
 - The controls, the Home Screen how-to and the budgets had no place.
   Fixed: Play and Build.
-- Open, for Jake: D7, builders above players on home.
+- Asked of Jake the same hour: D3, D4, D5, D7 and D8 are his picks.
 
 Kept as it was: the five pages, the full footer and the socials in the
 bar, the retired words, open uploads and the npx commands, 32 players
