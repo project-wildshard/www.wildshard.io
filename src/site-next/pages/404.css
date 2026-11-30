@@ -1,0 +1,42 @@
+/* The 404's own styles (meta site-redo SR10), beside the shared style.css: one picture filling the screen under the
+   bar, the line and both doors on it, the closing band's look at full height. */
+
+.lost {
+  position: relative;
+  overflow: hidden;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lost .art {
+  object-position: center 40%;
+}
+.lost .veil {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--night-rgb), 0.55) 0%,
+    rgba(var(--night-rgb), 0.18) 30%,
+    rgba(var(--night-rgb), 0.35) 62%,
+    rgba(var(--night-rgb), 0.85) 100%
+  );
+}
+.lost .lock {
+  width: 100%;
+  padding-top: calc(var(--bar-h) + 60px);
+  padding-bottom: 90px;
+}
+.lost h1 {
+  margin: 0;
+  font-size: clamp(44px, 5.6vw, 82px);
+  line-height: 1.05;
+  color: var(--cream);
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.75);
+}
+.lost p {
+  max-width: 30em;
+  margin-top: 20px;
+  font-size: 21px;
+  color: var(--cream);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+}
