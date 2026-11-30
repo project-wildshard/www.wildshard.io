@@ -2,7 +2,7 @@
 // square tile (512 × 512), shot in the MMO engine from the fixed camera in cameras.json, and shots.json listing them.
 //
 //   pnpm site:shots                          every zone in cameras.json not marked `blocked`, into
-//                                            src/site-next/public/media/shots/
+//                                            src/site/public/media/shots/
 //   pnpm site:shots --only glowfen,mossgate  just those zones (shots.json keeps the others)
 //   pnpm site:shots --scout glowfen          no pictures: prints the spawn, shoots a top view and four looks round it
 //   pnpm site:shots --cameras <file>         candidate cameras (keys `<slug>#<tag>`) into tmp/site-redo-media/raw/

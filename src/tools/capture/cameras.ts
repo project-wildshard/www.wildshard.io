@@ -105,7 +105,7 @@ type Manifest = InferOutput<typeof ManifestSchema>
 
 const CAMERAS_FILE = fileURLToPath(new URL('cameras.json', import.meta.url))
 const SHOTS_DIR = fileURLToPath(
-  new URL('../../site-next/public/media/shots/', import.meta.url),
+  new URL('../../site/public/media/shots/', import.meta.url),
 )
 const SHOTS_FILE = `${SHOTS_DIR}shots.json`
 const INDENT = 2
