@@ -110,11 +110,12 @@ test('the built footer carries every link in the plan Seams', (): void => {
 test('every built page has the bar, the closing band and the footer', (): void => {
   for (const page of PAGES) {
     const html = built(page)
-    for (const part of [
-      '<header class="bar">',
-      'class="sec close"',
-      '<footer',
-    ]) {
+    // The 404 is one picture with both doors on it (SR10): it is its own closing band
+    const parts =
+      page === '404.html'
+        ? ['<header class="bar">', 'href="/build/"', '<footer']
+        : ['<header class="bar">', 'class="sec close"', '<footer']
+    for (const part of parts) {
       assert.ok(html.includes(part), `${page} has no ${part}`)
     }
   }
