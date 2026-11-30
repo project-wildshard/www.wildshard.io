@@ -143,7 +143,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR1 | Jake picks a direction | done: superseded by SR13 |
 | SR13 | The look | done: Jake picked version A (2026-11-30: "A is best, approved go and build it all") |
 | SR2 | Design the four other pages on the canvas | dropped (Jake, 2026-11-30: "Build all the pages etc"): they are built straight in A's look, to "Page layouts" below |
-| SR3 | New media: one command shoots a 16:9 still at 2560 wide and a square tile per zone from fixed cameras, and a short loop for four zones | ten stills, ten tiles and four loops, each named by zone, made by one command; a test fails on a missing zone |
+| SR3 | New media: one command shoots a 16:9 still at 2560 wide and a square tile per zone from fixed cameras, and a short loop for four zones | ten stills, ten tiles and four loops, each named by zone, made by one command; a test fails on a missing zone. Now: 6 of 10 zones in engine (b3d9a78 tool, 78051f0 pictures, `pnpm site:shots`), plus nine clean room stills (`pnpm site:shots:cleanroom`, D3). Mirror Salt, Glowfen, Mossgate and Pine Hollow are blocked on explore's load stall (meta QA 11-30 row 5): reshoot each with `--only <slug>` and drop its `blocked` mark. No loops yet |
 | SR4 | `src/site-next/`: the base | done 07b1526 |
 | SR5 | Home in `site-next` | done 7adc7aa |
 | SR6 | Play page | done 248e1c5 |
