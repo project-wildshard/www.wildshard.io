@@ -142,7 +142,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR2 | Design the four other pages on the canvas | dropped (Jake, 2026-11-30: "Build all the pages etc"): they are built straight in A's look, to "Page layouts" below |
 | SR3 | New media: one command shoots a 16:9 still at 2560 wide and a square tile per zone from fixed cameras, and a short loop for four zones | ten stills, ten tiles and four loops, each named by zone, made by one command; a test fails on a missing zone |
 | SR4 | `src/site-next/`: the base | done 07b1526 |
-| SR5 | Home in `site-next`, as version A, with the trailer in the players' frame | e2e at 1440 and 402: no sideways scroll; Play and Build links above 900 px; picking a zone swaps the picture and the sentence |
+| SR5 | Home in `site-next` | done 7adc7aa |
 | SR6 | Play page | e2e as SR5; every zone links to play and source, and the eight with a showcase page link to it (Mirror Salt and Glowfen have none) |
 | SR7 | Build page | e2e as SR5; the three commands match `COPY.md`'s |
 | SR8 | The MMO page, with the questions | e2e as SR5; the grid is drawn from `facts.json` |
@@ -261,6 +261,23 @@ are present. SR12 repeats it against wildshard.io.
 - D13, a default (SR4): the closing band sits on Mirror Salt, an MMO
   capture, and Driftwood Isle and Sky Reach use the MMO captures from
   `src/site/public/media/` until SR3's stills land.
+  D3 later brought back the two clean room pictures, captioned; the
+  band stays on Mirror Salt.
+- D14, a default (SR5): each page has its own files, so four page lanes
+  share one checkout: `copy/<page>.md`, `pages/<page>.css`,
+  `pictures/<page>.json` and its template, found on disk; the shared
+  ones are listed in `src/site-next/README.md`. Copy headings are one
+  set across the files, and a heading in two files stops the build.
+- D15, a default (SR5): a clean room picture carries `cleanroom: true`
+  and its showcase slug in the pictures file, and the build adds the
+  caption "Clean room game · in development", linked to that page.
+- D16, a default (SR5): on home the Mossgate card links to `/build/`,
+  since it is the template, and the other nine to their zone in play.
+- D17, a default (SR5): the builders' second button is "Upload your
+  zone", to `/build/#upload`; the shardfile format link is in the
+  footer.
+- D18, a default (SR5): Alpha 1 · October sits under the alpha 2
+  trailer in a smaller frame, on a dark panel so it reads on the beach.
 
 ## Audit
 
