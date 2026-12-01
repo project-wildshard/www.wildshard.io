@@ -2,10 +2,9 @@
 
 > Written by: Claude
 
-> **State:** building, 2026-11-30: Jake picked version A and approved the whole
-> build ("A is best, approved go and build it all", "Build all the pages
-> etc"). Ask: A3. SR4 and SR5 (the base and home) and SR3 (media) build
-> now; the four pages follow SR4; then the cut-over.
+> **State:** live, 2026-11-30: version A is on wildshard.io since the cut-over
+> (build c2c869a). SR3 is the only open row: four zones wait on explore loading
+> them before they can be reshot.
 
 ## Why
 
@@ -157,7 +156,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR17 | The journey redone | done 0e6ace3 |
 | SR14 | A board of every built page at 1440 and 402 wide, opened for Jake; the cut-over does not wait on it | done: board https://claude.ai/artifact/NekybL4uPMP8mS7dNpRp7Y |
 | SR11 | Cut over: `site-next` becomes `site` | done ca49964 |
-| SR12 | Ship and verify end to end | wildshard.io serves the new pages at 1440 and 402; every footer link answers |
+| SR12 | Ship and verify end to end | done c2c869a: wildshard.io at 1440 and 402, footer links answered |
 
 Lanes: one for SR4 and SR5; one for SR3; then one a page for SR6 to SR9
 (SR10 goes to whichever page lane ends first); SR14, SR11 and SR12 last.

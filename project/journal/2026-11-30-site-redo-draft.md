@@ -168,3 +168,9 @@ in Jake's Chrome: https://claude.ai/artifact/NekybL4uPMP8mS7dNpRp7Y
   with the pages that drew them. The build writes `/version.json`
   again, which the deploy reads back. The word gate also refuses
   "third-party", "trusted" and "hybrid" (J364).
+- Version A is live on wildshard.io (build c2c869a, deployed by the
+  site-deploy workflow). Six pages pass at 1440 and 402 wide: no
+  sideways scroll, every picture loaded, both trailers play, every
+  footer link answers (npm refuses curl with a 403). The ship check
+  first read red because it expected the line as the h1; the h1 is
+  the name, as in the approved design, with the line under it.
