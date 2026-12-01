@@ -2,10 +2,10 @@
 
 > Written by: Claude
 
-> **State:** live 2026-11-30, build c2c869a. SR19 is waiting on Jake: three
-> calls from the board. Two more rows are open. SR3: four zones wait on explore
-> loading them before they can be reshot. SR20 is a small tidy nobody has
-> started.
+> **State:** in progress: version A is live on wildshard.io since 2026-11-30,
+> build c2c869a, and three rows are open. SR19 is waiting on Jake: three calls
+> from the board. SR3: four zones wait on explore loading them before they can
+> be reshot. SR20 is a small tidy nobody has started.
 
 ## Why
 
