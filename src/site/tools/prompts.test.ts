@@ -173,6 +173,22 @@ test('an excerpt is its original word for word, cut only at sentence ends', (): 
   }
 })
 
+// SR19 (Jake, 2026-12-01: "Show them"): a clean room line runs through the sentence that names the games and films the
+// zone was built to feel like ("Think Dune and Dune: Part Two, …"), never stopping before it
+const THINK = /Think [^.]*\./u
+
+test("a clean room line shows its brief's Think sentence", (): void => {
+  for (const [slug, entry] of ENTRIES) {
+    const think = THINK.exec(entry.original)?.[0]
+    if (entry.kind === 'cleanroom-description' && think !== undefined) {
+      assert.ok(
+        entry.prompt.includes(think),
+        `${slug}: the shown line leaves out "${think}"`,
+      )
+    }
+  }
+})
+
 test('nothing in the file names a home folder, a user name or an email', (): void => {
   assert.doesNotMatch(JSON.stringify(FILE), PRIVATE)
 })
