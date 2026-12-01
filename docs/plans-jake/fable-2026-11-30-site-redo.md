@@ -88,7 +88,7 @@ the facts and the words. The look and the layout are new; these stay:
   of its own.
 - Both trailers through `media.json`; the map with its original names,
   its zoom buttons clear of the title and its wheel hint; the Discord
-  invite `discord.gg/dTqw9mdBVX`.
+  invite `discord.gg/NUxGxDeEza`.
 
 ## Context a fresh executor needs
 
@@ -160,6 +160,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR12 | Ship and verify end to end | done c2c869a: wildshard.io at 1440 and 402, footer links answered |
 | SR19 | Three calls from the board (https://claude.ai/artifact/NekybL4uPMP8mS7dNpRp7Y, "Yours to call"), waiting on Jake: (1) the opening line above the zone wall names PS5 on a public page: keep or drop the name; (2) the zone briefs' "Think Dune, Zelda…" sentences are left off the site: keep them off or show them; (3) the phone bar shows Play, Build and The MMO, with Map a swipe away: leave it or make room | each call has Jake's word in this row, and whatever he changes is in `src/site/` with its e2e check green at 1440 and 402. Nothing is built on a default here (a look call is his) |
 | SR20 | Tidy what the cut-over left: `facts.json` still holds a `timeline` block and `tools/facts.ts` a `timelineText()` that no page reads (the journey's dates come from `journey.json` through `tools/mmo.ts`); the clean room caption's `.note` rule is written twice, in `pages/home.css` and `pages/play.css` | the `timeline` block, `timelineText()` and their tests are gone, with `{=weeksWord}` and every `{=date…}` still filled from `journey.json`; the shared part of `.note` is once in `style.css`; `pnpm test` and the site e2e pass and the built pages are byte-identical apart from the stylesheet |
+| SR21 | Swap the dead Discord invite (Jake, 2026-12-01: "The discord link on the website is dead, swap it for the working one", "https://discord.gg/NUxGxDeEza") | every page links `discord.gg/NUxGxDeEza`, the old `NUxGxDeEza` is gone from `src/site/`, and `pnpm test` passes |
 
 Lanes: one for SR4 and SR5; one for SR3; then one a page for SR6 to SR9
 (SR10 goes to whichever page lane ends first); SR14, SR11 and SR12 last.

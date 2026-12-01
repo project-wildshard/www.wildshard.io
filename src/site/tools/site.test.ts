@@ -57,7 +57,7 @@ const SEAMS: readonly string[] = [
   '/#trailer',
   'https://staging.wildshard.io/',
   'https://drafts.wildshard.io/',
-  'https://discord.gg/dTqw9mdBVX',
+  'https://discord.gg/NUxGxDeEza',
   'https://x.com/Raynos',
   'https://github.com/project-wildshard',
   'mailto:project.wildshard@gmail.com',
