@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test'
 
 // Meta site-redo SR5: the new home page, at 1440 and 402 wide (the site projects in ../playwright.config.ts).
 // No sideways scroll; a Play link and a Build link within the first 900 px; a zone thumbnail swaps the hero's picture
-// and sentence, and with script off the page still shows a zone and its sentence.
+// and sentence, and with script off the page still shows a zone and its sentence. SR19 (Jake, 2026-12-01: "Make room"):
+// the bar shows all four page links, Play, Build, The MMO and Map, with no swipe at either width.
 
 const FOLD = 900
 const PLAY = 'https://play.wildshard.io/'
@@ -23,6 +24,27 @@ function linkAboveFold([prefix, fold]: readonly [string, number]): boolean {
     }
   }
   return false
+}
+
+/** In the page: the text of each bar page link not wholly inside the bar's page list and the window */
+function hiddenBarLinks(): string[] {
+  const list = document.querySelector('.bar .pages')
+  if (list === null) {
+    return ['no .bar .pages']
+  }
+  const room = list.getBoundingClientRect()
+  const hidden: string[] = []
+  for (const link of list.querySelectorAll('a')) {
+    const box = link.getBoundingClientRect()
+    if (
+      box.left < room.left ||
+      box.right > room.right + 0.5 ||
+      box.right > window.innerWidth
+    ) {
+      hidden.push(link.textContent.trim())
+    }
+  }
+  return hidden
 }
 
 test('home has no sideways scroll', async ({ page }): Promise<void> => {
@@ -98,4 +120,15 @@ test.describe('with script off', (): void => {
     )
     expect(await page.evaluate(overflow)).toBeLessThanOrEqual(0)
   })
+})
+
+test('the bar shows all four page links with no swipe', async ({
+  page,
+}): Promise<void> => {
+  await page.goto('/')
+  await page.evaluate(async (): Promise<void> => {
+    await document.fonts.ready
+  })
+  await expect(page.locator('.bar .pages a')).toHaveCount(4)
+  expect(await page.evaluate(hiddenBarLinks)).toEqual([])
 })

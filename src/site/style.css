@@ -555,8 +555,9 @@ code,
   }
 }
 
-/* A phone: the bar stays one short row. The shard mark stands in for the name, the page links scroll sideways inside
-   the bar, and both tabs stay at the right edge (Jake, 2026-11-28: a bar that pushes the hero down is slop). */
+/* A phone: the bar stays one short row. The shard mark stands in for the name, all four page links fit beside both
+   tabs at 402 wide (Jake, 2026-12-01, SR19: "Make room"), and both tabs stay at the right edge (Jake, 2026-11-28: a
+   bar that pushes the hero down is slop). Below 400 wide the links scroll sideways inside the bar. */
 @media (max-width: 720px) {
   :root {
     --bar-h: 54px;
@@ -565,7 +566,7 @@ code,
     font-size: 18px;
   }
   .brand {
-    padding: 0 10px 0 14px;
+    padding: 0 6px 0 12px;
   }
   .bar .brand span {
     position: absolute;
@@ -580,22 +581,20 @@ code,
     gap: 0;
     overflow-x: auto;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
-    mask-image: linear-gradient(90deg, #000 85%, transparent);
   }
   .bar .pages::-webkit-scrollbar {
     display: none;
   }
   .bar .pages a {
-    padding: 8px 8px;
-    font-size: 16px;
-  }
-  .tab {
-    padding: 0 12px;
+    padding: 8px 5px;
     font-size: 15px;
   }
+  .tab {
+    padding: 0 9px;
+    font-size: 14px;
+  }
   .tab.gold {
-    padding: 0 14px;
+    padding: 0 11px;
   }
   .btn {
     min-width: 0;
@@ -618,6 +617,13 @@ code,
   .foot nav,
   .foot nav.sites {
     flex-basis: 140px;
+  }
+}
+
+@media (max-width: 399px) {
+  .bar .pages {
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
   }
 }
 
