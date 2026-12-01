@@ -58,7 +58,7 @@ test('a vite, node or deploy-script edit is a site change', () => {
 })
 
 test('site files are src/site/ minus tests and the README', () => {
-  assert.ok(isSiteFile('src/site/COPY.md'))
+  assert.ok(isSiteFile('src/site/copy/home.md'))
   assert.ok(isSiteFile('src/site/public/media/a.webp'))
   assert.ok(isSiteFile('src/site/tools/copy.ts'))
   assert.ok(!isSiteFile('src/site/tools/copy.test.ts'))
@@ -91,7 +91,7 @@ function commit(files: Record<string, string>): string {
 git('init', '-q')
 const base = commit({
   'package.json': json(PKG),
-  'src/site/COPY.md': '# copy\n',
+  'src/site/copy/home.md': '# copy\n',
 })
 
 test('a push decides over all its commits', () => {
@@ -103,7 +103,7 @@ test('a push decides over all its commits', () => {
     'package.json': json({ ...PKG, scripts: { ...PKG.scripts, lint: 'y' } }),
   })
   assert.equal(decide(work, base, kit).deploy, false)
-  const copy = commit({ 'src/site/COPY.md': '# copy 2\n' })
+  const copy = commit({ 'src/site/copy/home.md': '# copy 2\n' })
   assert.equal(decide(work, kit, copy).deploy, true)
   assert.equal(decide(work, base, copy).deploy, true)
   const vite = commit({
@@ -117,8 +117,8 @@ test('a push decides over all its commits', () => {
 
 test('a file moved out of src/site/ is a site change', () => {
   const head = git('rev-parse', 'HEAD')
-  renameSync(join(work, 'src/site/COPY.md'), join(work, 'COPY.md'))
-  git('add', '--', 'src/site/COPY.md', 'COPY.md')
+  renameSync(join(work, 'src/site/copy/home.md'), join(work, 'COPY.md'))
+  git('add', '--', 'src/site/copy/home.md', 'COPY.md')
   const id = ['-c', 'user.name=t', '-c', 'user.email=t@t']
   const quiet = ['-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null']
   git(...id, ...quiet, 'commit', '-qm', 'move')

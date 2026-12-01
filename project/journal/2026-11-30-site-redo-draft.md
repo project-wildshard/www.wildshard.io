@@ -174,3 +174,8 @@ in Jake's Chrome: https://claude.ai/artifact/NekybL4uPMP8mS7dNpRp7Y
   footer link answers (npm refuses curl with a 403). The ship check
   first read red because it expected the line as the h1; the h1 is
   the name, as in the approved design, with the line under it.
+- Exit sweep: two rows hold what was left. SR19 is Jake's three
+  calls from the board (the PS5 name, the "Think Dune, Zelda…"
+  sentences, Map in the phone bar). SR20 is the tidy: the unused
+  timeline block in facts.json and the caption rule written twice.
+  The deploy gate's test now names a copy file that exists.

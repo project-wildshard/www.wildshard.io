@@ -3,8 +3,9 @@
 > Written by: Claude
 
 > **State:** live, 2026-11-30: version A is on wildshard.io since the cut-over
-> (build c2c869a). SR3 is the only open row: four zones wait on explore loading
-> them before they can be reshot.
+> (build c2c869a). Three rows are open. SR3: four zones wait on explore loading
+> them before they can be reshot. SR19 is waiting on Jake: three calls from the
+> board. SR20 is a small tidy nobody has started.
 
 ## Why
 
@@ -157,6 +158,8 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR14 | A board of every built page at 1440 and 402 wide, opened for Jake; the cut-over does not wait on it | done: board https://claude.ai/artifact/NekybL4uPMP8mS7dNpRp7Y |
 | SR11 | Cut over: `site-next` becomes `site` | done ca49964 |
 | SR12 | Ship and verify end to end | done c2c869a: wildshard.io at 1440 and 402, footer links answered |
+| SR19 | Three calls from the board (https://claude.ai/artifact/NekybL4uPMP8mS7dNpRp7Y, "Yours to call"), waiting on Jake: (1) the opening line above the zone wall names PS5 on a public page: keep or drop the name; (2) the zone briefs' "Think Dune, Zelda…" sentences are left off the site: keep them off or show them; (3) the phone bar shows Play, Build and The MMO, with Map a swipe away: leave it or make room | each call has Jake's word in this row, and whatever he changes is in `src/site/` with its e2e check green at 1440 and 402. Nothing is built on a default here (a look call is his) |
+| SR20 | Tidy what the cut-over left: `facts.json` still holds a `timeline` block and `tools/facts.ts` a `timelineText()` that no page reads (the journey's dates come from `journey.json` through `tools/mmo.ts`); the clean room caption's `.note` rule is written twice, in `pages/home.css` and `pages/play.css` | the `timeline` block, `timelineText()` and their tests are gone, with `{=weeksWord}` and every `{=date…}` still filled from `journey.json`; the shared part of `.note` is once in `style.css`; `pnpm test` and the site e2e pass and the built pages are byte-identical apart from the stylesheet |
 
 Lanes: one for SR4 and SR5; one for SR3; then one a page for SR6 to SR9
 (SR10 goes to whichever page lane ends first); SR14, SR11 and SR12 last.
