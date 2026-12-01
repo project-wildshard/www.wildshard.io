@@ -3,8 +3,7 @@
 > Written by: Claude
 
 > **State:** in progress: version A is live on wildshard.io since 2026-11-30,
-> build c2c869a, and three rows are open. SR19 is building Jake's three calls
-> from the board (2026-12-01). SR3: four zones wait on explore loading them before they can
+> build c2c869a, and two rows are open. SR3: four zones wait on explore loading them before they can
 > be reshot. SR20 is a small tidy nobody has started.
 
 ## Why
@@ -158,7 +157,7 @@ Surveyed 2026-11-30 at `fd2127c`.
 | SR14 | A board of every built page at 1440 and 402 wide, opened for Jake; the cut-over does not wait on it | done: board https://claude.ai/artifact/NekybL4uPMP8mS7dNpRp7Y |
 | SR11 | Cut over: `site-next` becomes `site` | done ca49964 |
 | SR12 | Ship and verify end to end | done c2c869a: wildshard.io at 1440 and 402, footer links answered |
-| SR19 | Three calls from the board (https://claude.ai/artifact/NekybL4uPMP8mS7dNpRp7Y, "Yours to call"). Jake, 2026-12-01: (1) PS5 in the opening line: "Keep PS5", no change; (2) the zone briefs' "Think Dune, Zelda…" sentences: "Show them"; (3) the phone bar: "Make room", so Play, Build, The MMO and Map all show at 402 wide with no swipe | each zone's comparison sentence shows on the site, all four bar tabs fit at 402 wide, and `pnpm test` and the site e2e are green at 1440 and 402 |
+| SR19 | Three calls from the board, Jake 2026-12-01: "Keep PS5", "Show them" (the Think sentences), "Make room" (the phone bar) | done cc93038 (bar), f9d1c13 (Think sentences): PS5 unchanged, every clean room line runs through its Think sentence, all four bar links fit at 402; 108 site e2e green at 1440 and 402 |
 | SR20 | Tidy what the cut-over left: `facts.json` still holds a `timeline` block and `tools/facts.ts` a `timelineText()` that no page reads (the journey's dates come from `journey.json` through `tools/mmo.ts`); the clean room caption's `.note` rule is written twice, in `pages/home.css` and `pages/play.css` | the `timeline` block, `timelineText()` and their tests are gone, with `{=weeksWord}` and every `{=date…}` still filled from `journey.json`; the shared part of `.note` is once in `style.css`; `pnpm test` and the site e2e pass and the built pages are byte-identical apart from the stylesheet |
 | SR21 | Swap the dead Discord invite | done 7a9b60e: live on all six pages, invite answers 200 |
 
