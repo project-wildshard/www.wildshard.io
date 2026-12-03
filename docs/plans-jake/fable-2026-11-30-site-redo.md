@@ -137,29 +137,29 @@ Surveyed 2026-11-30 at `fd2127c`.
 
 ## Rows
 
-| Row | Work | Done when |
-|---|---|---|
-| SR1 | Jake picks a direction | done: superseded by SR13 |
-| SR13 | The look | done: Jake picked version A (2026-11-30: "A is best, approved go and build it all") |
-| SR2 | Design the four other pages on the canvas | dropped (Jake, 2026-11-30: "Build all the pages etc"): they are built straight in A's look, to "Page layouts" below |
-| SR3 | New media: one command shoots a 16:9 still at 2560 wide and a square tile per zone from fixed cameras, and a short loop for four zones | ten stills, ten tiles and four loops, each named by zone, made by one command; a test fails on a missing zone. Now: 6 of 10 zones in engine (b3d9a78 tool, 78051f0 pictures, `pnpm site:shots`), plus nine clean room stills (`pnpm site:shots:cleanroom`, D3). Mirror Salt, Glowfen, Mossgate and Pine Hollow are blocked on explore's load stall (meta QA 11-30 row 5): reshoot each with `--only <slug>` and drop its `blocked` mark. No loops yet |
-| SR4 | `src/site-next/`: the base | done 07b1526 |
-| SR5 | Home in `site-next` | done 7adc7aa |
-| SR6 | Play page | done 248e1c5 |
-| SR7 | Build page | done d772606 |
-| SR8 | The MMO page, with the questions | done 67bfcc0 |
-| SR9 | Map page: the zoom tiles in the new frame | done ba974e0 |
-| SR10 | 404, favicon, five share images in the new look | done 583c638 |
-| SR15 | Audit (Jake, 2026-11-30: "review & audit historical intent from sessions related to the website in meta & the website repo"): his own words about the site from the meta sessions of 5 to 30 November, the three archived site plans and his decisions, checked against this plan | done: the findings are under "Audit", the plan carries the fixes and the two build lanes have them |
-| SR16 | The real first prompts | done d8c373b: `src/site-next/prompts.json`, its record in `support/site-redo-prompts.md` |
-| SR18 | Frame the real sentences | done 150b74f (home; Play frames its own in SR6) |
-| SR17 | The journey redone | done 0e6ace3 |
-| SR14 | A board of every built page at 1440 and 402 wide, opened for Jake; the cut-over does not wait on it | done: board https://claude.ai/artifact/NekybL4uPMP8mS7dNpRp7Y |
-| SR11 | Cut over: `site-next` becomes `site` | done ca49964 |
-| SR12 | Ship and verify end to end | done c2c869a: wildshard.io at 1440 and 402, footer links answered |
-| SR19 | Three calls from the board, Jake 2026-12-01: "Keep PS5", "Show them" (the Think sentences), "Make room" (the phone bar) | done cc93038 (bar), f9d1c13 (Think sentences): PS5 unchanged, every clean room line runs through its Think sentence, all four bar links fit at 402; 108 site e2e green at 1440 and 402 |
-| SR20 | Tidy what the cut-over left: `facts.json` still holds a `timeline` block and `tools/facts.ts` a `timelineText()` that no page reads (the journey's dates come from `journey.json` through `tools/mmo.ts`); the clean room caption's `.note` rule is written twice, in `pages/home.css` and `pages/play.css` | the `timeline` block, `timelineText()` and their tests are gone, with `{=weeksWord}` and every `{=date…}` still filled from `journey.json`; the shared part of `.note` is once in `style.css`; `pnpm test` and the site e2e pass and the built pages are byte-identical apart from the stylesheet |
-| SR21 | Swap the dead Discord invite | done 7a9b60e: live on all six pages, invite answers 200 |
+| Row | Work | Done when | State |
+|---|---|---|---|
+| SR1 | Jake picks a direction |  | done superseded by SR13 |
+| SR13 | The look |  | done Jake picked version A (2026-11-30: "A is best, approved go and build it all") |
+| SR2 | Design the four other pages on the canvas |  | dropped: (Jake, 2026-11-30: "Build all the pages etc"): they are built straight in A's look, to "Page layouts" below |
+| SR3 | New media: one command shoots a 16:9 still at 2560 wide and a square tile per zone from fixed cameras, and a short loop for four zones | ten stills, ten tiles and four loops, each named by zone, made by one command; a test fails on a missing zone. Now: 6 of 10 zones in engine (b3d9a78 tool, 78051f0 pictures, `pnpm site:shots`), plus nine clean room stills (`pnpm site:shots:cleanroom`, D3). Mirror Salt, Glowfen, Mossgate and Pine Hollow are blocked on explore's load stall (meta QA 11-30 row 5): reshoot each with `--only <slug>` and drop its `blocked` mark. No loops yet | open |
+| SR4 | `src/site-next/`: the base |  | done 07b1526 |
+| SR5 | Home in `site-next` |  | done 7adc7aa |
+| SR6 | Play page |  | done 248e1c5 |
+| SR7 | Build page |  | done d772606 |
+| SR8 | The MMO page, with the questions |  | done 67bfcc0 |
+| SR9 | Map page: the zoom tiles in the new frame |  | done ba974e0 |
+| SR10 | 404, favicon, five share images in the new look |  | done 583c638 |
+| SR15 | Audit (Jake, 2026-11-30: "review & audit historical intent from sessions related to the website in meta & the website repo"): his own words about the site from the meta sessions of 5 to 30 November, the three archived site plans and his decisions, checked against this plan |  | done the findings are under "Audit", the plan carries the fixes and the two build lanes have them |
+| SR16 | The real first prompts |  | done d8c373b: `src/site-next/prompts.json`, its record in `support/site-redo-prompts.md` |
+| SR18 | Frame the real sentences |  | done 150b74f (home; Play frames its own in SR6) |
+| SR17 | The journey redone |  | done 0e6ace3 |
+| SR14 | A board of every built page at 1440 and 402 wide, opened for Jake; the cut-over does not wait on it |  | done board https://claude.ai/artifact/NekybL4uPMP8mS7dNpRp7Y |
+| SR11 | Cut over: `site-next` becomes `site` |  | done ca49964 |
+| SR12 | Ship and verify end to end |  | done c2c869a: wildshard.io at 1440 and 402, footer links answered |
+| SR19 | Three calls from the board, Jake 2026-12-01: "Keep PS5", "Show them" (the Think sentences), "Make room" (the phone bar) |  | done cc93038 (bar), f9d1c13 (Think sentences): PS5 unchanged, every clean room line runs through its Think sentence, all four bar links fit at 402; 108 site e2e green at 1440 and 402 |
+| SR20 | Tidy what the cut-over left: `facts.json` still holds a `timeline` block and `tools/facts.ts` a `timelineText()` that no page reads (the journey's dates come from `journey.json` through `tools/mmo.ts`); the clean room caption's `.note` rule is written twice, in `pages/home.css` and `pages/play.css` | the `timeline` block, `timelineText()` and their tests are gone, with `{=weeksWord}` and every `{=date…}` still filled from `journey.json`; the shared part of `.note` is once in `style.css`; `pnpm test` and the site e2e pass and the built pages are byte-identical apart from the stylesheet | open |
+| SR21 | Swap the dead Discord invite |  | done 7a9b60e: live on all six pages, invite answers 200 |
 
 Lanes: one for SR4 and SR5; one for SR3; then one a page for SR6 to SR9
 (SR10 goes to whichever page lane ends first); SR14, SR11 and SR12 last.
