@@ -19,7 +19,7 @@ a clean export of HEAD and uploads it to the Cloudflare Worker
 `wildshard-www` (`wrangler.jsonc`: static assets plus `worker.ts`),
 which owns `wildshard.io` and `www` as custom domains. The Worker
 308s www to the apex and serves the mp4s from R2 at `/media/v/`. It
-left Vercel on 2026-11-11 (meta WWW-CLOUDFLARE-PLAN, J271).
+left Vercel on 2026-11-11 (meta WWW-CLOUDFLARE-PLAN, Jake's 2026-11-11 decision).
 
 The repo-kit scaffold sits beside it:
 

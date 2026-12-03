@@ -6,8 +6,8 @@ this repo's own decisions are D-numbers.
 
 ## Cross-repo (J)
 
-- **J6**: `api-server`: shard upload and download for authors, `sharddev` and the server. A thin wrapper around Cloudflare R2 for now. It also gets all the Vercel functions (`api/`)
-- **J11**: Repos depend on each other through git dependencies pinned by tag; there is no registry
+- **Jake's 2026-11-04 decision**: `api-server`: shard upload and download for authors, `sharddev` and the server. A thin wrapper around Cloudflare R2 for now. It also gets all the Vercel functions (`api/`)
+- **Jake's 2026-11-04 decision**: Repos depend on each other through git dependencies pinned by tag; there is no registry
 
 ## This repo (D)
 
@@ -15,7 +15,7 @@ this repo's own decisions are D-numbers.
   `project/journal/` entry (from greenroom; `.githooks/pre-commit`).
 - **D27**: 2026-11-04: main only: no branches, no worktrees, every
   agent commits on `main` by pathspec (from greenroom). Relaxed
-  2026-11-12 by meta J240 and J290: a whole or half plan may work in
+  2026-11-12 by Jake's decisions of 2026-11-10 and 2026-11-12: a whole or half plan may work in
   `.worktrees/<slug>` on `plan/<slug>` and land through `land`
   (AGENTS.md); everything else stays on `main`.
 - **D28**: 2026-11-05: lint is the strictest of greenroom and
@@ -33,4 +33,4 @@ this repo's own decisions are D-numbers.
   template excerpt stay by hand. `grid.cells` is the waitlist's one
   source: api-server keeps a copy and CI compares the two, because
   api-server depends on `shardfile` alone. The catalogue takes the grid
-  over later (J61).
+  over later (Jake, 2026-11-05).
